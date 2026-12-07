@@ -55,6 +55,20 @@ The web project runs on those 4 packages (the two test projects add their own). 
 dashboard charts are plain CSS bars, and the `bi-*` icon classes are mapped to emoji in
 `wwwroot/css/bi-emoji.css` instead of shipping an icon font.
 
+## Screenshots
+
+| Home | Lessons catalogue |
+| --- | --- |
+| ![Home page](docs/screenshots/01-home.png) | ![Lessons catalogue](docs/screenshots/02-lessons.png) |
+
+| Lesson detail | Explore Japan regions |
+| --- | --- |
+| ![Lesson detail](docs/screenshots/03-lesson-detail.png) | ![Explore Japan regions](docs/screenshots/04-explore-japan.png) |
+
+| Community |
+| --- |
+| ![Community](docs/screenshots/05-community.png) |
+
 ## Getting started
 
 Prerequisites: .NET 8 SDK and SQL Server Express LocalDB (Windows). Any SQL Server instance
