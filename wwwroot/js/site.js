@@ -122,27 +122,105 @@ if ("speechSynthesis" in window) {
 // utterances mid-speech, which kills the audio and never fires onend.
 var jaUtterance = null;
 var jaFinish = null; // settles the most recent speakJapanese promise
+var jaNoticeShown = false;
 
-function speakJapanese(text, options) {
-    if (!text) return Promise.resolve(false);
+// A browser without a Japanese voice fails silently: speak() resolves, nothing is
+// heard, and no error fires. Float a short notice instead of leaving a dead button.
+function showSpeechNotice(message) {
+    var el = document.getElementById("na-speech-status");
+    if (!el) return;
+    el.classList.remove("visually-hidden");
+    el.classList.add("is-visible");
+    el.textContent = message;
+    clearTimeout(el.naHideTimer);
+    el.naHideTimer = setTimeout(function () {
+        el.classList.remove("is-visible");
+        el.classList.add("visually-hidden");
+        el.textContent = "";
+    }, 9000);
+}
 
+// "unknown" means getVoices() has not populated yet (Chrome returns an empty list on
+// the first call), so it must not be reported as a missing voice.
+function japaneseVoiceState() {
+    if (jaVoice) return "yes";
+    if (!("speechSynthesis" in window)) return "no";
+    var voices = window.speechSynthesis.getVoices() || [];
+    if (voices.length === 0) return "unknown";
+    return voices.some(function (voice) {
+        return voice.lang && voice.lang.toLowerCase().indexOf("ja") === 0;
+    }) ? "yes" : "no";
+}
+
+// ---- Pre-generated audio ----
+// wwwroot/audio/tts holds one MP3 per unique Japanese string, so playback no longer
+// depends on the visitor having a Japanese system voice installed. The file name is
+// an FNV-1a hash of the text; scripts/generate_tts_audio.py produces the same value.
+function speechKey(text) {
+    if (!window.TextEncoder) return null;
+    // Attribute values may carry CRLF or padding; normalise before hashing.
+    var bytes = new TextEncoder().encode(String(text).replace(/\r\n?/g, "\n").trim());
+    var hash = 0x811c9dc5;
+    for (var i = 0; i < bytes.length; i++) {
+        hash = (hash ^ bytes[i]) >>> 0;
+        hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    var hex = hash.toString(16);
+    while (hex.length < 8) hex = "0" + hex;
+    return hex;
+}
+
+var jaPlayer = null;
+var jaStaticMiss = {}; // keys known to have no MP3, so repeat clicks skip the request
+
+function stopJapanese() {
+    if (jaPlayer) {
+        jaPlayer.onended = null;
+        jaPlayer.onerror = null;
+        jaPlayer.pause();
+        jaPlayer = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function playStaticJapanese(text, rate) {
+    var key = speechKey(text);
+    if (!key || jaStaticMiss[key]) return Promise.resolve(false);
+    return new Promise(function (resolve) {
+        var settled = false;
+        var audio = new Audio("/audio/tts/" + key + ".mp3");
+        var finish = function (ok) {
+            if (settled) return;
+            settled = true;
+            audio.onended = null;
+            audio.onerror = null;
+            if (!ok) jaStaticMiss[key] = true;
+            resolve(ok);
+        };
+        audio.onended = function () { finish(true); };
+        audio.onerror = function () { finish(false); };
+        audio.preload = "auto";
+        audio.playbackRate = rate;
+        jaPlayer = audio;
+        var started = audio.play();
+        if (started && started.catch) {
+            started.catch(function () { finish(false); });
+        }
+    });
+}
+
+function speakWithSystemVoice(text, rate) {
     if (!("speechSynthesis" in window)) {
         var unsupportedMessage = document.getElementById("na-speech-status");
         if (unsupportedMessage) unsupportedMessage.textContent = "Japanese audio is unavailable in this browser.";
         return Promise.resolve(false);
     }
 
-    options = options || {};
     var synth = window.speechSynthesis;
-
-    // A new call supersedes whatever is queued, so its promise cannot hang.
-    if (jaFinish) { jaFinish(false); jaFinish = null; }
-    synth.cancel();
-
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "ja-JP";
     if (jaVoice) utterance.voice = jaVoice;
-    utterance.rate = Math.max(0.5, Math.min(1.2, Number(options.rate) || 0.82));
+    utterance.rate = rate;
     utterance.pitch = 1;
     utterance.volume = 1;
     return new Promise(function (resolve) {
@@ -154,24 +232,60 @@ function speakJapanese(text, options) {
             resolve(ok);
         };
         utterance.onend = function () { finish(true); };
-        utterance.onerror = function () { finish(false); };
+        utterance.onerror = function () {
+            if (!jaNoticeShown) {
+                jaNoticeShown = true;
+                showSpeechNotice(japaneseVoiceState() === "no"
+                    ? "This browser has no Japanese voice installed, so System voice stays silent. Add a Japanese language voice, or open the lesson in Chrome or Edge."
+                    : "Japanese audio could not play here. Try Chrome or Edge, and check that the device is not muted.");
+            }
+            finish(false);
+        };
         jaFinish = finish;
         jaUtterance = utterance;
         // Chrome drops utterances queued in the same tick as cancel(); a short
         // delay keeps click-to-speak reliable.
         setTimeout(function () {
             if (settled) return;
+            if (japaneseVoiceState() === "no" && !jaNoticeShown) {
+                jaNoticeShown = true;
+                showSpeechNotice("This browser has no Japanese voice installed, so System voice stays silent. Add a Japanese language voice, or open the lesson in Chrome or Edge.");
+            }
             if (synth.paused) synth.resume();
             synth.speak(utterance);
         }, 60);
     });
 }
-window.speakJapanese = speakJapanese;
+// Prefers the pre-generated MP3 so every visitor hears the same voice, then falls
+// back to the system voice, then explains why nothing played.
+function speakJapanese(text, options) {
+    if (!text) return Promise.resolve(false);
+    options = options || {};
+    var rate = Math.max(0.5, Math.min(1.2, Number(options.rate) || 0.82));
 
-// Speaker buttons: <button class="na-speak-btn" data-speak="こんにちは">
+    // A new call supersedes whatever is playing, so no promise can hang.
+    if (jaFinish) { jaFinish(false); jaFinish = null; }
+    stopJapanese();
+
+    return playStaticJapanese(text, rate)
+        .then(function (played) { return played ? true : speakWithSystemVoice(text, rate); })
+        .then(function (played) {
+            if (!played && !jaNoticeShown) {
+                jaNoticeShown = true;
+                showSpeechNotice("Japanese audio could not play. Check your connection and try again.");
+            }
+            return played;
+        });
+}
+window.speakJapanese = speakJapanese;
+window.naSpeechKey = speechKey;
+
+// Speaker buttons: <button data-speak="こんにちは"> or <button class="na-speak-btn" data-speak="...">
 // Kana chart cells: click any .kana-cell to hear its syllable
 document.addEventListener("click", function (e) {
-    var btn = e.target.closest(".na-speak-btn");
+    // Match the attribute, not the class: several practice views render plain
+    // btn-na-outline buttons with data-speak and no na-speak-btn class.
+    var btn = e.target.closest("[data-speak]");
     if (btn) {
         e.preventDefault();
         e.stopPropagation();

@@ -103,11 +103,13 @@ app.UseStaticFiles(new StaticFileOptions
 {
     OnPrepareResponse = ctx =>
     {
-        // Versioned CSS/JS (asp-append-version) is safe to cache long; uploaded files are not.
+        // Versioned CSS/JS (asp-append-version) and hash-named audio are safe to cache
+        // long; uploaded files are not.
         var path = ctx.Context.Request.Path.Value ?? string.Empty;
         if (path.StartsWith("/css/", StringComparison.OrdinalIgnoreCase) ||
             path.StartsWith("/js/", StringComparison.OrdinalIgnoreCase) ||
-            path.StartsWith("/lib/", StringComparison.OrdinalIgnoreCase))
+            path.StartsWith("/lib/", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("/audio/tts/", StringComparison.OrdinalIgnoreCase))
         {
             ctx.Context.Response.Headers["Cache-Control"] = "public,max-age=604800";
         }

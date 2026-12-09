@@ -505,17 +505,12 @@
         playTone(196, 'sawtooth', 0.3, 100);
     }
 
-    // ===== Speech Synthesis for Japanese =====
+    // ===== Japanese audio =====
+    // Delegates to the shared player so pre-generated MP3s are used here too.
     function speakJapanese(text) {
-        if (!window.speechSynthesis) return;
-        try {
-            window.speechSynthesis.cancel();
-            const cleanText = text.replace(/[、。！？]/g, '');
-            const utter = new SpeechSynthesisUtterance(cleanText);
-            utter.lang = 'ja-JP';
-            utter.rate = 0.88; // slightly slower for learners
-            window.speechSynthesis.speak(utter);
-        } catch (e) {}
+        if (typeof window.speakJapanese === 'function') {
+            window.speakJapanese(text, { rate: 0.88 });
+        }
     }
 
     // ===== Game Session State =====

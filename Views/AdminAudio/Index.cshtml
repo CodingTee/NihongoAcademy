@@ -14,7 +14,7 @@
     Icon = "bi-soundwave",
     Title = "Audio Coverage",
     TitleJp = "音声管理",
-    Lead = "Optional recorded-audio coverage. System voice keeps every listed activity usable without MP3 files.",
+    Lead = "Optional recorded-audio overrides. Activities without a recording play the pre-generated voice audio, so nothing here is silent.",
     Actions =
     {
         new NihongoAcademy.Models.AdminPageHeaderAction
@@ -26,7 +26,7 @@
         },
         new NihongoAcademy.Models.AdminPageHeaderAction
         {
-            Text = "System voice only",
+            Text = "Not recorded",
             Url = Url.Action("Index", "AdminAudio", new { status = "missing" }),
             Outline = showingMissing,
             CssClass = "btn-sm"
@@ -55,12 +55,12 @@
                 <td><strong>@item.LessonTitle</strong><small class="d-block text-muted">#@item.ActivityId · @item.ActivityType</small></td>
                 <td lang="ja" style="max-width:280px">@item.JapanesePreview</td>
                 <td>
-                    <span class="@(item.SlowExists ? "text-success" : "text-na-primary")"><i class="bi @(item.SlowExists ? "bi-check-circle-fill" : "bi-volume-up-fill")"></i> @(item.SlowExists ? item.SlowExternal ? "External recording" : "Recorded audio" : "System voice fallback")</span>
+                    <span class="@(item.SlowExists ? "text-success" : "text-na-primary")"><i class="bi @(item.SlowExists ? "bi-check-circle-fill" : "bi-volume-up-fill")"></i> @(item.SlowExists ? item.SlowExternal ? "External recording" : "Recorded audio" : "Pre-generated audio")</span>
                     <code class="d-block small text-break">@item.SlowUrl</code>
                     @if (item.SlowExists) { <audio controls preload="none" class="w-100 mt-1" src="@item.SlowUrl"></audio> }
                 </td>
                 <td>
-                    <span class="@(item.NaturalExists ? "text-success" : "text-na-primary")"><i class="bi @(item.NaturalExists ? "bi-check-circle-fill" : "bi-volume-up-fill")"></i> @(item.NaturalExists ? item.NaturalExternal ? "External recording" : "Recorded audio" : "System voice fallback")</span>
+                    <span class="@(item.NaturalExists ? "text-success" : "text-na-primary")"><i class="bi @(item.NaturalExists ? "bi-check-circle-fill" : "bi-volume-up-fill")"></i> @(item.NaturalExists ? item.NaturalExternal ? "External recording" : "Recorded audio" : "Pre-generated audio")</span>
                     <code class="d-block small text-break">@item.NaturalUrl</code>
                     @if (item.NaturalExists) { <audio controls preload="none" class="w-100 mt-1" src="@item.NaturalUrl"></audio> }
                 </td>

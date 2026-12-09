@@ -96,20 +96,20 @@
                         @if (!string.IsNullOrWhiteSpace(activity.SlowAudioUrl))
                         {
                             <audio controls preload="none" class="w-100" src="@activity.SlowAudioUrl">Learner-speed Japanese audio</audio>
-                            <button type="button" class="btn btn-link btn-sm p-0 mt-1" data-speak="@activity.JapaneseText" data-rate="0.72"><i class="bi bi-shield-check"></i> System voice backup</button>
+                            <button type="button" class="btn btn-link btn-sm p-0 mt-1" data-speak="@activity.JapaneseText" data-rate="0.72"><i class="bi bi-shield-check"></i> Play again</button>
                         }
                         else
-                        { <button type="button" class="btn-na-outline btn-sm" data-speak="@activity.JapaneseText" data-rate="0.72"><i class="bi bi-volume-down-fill"></i> System voice</button> }
+                        { <button type="button" class="btn-na-outline btn-sm" data-speak="@activity.JapaneseText" data-rate="0.72"><i class="bi bi-volume-down-fill"></i> Play slowly</button> }
                     </div>
                     <div class="col-md-6">
                         <div class="small text-muted mb-1">Natural speed</div>
                         @if (!string.IsNullOrWhiteSpace(activity.NaturalAudioUrl))
                         {
                             <audio controls preload="none" class="w-100" src="@activity.NaturalAudioUrl">Natural-speed Japanese audio</audio>
-                            <button type="button" class="btn btn-link btn-sm p-0 mt-1" data-speak="@activity.JapaneseText" data-rate="0.95"><i class="bi bi-shield-check"></i> System voice backup</button>
+                            <button type="button" class="btn btn-link btn-sm p-0 mt-1" data-speak="@activity.JapaneseText" data-rate="0.95"><i class="bi bi-shield-check"></i> Play again</button>
                         }
                         else
-                        { <button type="button" class="btn-na-outline btn-sm" data-speak="@activity.JapaneseText" data-rate="0.95"><i class="bi bi-volume-up-fill"></i> System voice</button> }
+                        { <button type="button" class="btn-na-outline btn-sm" data-speak="@activity.JapaneseText" data-rate="0.95"><i class="bi bi-volume-up-fill"></i> Play audio</button> }
                     </div>
                 </div>
                 <div class="p-3 bg-light rounded" style="white-space:pre-line" lang="ja">@activity.JapaneseText</div>
