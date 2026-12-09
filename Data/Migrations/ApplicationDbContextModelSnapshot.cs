@@ -1653,73 +1653,25 @@ namespace NihongoAcademy.Data.Migrations
                     b.ToTable("SpeakingTasks");
                 });
 
-            modelBuilder.Entity("NihongoAcademy.Models.TutorConversation", b =>
+            modelBuilder.Entity("NihongoAcademy.Models.UserLessonUnlock", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsArchived")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime>("LastActiveDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Title")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
                     b.Property<string>("UserId")
-                        .IsRequired()
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("Id");
+                    b.Property<int>("LessonId")
+                        .HasColumnType("int");
 
-                    b.HasIndex("LastActiveDate");
+                    b.Property<DateTime>("UnlockedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "LessonId");
+
+                    b.HasIndex("LessonId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TutorConversations");
-                });
-
-            modelBuilder.Entity("NihongoAcademy.Models.TutorMessage", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<int>("ConversationId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
-
-                    b.Property<string>("StepsJson")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ConversationId");
-
-                    b.ToTable("TutorMessages");
+                    b.ToTable("UserLessonUnlocks");
                 });
 
             modelBuilder.Entity("NihongoAcademy.Models.UserNotification", b =>
@@ -1832,6 +1784,13 @@ namespace NihongoAcademy.Data.Migrations
 
                     b.Property<int>("Sparks")
                         .HasColumnType("int");
+
+                    b.Property<string>("StartingPointLevel")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("StartingPointSetDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ThemePreference")
                         .HasMaxLength(10)
@@ -2563,15 +2522,15 @@ namespace NihongoAcademy.Data.Migrations
                     b.Navigation("Lesson");
                 });
 
-            modelBuilder.Entity("NihongoAcademy.Models.TutorMessage", b =>
+            modelBuilder.Entity("NihongoAcademy.Models.UserLessonUnlock", b =>
                 {
-                    b.HasOne("NihongoAcademy.Models.TutorConversation", "Conversation")
-                        .WithMany("Messages")
-                        .HasForeignKey("ConversationId")
+                    b.HasOne("NihongoAcademy.Models.Lesson", "Lesson")
+                        .WithMany()
+                        .HasForeignKey("LessonId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Conversation");
+                    b.Navigation("Lesson");
                 });
 
             modelBuilder.Entity("NihongoAcademy.Models.Vocabulary", b =>
@@ -2683,11 +2642,6 @@ namespace NihongoAcademy.Data.Migrations
             modelBuilder.Entity("NihongoAcademy.Models.SpeakingTask", b =>
                 {
                     b.Navigation("Attempts");
-                });
-
-            modelBuilder.Entity("NihongoAcademy.Models.TutorConversation", b =>
-                {
-                    b.Navigation("Messages");
                 });
 
             modelBuilder.Entity("NihongoAcademy.Models.Vocabulary", b =>

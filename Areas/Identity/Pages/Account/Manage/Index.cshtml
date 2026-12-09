@@ -191,8 +191,20 @@
             <div class="col-md-6 na-field-wrap">
                 <label asp-for="Input.CurrentLevel" class="form-label">Current level</label>
                 <select asp-for="Input.CurrentLevel" class="form-select">
-                    <option value="">Choose…</option><option>Absolute beginner</option><option>Knows hiragana</option><option>Conversational basics</option><option>Intermediate or above</option>
+                    <option value="">Choose…</option>
+                    @foreach (var levelOption in NihongoAcademy.Services.LevelStartPlan.Levels)
+                    {
+                        <option value="@levelOption">@levelOption</option>
+                    }
+                    @* Keep a stored value that predates the fixed list visible instead of
+                       silently rewriting it to the first option on the next save. *@
+                    @if (!string.IsNullOrWhiteSpace(Model.Input.CurrentLevel) &&
+                         !NihongoAcademy.Services.LevelStartPlan.IsKnownLevel(Model.Input.CurrentLevel))
+                    {
+                        <option value="@Model.Input.CurrentLevel">@Model.Input.CurrentLevel (old value)</option>
+                    }
                 </select>
+                <div class="form-text">Tunes recommendations only. It does not unlock earlier modules or change the starting point you picked at sign-up.</div>
             </div>
             <div class="col-md-6 na-field-wrap">
                 <label asp-for="Input.AgeGroup" class="form-label">Age group</label>

@@ -192,8 +192,28 @@
                     <label><input asp-for="Input.CurrentLevel" type="radio" value="Intermediate or above" /><i class="bi bi-4-circle"></i><strong>Intermediate or above</strong></label>
                 </div>
                 <div class="na-field-feedback" id="feedback-onboarding-level"></div>
+                @if (Model.StartingPointLocked)
+                {
+                    <p class="text-muted small mb-0 mt-2">
+                        <i class="bi bi-info-circle"></i>
+                        Your starting point was settled at setup. Changing your level here only tunes recommendations; it does not open another module.
+                    </p>
+                }
                 <span asp-validation-for="Input.CurrentLevel" class="text-danger small d-block mt-2"></span>
             </fieldset>
+
+            @* The starting point is derived from the level, never picked by hand, and it
+               disappears once it has been decided. *@
+            @if (!Model.StartingPointLocked)
+            {
+                <fieldset class="na-plan-question mb-4" id="group-known-skills">
+                    <legend class="h6 mb-2 font-weight-bold">Where your level lets you start</legend>
+                    <p class="text-muted small mb-3">Your level decides this, so there is nothing to tick. You still practise every module from its first lesson, and every certificate still requires the full course.</p>
+                    <p class="na-starting-point mb-0" id="startingPointPreview" style="color: var(--na-brand); font-weight: 600;">
+                        <i class="bi bi-signpost-split"></i> <span>Choose your level above to see where you start.</span>
+                    </p>
+                </fieldset>
+            }
 
             <fieldset class="na-plan-question mb-2" id="group-age-group">
                 <legend class="h6 mb-2 font-weight-bold">Which age group are you in? <span class="text-danger">*</span></legend>
@@ -233,6 +253,27 @@
                 input.addEventListener('change', updateItem);
                 updateItem();
             });
+
+            // The level drives the starting point preview; nothing here is a free choice.
+            var startingPointText = {
+                'Absolute beginner': 'You start at Hiragana lesson 1.',
+                'Knows hiragana': 'Hiragana lesson 1, plus the Katakana entrance.',
+                'Conversational basics': 'Hiragana lesson 1, plus the Katakana, A1 and Kanji entrances.',
+                'Intermediate or above': 'Hiragana lesson 1, plus the Katakana, A1, Kanji and A2 entrances.'
+            };
+            function updateStartingPoint() {
+                var preview = document.getElementById('startingPointPreview');
+                if (!preview) return;
+                var checked = document.querySelector('input[name="Input.CurrentLevel"]:checked');
+                preview.querySelector('span').textContent =
+                    startingPointText[checked ? checked.value : ''] || 'Choose your level above to see where you start.';
+            }
+            document.querySelectorAll('input[name="Input.CurrentLevel"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    if (radio.checked) updateStartingPoint();
+                });
+            });
+            updateStartingPoint();
 
             // Live validation clearance on goal checkbox selection
             document.querySelectorAll('input[name="Input.LearningGoals"]').forEach(function (cb) {

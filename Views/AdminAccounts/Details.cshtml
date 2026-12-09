@@ -124,7 +124,14 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Current level</label>
-                        <input type="text" name="currentLevel" value="@profile?.CurrentLevel" maxlength="50" class="form-control na-input" placeholder="e.g. N5 / A1" />
+                        <input type="text" name="currentLevel" value="@profile?.CurrentLevel" maxlength="50" class="form-control na-input" list="naLevelOptions" placeholder="e.g. Conversational basics" />
+                        <datalist id="naLevelOptions">
+                            <option value="Absolute beginner"></option>
+                            <option value="Knows hiragana"></option>
+                            <option value="Conversational basics"></option>
+                            <option value="Intermediate or above"></option>
+                        </datalist>
+                        <div class="form-text">Only these four values drive stage unlocks and recommendations.</div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Age group</label>

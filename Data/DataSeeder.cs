@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using NihongoAcademy.Models;
+using NihongoAcademy.Services;
 using System.Security.Cryptography;
 
 namespace NihongoAcademy.Data
@@ -20,7 +21,7 @@ namespace NihongoAcademy.Data
 
             await SeedRolesAsync(roleManager);
             if (environment.IsDevelopment())
-                await SeedAdminUserAsync(userManager, configuration);
+                await SeedAdminUserAsync(userManager, context, configuration);
             await SeedCategoriesAsync(context);
             await SeedLessonsAsync(context);
             await SeedVocabularyAsync(context);
@@ -133,7 +134,7 @@ namespace NihongoAcademy.Data
             }
         }
 
-        public static async Task SeedAdminUserAsync(UserManager<IdentityUser> userManager, IConfiguration configuration)
+        public static async Task SeedAdminUserAsync(UserManager<IdentityUser> userManager, ApplicationDbContext context, IConfiguration configuration)
         {
             // Seed-account passwords resolve from configuration (user-secrets / env / appsettings)
             // under "AdminSeed:*". No backdoor password travels with the source code. If a value is
@@ -150,6 +151,29 @@ namespace NihongoAcademy.Data
                     $"[DataSeeder] WARNING: '{configKey}' is not configured. " +
                     $"Generated a one-time random password for the '{accountLabel}' seed account: {generated}");
                 return generated;
+            }
+
+            // Seed accounts follow the configured password. An account created before the
+            // value was configured (or with the generated fallback) keeps a stale hash, and
+            // the documented credentials quietly stop working. Only runs when a value exists.
+            async Task SyncConfiguredPasswordAsync(IdentityUser user, string configKey, string accountLabel)
+            {
+                var configured = configuration[configKey];
+                if (string.IsNullOrWhiteSpace(configured)) return;
+                if (await userManager.CheckPasswordAsync(user, configured)) return;
+
+                var token = await userManager.GeneratePasswordResetTokenAsync(user);
+                var result = await userManager.ResetPasswordAsync(user, token, configured);
+                if (result.Succeeded)
+                {
+                    Console.WriteLine($"[DataSeeder] Re-synced the '{accountLabel}' seed account password from configuration.");
+                }
+                else
+                {
+                    Console.WriteLine(
+                        $"[DataSeeder] WARNING: could not sync the password for '{accountLabel}': " +
+                        string.Join("; ", result.Errors.Select(error => error.Description)));
+                }
             }
 
             var adminEmail = "admin@nihongoacademy.com";
@@ -202,6 +226,21 @@ namespace NihongoAcademy.Data
             }
             if (!await userManager.IsInRoleAsync(demo, "Student"))
                 await userManager.AddToRoleAsync(demo, "Student");
+
+            await SyncConfiguredPasswordAsync(admin, "AdminSeed:AdminPassword", "admin");
+            await SyncConfiguredPasswordAsync(student, "AdminSeed:StudentPassword", "student");
+            await SyncConfiguredPasswordAsync(demo, "AdminSeed:DemoPassword", "demo");
+
+            // Rows written before the level list was fixed ("A1", "JLPT N4") cannot be
+            // shown by the settings dropdown and quietly reset every recommendation.
+            // Curriculum seeding only runs on an empty database, so repair them here.
+            var demoProfile = await context.UserProfiles.FirstOrDefaultAsync(profile => profile.UserId == demo.Id);
+            if (demoProfile != null && !string.IsNullOrWhiteSpace(demoProfile.CurrentLevel)
+                && !LevelStartPlan.IsKnownLevel(demoProfile.CurrentLevel))
+            {
+                demoProfile.CurrentLevel = "Conversational basics";
+                await context.SaveChangesAsync();
+            }
         }
 
         /// <summary>
@@ -252,17 +291,25 @@ namespace NihongoAcademy.Data
             var demo = await userManager.FindByEmailAsync("demo@nihongoacademy.com");
             if (demo == null) return;
 
-            if (!await context.UserProfiles.AnyAsync(profile => profile.UserId == demo.Id))
+            var demoProfile = await context.UserProfiles.FirstOrDefaultAsync(profile => profile.UserId == demo.Id);
+            if (demoProfile == null)
             {
                 context.UserProfiles.Add(new UserProfile
                 {
                     UserId = demo.Id,
-                    CurrentLevel = "A1",
+                    CurrentLevel = "Conversational basics",
                     LearningGoal = "Everyday conversation",
-                    AgeGroup = "18-24"
+                    AgeGroup = "18-24",
+                    StartingPointLevel = "Conversational basics",
+                    StartingPointSetDate = DateTime.UtcNow
                 });
             }
-
+            else if (!LevelStartPlan.IsKnownLevel(demoProfile.CurrentLevel))
+            {
+                // Older demo rows stored "A1", which the settings dropdown cannot display
+                // and which makes every recommendation fall back to the first stage.
+                demoProfile.CurrentLevel = "Conversational basics";
+            }
             var categoryOrder = new[] { "Hiragana", "Katakana", "A1 Course", "Kanji", "A2 Course" };
             var lessons = await context.Lessons.Include(lesson => lesson.Category)
                 .Where(lesson => lesson.IsPublished && categoryOrder.Contains(lesson.Category!.Name)).ToListAsync();

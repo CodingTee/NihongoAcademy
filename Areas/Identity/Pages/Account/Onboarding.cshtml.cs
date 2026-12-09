@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using NihongoAcademy.Data;
 using NihongoAcademy.Models;
+using NihongoAcademy.Services;
 
 namespace NihongoAcademy.Areas.Identity.Pages.Account
 {
@@ -20,23 +21,30 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly IWebHostEnvironment _env;
+        private readonly LessonAccessService _access;
 
         public OnboardingModel(
             ApplicationDbContext context,
             UserManager<IdentityUser> userManager,
             SignInManager<IdentityUser> signInManager,
-            IWebHostEnvironment env)
+            IWebHostEnvironment env,
+            LessonAccessService access)
         {
             _context = context;
             _userManager = userManager;
             _signInManager = signInManager;
             _env = env;
+            _access = access;
         }
 
         [BindProperty]
         public InputModel Input { get; set; } = new();
 
         public string ReturnUrl { get; private set; } = "/";
+
+        // True once the starting point has been decided. A UserProfile row is not proof of
+        // that: registration, an avatar upload and an XP award each create one.
+        public bool StartingPointLocked { get; private set; }
 
         public class InputModel
         {
@@ -82,6 +90,9 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
             public string AgeGroup { get; set; } = string.Empty;
         }
 
+        // The reported level alone decides which stage entrances open. A learner cannot
+        // hand themselves an entrance, and the choice is made once, on the first save.
+
         public async Task<IActionResult> OnGetAsync(string? returnUrl = null)
         {
             ReturnUrl = SafeReturnUrl(returnUrl);
@@ -90,6 +101,12 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
 
             var user = await _userManager.GetUserAsync(User);
             var profile = await _context.UserProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.UserId == userId);
+
+            // The starting point is decided once. Existing progress counts as decided too:
+            // a learner who skipped setup must not come back later and grant themselves a
+            // module entrance they never worked for.
+            StartingPointLocked = profile?.StartingPointSetDate.HasValue == true
+                || await _context.LessonProgress.AnyAsync(p => p.UserId == userId);
 
             var currentUserName = user?.UserName ?? string.Empty;
             var suggestedUsername = currentUserName;
@@ -212,6 +229,13 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return Challenge();
 
+            var startingPointSet = await _context.UserProfiles
+                .Where(p => p.UserId == userId)
+                .Select(p => p.StartingPointSetDate != null)
+                .FirstOrDefaultAsync();
+            StartingPointLocked = startingPointSet
+                || await _context.LessonProgress.AnyAsync(p => p.UserId == userId);
+
             var cleanUsername = Input.Username?.Trim() ?? string.Empty;
 
             // Check username uniqueness
@@ -304,6 +328,25 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
             profile.CurrentLevel = Input.CurrentLevel;
             profile.AgeGroup = Input.AgeGroup;
             profile.ModifiedDate = DateTime.UtcNow;
+
+            // The level alone decides the starting point, and only on the first save.
+            // This path only ever adds entrances: revoking here would lock a learner out
+            // of lessons they already finished.
+            if (!StartingPointLocked)
+            {
+                foreach (var stage in LevelStartPlan.EntranceStages(Input.CurrentLevel))
+                    await _access.UnlockStageEntranceAsync(userId, stage);
+
+                profile.StartingPointLevel = Input.CurrentLevel;
+                profile.StartingPointSetDate = DateTime.UtcNow;
+            }
+            else if (profile.StartingPointSetDate == null)
+            {
+                // Already learning, so the entrance allowance is gone. Record that the
+                // question is settled, otherwise this block reappears on every visit.
+                profile.StartingPointLevel ??= Input.CurrentLevel;
+                profile.StartingPointSetDate = DateTime.UtcNow;
+            }
 
             await _context.SaveChangesAsync();
             await _signInManager.RefreshSignInAsync(user);

@@ -12,12 +12,14 @@ namespace NihongoAcademy.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly LessonAccessService _access;
         private readonly IAppClock _clock;
 
-        public LessonsController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IAppClock clock)
+        public LessonsController(ApplicationDbContext context, UserManager<IdentityUser> userManager, LessonAccessService access, IAppClock clock)
         {
             _context = context;
             _userManager = userManager;
+            _access = access;
             _clock = clock;
         }
 
@@ -68,16 +70,25 @@ namespace NihongoAcademy.Controllers
                 var prerequisiteRows = await _context.LessonPrerequisites
                     .Include(p => p.PrerequisiteLesson)
                     .ToListAsync();
-                var stablyMasteredIds = userProgress
+                // Passed = mastered or unlocked. Unlocks only satisfy a prerequisite,
+                // they are never counted as mastery anywhere on this page.
+                var masteredIds = userProgress
                     .Where(p => p.FirstMasteryPassedDate.HasValue)
                     .Select(p => p.LessonId)
                     .ToHashSet();
-                ViewBag.LockedPrerequisites = prerequisiteRows
-                    .Where(p => !stablyMasteredIds.Contains(p.PrerequisiteLessonId))
+                var passedIds = masteredIds
+                    .Concat(await _context.UserLessonUnlocks
+                        .Where(u => u.UserId == userId)
+                        .Select(u => u.LessonId)
+                        .ToListAsync())
+                    .ToHashSet();
+                var lockedPrerequisites = prerequisiteRows
+                    .Where(p => !passedIds.Contains(p.PrerequisiteLessonId))
                     .GroupBy(p => p.LessonId)
                     .ToDictionary(
                         g => g.Key,
                         g => g.Select(p => p.PrerequisiteLesson?.Title ?? "previous lesson").ToList());
+                ViewBag.LockedPrerequisites = lockedPrerequisites;
 
                 // Category-level progress for learning path: one GROUP BY instead of one COUNT per category.
                 var lessonCountsByCategory = await _context.Lessons
@@ -87,16 +98,35 @@ namespace NihongoAcademy.Controllers
                     .Select(g => new { CategoryId = g.Key, Count = g.Count() })
                     .ToDictionaryAsync(x => x.CategoryId, x => x.Count);
 
+                // Entry lesson per category: an unlocked stage is one whose first lesson
+                // has no unmet prerequisite, so the strip can show "you can start here".
+                var entryLessonByCategory = (await _context.Lessons
+                    .AsNoTracking()
+                    .Where(l => l.IsPublished)
+                    .Select(l => new { l.CategoryId, l.Id, l.DisplayOrder })
+                    .ToListAsync())
+                    .GroupBy(l => l.CategoryId)
+                    .ToDictionary(g => g.Key, g => g.OrderBy(l => l.DisplayOrder).ThenBy(l => l.Id).First().Id);
+
                 var pathProgress = new Dictionary<string, string>();
                 foreach (var cat in pathCategories)
                 {
                     var catLessons = lessonCountsByCategory.GetValueOrDefault(cat.Id);
                     var catCompleted = userProgress.Count(p => p.Lesson?.CategoryId == cat.Id && p.IsCompleted);
                     var catStarted = userProgress.Any(p => p.Lesson?.CategoryId == cat.Id && !p.IsCompleted && p.CompletionPercentage > 0);
+                    var entryId = entryLessonByCategory.GetValueOrDefault(cat.Id);
+                    var entryOpen = entryId != 0 && !lockedPrerequisites.ContainsKey(entryId);
+                    // "unlocked" only means a skipped prerequisite: the entrance has
+                    // prerequisites and at least one of them was never mastered, so the
+                    // stage is open purely because of an unlock row. Stages without
+                    // prerequisites stay "not-started" instead of faking a head start.
+                    var entryBypassed = entryOpen && prerequisiteRows
+                        .Any(p => p.LessonId == entryId && !masteredIds.Contains(p.PrerequisiteLessonId));
 
                     if (catLessons == 0) pathProgress[cat.Name] = "empty";
                     else if (catCompleted >= catLessons) pathProgress[cat.Name] = "completed";
                     else if (catStarted || catCompleted > 0) pathProgress[cat.Name] = "in-progress";
+                    else if (entryBypassed) pathProgress[cat.Name] = "unlocked";
                     else pathProgress[cat.Name] = "not-started";
                 }
                 ViewBag.LearningPathProgress = pathProgress;
@@ -135,14 +165,9 @@ namespace NihongoAcademy.Controllers
             if (User.Identity?.IsAuthenticated == true)
             {
                 var currentUserId = _userManager.GetUserId(User);
-                var unmet = await _context.LessonPrerequisites
-                    .Where(p => p.LessonId == id)
-                    .Where(p => !_context.LessonProgress.Any(progress =>
-                        progress.UserId == currentUserId &&
-                        progress.LessonId == p.PrerequisiteLessonId &&
-                        progress.FirstMasteryPassedDate.HasValue))
-                    .Select(p => p.PrerequisiteLesson!.Title)
-                    .ToListAsync();
+                var unmet = currentUserId == null
+                    ? new List<string>()
+                    : await _access.GetUnmetPrerequisiteTitlesAsync(currentUserId, id);
                 if (unmet.Count > 0)
                 {
                     TempData["Message"] = $"Master {string.Join(", ", unmet)} before starting this lesson.";

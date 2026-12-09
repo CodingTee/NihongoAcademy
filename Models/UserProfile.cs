@@ -45,6 +45,21 @@ namespace NihongoAcademy.Models
         [StringLength(30)]
         public string? AgeGroup { get; set; }
 
+        /// <summary>
+        /// When the level-based starting point was decided. Null means the learner has
+        /// not gone through first-time setup yet. A profile row on its own means nothing:
+        /// registration, avatar uploads and XP awards all create one.
+        /// </summary>
+        public DateTime? StartingPointSetDate { get; set; }
+
+        /// <summary>
+        /// The level reported at setup, kept so the unlocked entrances can always be
+        /// re-derived. CurrentLevel stays a preference and may change later; this one
+        /// must not, or the unlocks would stop matching the story behind them.
+        /// </summary>
+        [StringLength(50)]
+        public string? StartingPointLevel { get; set; }
+
         public int TotalXp { get; set; } = 0;
 
         /// <summary>Collectible sparks (community/engagement reward currency). Admin-adjustable.</summary>

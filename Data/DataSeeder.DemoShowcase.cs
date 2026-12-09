@@ -25,8 +25,42 @@ namespace NihongoAcademy.Data
             await EnsureFlashcardStreakAsync(context, userId, now);
             await EnsureCommunityActivityAsync(context, userManager, userId, now);
             await EnsureA1CapstoneAsync(context, userId, now);
+            await EnsureDemoUnlocksAsync(context, userId, now);
 
             await context.SaveChangesAsync();
+        }
+
+        // Demo learner starts at every stage's first lesson. Unlock rows point at
+        // the prerequisite of each entry lesson, so no lesson is marked mastered
+        // and the showcase can enter each module while certificates still come
+        // from real progress.
+        private static async Task EnsureDemoUnlocksAsync(
+            ApplicationDbContext context, string userId, DateTime now)
+        {
+            var stageNames = new[] { "Katakana", "A1 Course", "Kanji", "A2 Course" };
+            var entries = await context.Lessons
+                .Where(l => l.IsPublished && stageNames.Contains(l.Category!.Name))
+                .OrderBy(l => l.DisplayOrder).ThenBy(l => l.Id)
+                .ToListAsync();
+            var entryIds = entries.GroupBy(l => l.CategoryId).Select(g => g.First().Id).ToList();
+            var gateIds = await context.LessonPrerequisites
+                .Where(p => entryIds.Contains(p.LessonId))
+                .Select(p => p.PrerequisiteLessonId)
+                .Distinct()
+                .ToListAsync();
+
+            foreach (var gateId in gateIds)
+            {
+                if (!await context.UserLessonUnlocks.AnyAsync(u => u.UserId == userId && u.LessonId == gateId))
+                {
+                    context.UserLessonUnlocks.Add(new UserLessonUnlock
+                    {
+                        UserId = userId,
+                        LessonId = gateId,
+                        UnlockedDate = now
+                    });
+                }
+            }
         }
 
         private static async Task EnsureXpHistoryAsync(
@@ -66,10 +100,12 @@ namespace NihongoAcademy.Data
                 {
                     UserId = userId,
                     TotalXp = total,
-                    CurrentLevel = "A1",
+                    CurrentLevel = "Conversational basics",
                     LearningGoal = "Everyday conversation",
                     AgeGroup = "18-24",
-                    CreatedDate = now.AddDays(-30)
+                    CreatedDate = now.AddDays(-30),
+                    StartingPointLevel = "Conversational basics",
+                    StartingPointSetDate = now.AddDays(-30)
                 });
             }
             else

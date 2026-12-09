@@ -23,6 +23,7 @@ namespace NihongoAcademy.Data
         public DbSet<LessonVocabulary> LessonVocabulary { get; set; }
         public DbSet<PracticeAttempt> PracticeAttempts { get; set; }
         public DbSet<LessonPrerequisite> LessonPrerequisites { get; set; }
+        public DbSet<UserLessonUnlock> UserLessonUnlocks { get; set; }
         public DbSet<LessonActivity> LessonActivities { get; set; }
         public DbSet<GrammarPoint> GrammarPoints { get; set; }
         public DbSet<LessonGrammarPoint> LessonGrammarPoints { get; set; }
@@ -297,6 +298,17 @@ namespace NihongoAcademy.Data
                 entity.HasOne(e => e.ListeningTask).WithMany().HasForeignKey(e => e.ListeningTaskId).OnDelete(DeleteBehavior.Restrict);
                 entity.HasOne(e => e.ListeningQuestion).WithMany().HasForeignKey(e => e.ListeningQuestionId).OnDelete(DeleteBehavior.Restrict);
                 entity.HasIndex(e => new { e.UserId, e.ListeningTaskId, e.AttemptedAt });
+            });
+
+            builder.Entity<UserLessonUnlock>(entity =>
+            {
+                entity.HasKey(e => new { e.UserId, e.LessonId });
+                entity.HasOne(e => e.Lesson)
+                    .WithMany()
+                    .HasForeignKey(e => e.LessonId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasIndex(e => e.UserId);
+                entity.Property(e => e.UserId).IsRequired().HasMaxLength(450);
             });
 
             builder.Entity<LessonPrerequisite>(entity =>

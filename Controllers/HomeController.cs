@@ -17,14 +17,16 @@ namespace NihongoAcademy.Controllers
         private readonly UserManager<IdentityUser> _userManager;
         private readonly IAppClock _clock;
         private readonly PublicCatalogCache _catalog;
+        private readonly LessonAccessService _access;
 
-        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context, UserManager<IdentityUser> userManager, IAppClock clock, PublicCatalogCache catalog)
+        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context, UserManager<IdentityUser> userManager, IAppClock clock, PublicCatalogCache catalog, LessonAccessService access)
         {
             _logger = logger;
             _context = context;
             _userManager = userManager;
             _clock = clock;
             _catalog = catalog;
+            _access = access;
         }
 
         public async Task<IActionResult> Index()
@@ -46,6 +48,9 @@ namespace NihongoAcademy.Controllers
                 var userId = _userManager.GetUserId(User);
                 if (userId != null)
                 {
+                    // Reachable = every prerequisite is mastered or unlocked. Anything
+                    // else would be a recommendation the learner gets bounced out of.
+                    var passedLessonIds = await _access.GetPassedLessonIdsAsync(userId);
                     var profile = await _context.UserProfiles.AsNoTracking()
                         .SingleOrDefaultAsync(p => p.UserId == userId);
                     if (profile != null && (!string.IsNullOrWhiteSpace(profile.CurrentLevel) || !string.IsNullOrWhiteSpace(profile.LearningGoal)))
@@ -53,8 +58,14 @@ namespace NihongoAcademy.Controllers
                         var allPublishedLessons = await _context.Lessons.AsNoTracking()
                             .Where(l => l.IsPublished)
                             .Include(l => l.Category)
+                            .Include(l => l.Prerequisites)
                             .ToListAsync();
-                        viewModel.RecommendedLessons = PersonalizeRecommendations(allPublishedLessons, profile);
+                        var reachable = allPublishedLessons
+                            .Where(l => l.Prerequisites.All(p => passedLessonIds.Contains(p.PrerequisiteLessonId)))
+                            .ToList();
+                        // No fallback to the full catalogue: a recommendation the learner
+                        // cannot open is worse than no recommendation.
+                        viewModel.RecommendedLessons = PersonalizeRecommendations(reachable, profile);
                         viewModel.RecommendationReason = BuildRecommendationReason(profile);
                     }
 
@@ -63,8 +74,7 @@ namespace NihongoAcademy.Controllers
                         .Where(p => p.UserId == userId && !p.IsCompleted && p.Lesson!.IsPublished &&
                             CorePathCategories.Contains(p.Lesson.Category!.Name) &&
                             !_context.LessonPrerequisites.Any(required => required.LessonId == p.LessonId &&
-                                !_context.LessonProgress.Any(done => done.UserId == userId &&
-                                    done.LessonId == required.PrerequisiteLessonId && done.FirstMasteryPassedDate.HasValue)))
+                                !passedLessonIds.Contains(required.PrerequisiteLessonId)))
                         .Include(p => p.Lesson!)
                             .ThenInclude(l => l.Category)
                         .OrderByDescending(p => p.StartedDate)
@@ -83,8 +93,7 @@ namespace NihongoAcademy.Controllers
                             .Where(l => l.IsPublished && !startedLessonIds.Contains(l.Id) &&
                                 CorePathCategories.Contains(l.Category!.Name) &&
                                 !_context.LessonPrerequisites.Any(required => required.LessonId == l.Id &&
-                                    !_context.LessonProgress.Any(done => done.UserId == userId &&
-                                        done.LessonId == required.PrerequisiteLessonId && done.FirstMasteryPassedDate.HasValue)))
+                                    !passedLessonIds.Contains(required.PrerequisiteLessonId)))
                             .Include(l => l.Category)
                             .OrderBy(l => l.DisplayOrder)
                             .Take(3)
@@ -156,14 +165,7 @@ namespace NihongoAcademy.Controllers
 
         private static List<Lesson> PersonalizeRecommendations(IEnumerable<Lesson> lessons, UserProfile profile)
         {
-            var preferredCategory = profile.CurrentLevel switch
-            {
-                "Absolute beginner" => "Hiragana",
-                "Knows hiragana" => "Katakana",
-                "Conversational basics" => "A1 Course",
-                "Intermediate or above" => "A2 Course",
-                _ => "Hiragana"
-            };
+            var preferredCategory = LevelStartPlan.PreferredCategory(profile.CurrentLevel);
             var goalTerms = profile.LearningGoal switch
             {
                 "Travel & culture" => new[] { "travel", "direction", "food", "order", "shop", "price", "greeting" },
@@ -218,13 +220,16 @@ namespace NihongoAcademy.Controllers
             var userId = _userManager.GetUserId(User);
             if (userId == null) return Json(new { success = false });
 
+            // Same reachability rule as Index. Without the unlock rows this endpoint
+            // would hide lessons the learner can open from the stage entrances.
+            var passedLessonIds = await _access.GetPassedLessonIdsAsync(userId);
+
             // Continue Learning: in-progress lessons
             var continueLearning = await _context.LessonProgress.AsNoTracking()
                 .Where(p => p.UserId == userId && !p.IsCompleted && p.Lesson!.IsPublished &&
                     CorePathCategories.Contains(p.Lesson.Category!.Name) &&
                     !_context.LessonPrerequisites.Any(required => required.LessonId == p.LessonId &&
-                        !_context.LessonProgress.Any(done => done.UserId == userId &&
-                            done.LessonId == required.PrerequisiteLessonId && done.FirstMasteryPassedDate.HasValue)))
+                        !passedLessonIds.Contains(required.PrerequisiteLessonId)))
                 .Include(p => p.Lesson!)
                     .ThenInclude(l => l.Category)
                 .OrderByDescending(p => p.StartedDate)
@@ -244,8 +249,7 @@ namespace NihongoAcademy.Controllers
                     .Where(l => l.IsPublished && !startedLessonIds.Contains(l.Id) &&
                         CorePathCategories.Contains(l.Category!.Name) &&
                         !_context.LessonPrerequisites.Any(required => required.LessonId == l.Id &&
-                            !_context.LessonProgress.Any(done => done.UserId == userId &&
-                                done.LessonId == required.PrerequisiteLessonId && done.FirstMasteryPassedDate.HasValue)))
+                            !passedLessonIds.Contains(required.PrerequisiteLessonId)))
                     .Include(l => l.Category)
                     .OrderBy(l => l.DisplayOrder)
                     .Take(3)

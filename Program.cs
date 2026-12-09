@@ -68,6 +68,7 @@ builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = Compre
 builder.Services.AddMemoryCache();
 
 builder.Services.AddScoped<LessonMasteryService>();
+builder.Services.AddScoped<LessonAccessService>();
 builder.Services.AddSingleton<IAppClock, AppClock>();
 builder.Services.AddScoped<ProgressSummaryService>();
 builder.Services.AddScoped<AchievementService>();
@@ -147,13 +148,13 @@ using (var scope = app.Services.CreateScope())
         // role-accounts admin surface unreachable.
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         await DataSeeder.SeedRolesAsync(roleManager);
+        var context = services.GetRequiredService<ApplicationDbContext>();
         if (app.Environment.IsDevelopment())
         {
             var userManagerForSeed = services.GetRequiredService<UserManager<IdentityUser>>();
-            await DataSeeder.SeedAdminUserAsync(userManagerForSeed, app.Configuration);
+            await DataSeeder.SeedAdminUserAsync(userManagerForSeed, context, app.Configuration);
         }
 
-        var context = services.GetRequiredService<ApplicationDbContext>();
         var seedOnStartup = app.Configuration.GetValue("DatabaseStartup:SeedOnStartup", false);
         var validateCurriculumOnStartup = app.Configuration.GetValue("DatabaseStartup:ValidateCurriculumOnStartup", false);
         var hasCoreContent = await context.Categories.AnyAsync() && await context.Lessons.AnyAsync();

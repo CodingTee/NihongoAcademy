@@ -64,7 +64,7 @@
                     <span class="na-path-dash">───</span>
                 }
 
-                <span class="na-path-inline na-path-@status">
+                <span class="na-path-inline na-path-@status" title="@(status == "unlocked" ? $"{cat.Name} is open for you. Start from its first lesson." : null)">
                     @if (status == "completed")
                     {
                         <i class="bi bi-check-circle-fill"></i>
@@ -72,6 +72,10 @@
                     else if (status == "in-progress")
                     {
                         <i class="bi bi-circle-fill" style="font-size:0.45rem;"></i>
+                    }
+                    else if (status == "unlocked")
+                    {
+                        <i class="bi bi-unlock-fill"></i>
                     }
                     else
                     {
@@ -81,6 +85,13 @@
                 </span>
             }
         </div>
+        @if (pathProgress.Values.Contains("unlocked"))
+        {
+            <p class="text-muted small mb-0 mt-2">
+                <i class="bi bi-unlock-fill text-na-indigo"></i>
+                Open for you: start these modules from their first lesson. Certificates still need every earlier stage.
+            </p>
+        }
     </div>
 }
 

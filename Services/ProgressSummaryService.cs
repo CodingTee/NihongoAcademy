@@ -66,8 +66,11 @@ namespace NihongoAcademy.Services
                 .OrderByDescending(p => p.StartedDate)
                 .FirstOrDefault();
 
+            var profile = await _context.UserProfiles.AsNoTracking()
+                .FirstOrDefaultAsync(p => p.UserId == userId);
+
             var nextLesson = continueLesson == null
-                ? await GetNextAvailableLessonAsync(userId)
+                ? await GetNextAvailableLessonAsync(userId, CategoryForLevel(profile?.CurrentLevel))
                 : null;
 
             var categoryProgress = await _context.Categories.AsNoTracking()
@@ -126,7 +129,6 @@ namespace NihongoAcademy.Services
             var jlptN4Pct = Math.Min(100, (int)Math.Round((double)completedLessons / jlptN4Target * 100));
 
             // Personalized Goal Plan based on Onboarding details
-            var profile = await _context.UserProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == userId);
             var goalPlan = BuildPersonalizedGoalPlan(profile?.LearningGoal, profile?.CurrentLevel, completedLessons);
 
             return new ProgressSummary
@@ -202,20 +204,44 @@ namespace NihongoAcademy.Services
             return lessonDays.Union(flashcardDays).Distinct().OrderByDescending(d => d).ToList();
         }
 
-        private async Task<Lesson?> GetNextAvailableLessonAsync(string userId)
+        // Mirrors the home page recommendation: the reported level picks the module
+        // the learner should enter, and unlock rows decide what is actually reachable.
+        private static string? CategoryForLevel(string? level) => LevelStartPlan.PreferredCategory(level);
+
+        private async Task<Lesson?> GetNextAvailableLessonAsync(string userId, string? preferredCategory)
         {
             var startedLessonIds = await _context.LessonProgress.AsNoTracking()
                 .Where(p => p.UserId == userId)
                 .Select(p => p.LessonId)
                 .ToListAsync();
 
-            return await _context.Lessons
+            var masteredIds = await _context.LessonProgress.AsNoTracking()
+                .Where(p => p.UserId == userId && p.FirstMasteryPassedDate.HasValue)
+                .Select(p => p.LessonId)
+                .ToListAsync();
+            var unlockedIds = await _context.UserLessonUnlocks.AsNoTracking()
+                .Where(u => u.UserId == userId)
+                .Select(u => u.LessonId)
+                .ToListAsync();
+            var passed = masteredIds.Concat(unlockedIds).ToHashSet();
+
+            var reachable = _context.Lessons
                 .Where(l => l.IsPublished && !startedLessonIds.Contains(l.Id) &&
                     CorePathCategories.Contains(l.Category!.Name) &&
                     !_context.LessonPrerequisites.Any(required => required.LessonId == l.Id &&
-                        !_context.LessonProgress.Any(done => done.UserId == userId &&
-                            done.LessonId == required.PrerequisiteLessonId && done.FirstMasteryPassedDate.HasValue)))
-                .Include(l => l.Category)
+                        !passed.Contains(required.PrerequisiteLessonId)))
+                .Include(l => l.Category);
+
+            if (preferredCategory != null)
+            {
+                var preferred = await reachable
+                    .Where(l => l.Category!.Name == preferredCategory)
+                    .OrderBy(l => l.DisplayOrder)
+                    .FirstOrDefaultAsync();
+                if (preferred != null) return preferred;
+            }
+
+            return await reachable
                 .OrderBy(l => l.Category!.DisplayOrder)
                 .ThenBy(l => l.DisplayOrder)
                 .FirstOrDefaultAsync();

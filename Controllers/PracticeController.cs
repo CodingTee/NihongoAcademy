@@ -14,6 +14,7 @@ namespace NihongoAcademy.Controllers
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly LessonMasteryService _masteryService;
+        private readonly LessonAccessService _access;
         private readonly AudioAssetService _audioAssets;
         private readonly XpService _xpService;
         private readonly IAppClock _clock;
@@ -22,12 +23,14 @@ namespace NihongoAcademy.Controllers
             ApplicationDbContext context,
             UserManager<IdentityUser> userManager,
             LessonMasteryService masteryService,
+            LessonAccessService access,
             AudioAssetService audioAssets,
             XpService xpService, IAppClock clock)
         {
             _context = context;
             _userManager = userManager;
             _masteryService = masteryService;
+            _access = access;
             _audioAssets = audioAssets;
             _xpService = xpService;
             _clock = clock;
@@ -127,12 +130,7 @@ namespace NihongoAcademy.Controllers
 
             if (lesson == null) return NotFound();
 
-            var hasUnmetPrerequisite = await _context.LessonPrerequisites
-                .Where(p => p.LessonId == lessonId)
-                .AnyAsync(p => !_context.LessonProgress.Any(progress =>
-                    progress.UserId == userId &&
-                    progress.LessonId == p.PrerequisiteLessonId &&
-                    progress.FirstMasteryPassedDate.HasValue));
+            var hasUnmetPrerequisite = userId != null && await _access.HasUnmetPrerequisitesAsync(userId, lessonId);
             if (hasUnmetPrerequisite)
             {
                 TempData["Message"] = "Complete the required previous lesson before opening this practice.";
@@ -235,12 +233,7 @@ namespace NihongoAcademy.Controllers
                 (expectedAnswer == null && exerciseType != "production"))
                 return BadRequest();
 
-            if (await _context.LessonPrerequisites
-                .Where(p => p.LessonId == lessonId)
-                .AnyAsync(p => !_context.LessonProgress.Any(progress =>
-                    progress.UserId == userId &&
-                    progress.LessonId == p.PrerequisiteLessonId &&
-                    progress.FirstMasteryPassedDate.HasValue)))
+            if (await _access.HasUnmetPrerequisitesAsync(userId, lessonId))
                 return Forbid();
 
             static string NormalizeAnswer(string value) =>
@@ -309,12 +302,7 @@ namespace NihongoAcademy.Controllers
             if (activity == null) return BadRequest();
             if (answer?.Length > 2000) return BadRequest();
 
-            if (await _context.LessonPrerequisites
-                .Where(p => p.LessonId == lessonId)
-                .AnyAsync(p => !_context.LessonProgress.Any(progress =>
-                    progress.UserId == userId &&
-                    progress.LessonId == p.PrerequisiteLessonId &&
-                    progress.FirstMasteryPassedDate.HasValue)))
+            if (await _access.HasUnmetPrerequisitesAsync(userId, lessonId))
                 return Forbid();
 
             var normalize = (string value) => string.Concat(value.Where(c => !char.IsWhiteSpace(c))).Trim();
@@ -367,12 +355,7 @@ namespace NihongoAcademy.Controllers
 
             if (lesson == null) return NotFound();
 
-            if (await _context.LessonPrerequisites
-                .Where(p => p.LessonId == lessonId)
-                .AnyAsync(p => !_context.LessonProgress.Any(progress =>
-                    progress.UserId == userId &&
-                    progress.LessonId == p.PrerequisiteLessonId &&
-                    progress.FirstMasteryPassedDate.HasValue)))
+            if (userId != null && await _access.HasUnmetPrerequisitesAsync(userId, lessonId))
             {
                 TempData["Message"] = "Complete the required previous lesson before opening this quiz.";
                 return RedirectToAction("Index", "Lessons");
@@ -425,16 +408,19 @@ namespace NihongoAcademy.Controllers
         public async Task<IActionResult> Grammar()
         {
             var userId = _userManager.GetUserId(User)!;
+            var passedLessonIds = await _access.GetPassedLessonIdsAsync(userId);
+            // Prerequisites must be included: the filter below runs in memory, and a
+            // navigation that is not loaded is an empty collection, which would make
+            // every lesson look unlocked.
             var links = await _context.LessonGrammarPoints
-                .Where(link => link.Lesson!.IsPublished &&
-                    !link.Lesson.Prerequisites.Any(prerequisite =>
-                        !prerequisite.PrerequisiteLesson!.ProgressRecords.Any(progress =>
-                            progress.UserId == userId && progress.FirstMasteryPassedDate.HasValue)))
-                .Include(link => link.Lesson)
+                .Where(link => link.Lesson!.IsPublished)
+                .Include(link => link.Lesson).ThenInclude(lesson => lesson!.Prerequisites)
                 .Include(link => link.GrammarPoint)
                 .OrderBy(link => link.Lesson!.DisplayOrder)
                 .ThenBy(link => link.DisplayOrder)
                 .ToListAsync();
+            links = links.Where(link => link.Lesson!.Prerequisites.All(
+                prerequisite => passedLessonIds.Contains(prerequisite.PrerequisiteLessonId))).ToList();
 
             var grammarIds = links.Select(link => link.GrammarPointId).Distinct().ToList();
             var attempts = await _context.PracticeAttempts
@@ -498,10 +484,7 @@ namespace NihongoAcademy.Controllers
                 .FirstOrDefaultAsync(item => item.GrammarPointId == grammarPointId && item.Lesson!.IsPublished);
             if (link?.GrammarPoint == null || link.Lesson == null) return BadRequest();
 
-            var prerequisiteIds = link.Lesson.Prerequisites.Select(item => item.PrerequisiteLessonId).ToList();
-            var masteredPrerequisiteCount = await _context.LessonProgress.CountAsync(progress =>
-                progress.UserId == userId && prerequisiteIds.Contains(progress.LessonId) && progress.FirstMasteryPassedDate.HasValue);
-            if (masteredPrerequisiteCount != prerequisiteIds.Count)
+            if (await _access.HasUnmetPrerequisitesAsync(userId, link.LessonId))
                 return Forbid();
 
             var expected = exerciseType == "grammar-meaning"
@@ -679,8 +662,7 @@ namespace NihongoAcademy.Controllers
                 .OrderBy(passage => passage.DisplayOrder).ToListAsync();
             if (!string.IsNullOrWhiteSpace(level)) passages = passages.Where(passage => passage.Level == level.ToUpperInvariant()).ToList();
 
-            var stableLessons = await _context.LessonProgress.Where(progress => progress.UserId == userId && progress.FirstMasteryPassedDate.HasValue)
-                .Select(progress => progress.LessonId).ToListAsync();
+            var stableLessons = await _access.GetPassedLessonIdsAsync(userId);
             var knownVocabulary = await _context.LessonVocabulary.Where(link =>
                 link.Lesson!.ProgressRecords.Any(progress => progress.UserId == userId && progress.FirstMasteryPassedDate.HasValue))
                 .Select(link => link.VocabularyId).Distinct().ToListAsync();
@@ -708,7 +690,7 @@ namespace NihongoAcademy.Controllers
                 .Include(p => p.GrammarPoint).Include(p => p.Questions).Include(p => p.Vocabulary).ThenInclude(link => link.Vocabulary)
                 .SingleOrDefaultAsync(p => p.Id == id);
             if (passage == null) return NotFound();
-            var stableLessons = await _context.LessonProgress.Where(p => p.UserId == userId && p.FirstMasteryPassedDate.HasValue).Select(p => p.LessonId).ToListAsync();
+            var stableLessons = await _access.GetPassedLessonIdsAsync(userId);
             if (passage.Lesson?.Prerequisites.Any(p => !stableLessons.Contains(p.PrerequisiteLessonId)) == true)
                 return RedirectToAction(nameof(ReadingLibrary));
 
@@ -733,9 +715,9 @@ namespace NihongoAcademy.Controllers
             var question = await _context.ReadingQuestions.Include(q => q.ReadingPassage).ThenInclude(p => p!.Lesson)
                 .ThenInclude(l => l!.Prerequisites).SingleOrDefaultAsync(q => q.Id == questionId && q.ReadingPassageId == passageId);
             if (question?.ReadingPassage == null) return BadRequest();
-            var prerequisiteIds = question.ReadingPassage.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            var masteredPrerequisites = await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue);
-            if (masteredPrerequisites != prerequisiteIds.Count) return Forbid();
+            if (question.ReadingPassage.Lesson != null &&
+                await _access.HasUnmetPrerequisitesAsync(userId, question.ReadingPassage.Lesson.Id))
+                return Forbid();
 
             var acceptedAnswers = question.CorrectAnswer.Split('|', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
             var isCorrect = AnswerEvaluationPolicy.MatchesAny(answer, acceptedAnswers);
@@ -762,7 +744,7 @@ namespace NihongoAcademy.Controllers
                 .OrderBy(task => task.DisplayOrder).ToListAsync();
             if (level != null) tasks = tasks.Where(task => task.Level == level).ToList();
             if (!string.IsNullOrWhiteSpace(type)) tasks = tasks.Where(task => task.TaskType == type).ToList();
-            var stableLessons = await _context.LessonProgress.Where(p => p.UserId == userId && p.FirstMasteryPassedDate.HasValue).Select(p => p.LessonId).ToListAsync();
+            var stableLessons = await _access.GetPassedLessonIdsAsync(userId);
             var taskIds = tasks.Select(task => task.Id).ToList();
             var submissions = await _context.WritingSubmissions.Where(s => s.UserId == userId && taskIds.Contains(s.WritingTaskId)).ToListAsync();
             var model = tasks.Select(task =>
@@ -781,9 +763,8 @@ namespace NihongoAcademy.Controllers
             var userId = _userManager.GetUserId(User)!;
             var task = await _context.WritingTasks.Include(t => t.Lesson).ThenInclude(l => l!.Prerequisites).Include(t => t.GrammarPoint).SingleOrDefaultAsync(t => t.Id == id);
             if (task == null) return NotFound();
-            var prerequisiteIds = task.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            var masteredCount = await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue);
-            if (masteredCount != prerequisiteIds.Count) return RedirectToAction(nameof(WritingLibrary));
+            if (task.Lesson != null && await _access.HasUnmetPrerequisitesAsync(userId, task.Lesson.Id))
+                return RedirectToAction(nameof(WritingLibrary));
             var history = await _context.WritingSubmissions.Where(s => s.UserId == userId && s.WritingTaskId == id).OrderByDescending(s => s.SubmittedAt).ToListAsync();
             return View(nameof(WritingWorkspace), new WritingWorkspaceViewModel { Task = task, History = history, IsMastered = HasStableWritingMastery(history),
                 Steps = DeserializeList(task.StepsJson), Requirements = DeserializeList(task.RequirementsJson), Checklist = DeserializeList(task.ChecklistJson) });
@@ -797,8 +778,7 @@ namespace NihongoAcademy.Controllers
             if (string.IsNullOrWhiteSpace(content) || content.Length > 4000) return BadRequest();
             var task = await _context.WritingTasks.Include(t => t.Lesson).ThenInclude(l => l!.Prerequisites).SingleOrDefaultAsync(t => t.Id == taskId);
             if (task == null) return BadRequest();
-            var prerequisiteIds = task.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            if (await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue) != prerequisiteIds.Count) return Forbid();
+            if (task.Lesson != null && await _access.HasUnmetPrerequisitesAsync(userId, task.Lesson.Id)) return Forbid();
 
             var evaluation = EvaluateWriting(task, content);
             var previousId = await _context.WritingSubmissions.Where(s => s.UserId == userId && s.WritingTaskId == taskId)
@@ -850,7 +830,7 @@ namespace NihongoAcademy.Controllers
                 .OrderBy(task => task.DisplayOrder).ToListAsync();
             if (level != null) tasks = tasks.Where(task => task.Level == level).ToList();
             if (!string.IsNullOrWhiteSpace(type)) tasks = tasks.Where(task => task.TaskType == type).ToList();
-            var stableLessons = await _context.LessonProgress.Where(p => p.UserId == userId && p.FirstMasteryPassedDate.HasValue).Select(p => p.LessonId).ToListAsync();
+            var stableLessons = await _access.GetPassedLessonIdsAsync(userId);
             var taskIds = tasks.Select(task => task.Id).ToList();
             var attempts = await _context.SpeakingAttempts.Where(a => a.UserId == userId && taskIds.Contains(a.SpeakingTaskId)).ToListAsync();
             var model = tasks.Select(task =>
@@ -869,9 +849,8 @@ namespace NihongoAcademy.Controllers
             var userId = _userManager.GetUserId(User)!;
             var task = await _context.SpeakingTasks.Include(t => t.Lesson).ThenInclude(l => l!.Prerequisites).SingleOrDefaultAsync(t => t.Id == id);
             if (task == null) return NotFound();
-            var prerequisiteIds = task.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            var masteredCount = await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue);
-            if (masteredCount != prerequisiteIds.Count) return RedirectToAction(nameof(SpeakingLibrary));
+            if (task.Lesson != null && await _access.HasUnmetPrerequisitesAsync(userId, task.Lesson.Id))
+                return RedirectToAction(nameof(SpeakingLibrary));
             var history = await _context.SpeakingAttempts.Where(a => a.UserId == userId && a.SpeakingTaskId == id).OrderByDescending(a => a.AttemptedAt).ToListAsync();
             return View(nameof(SpeakingWorkspace), new SpeakingWorkspaceViewModel { Task = task, History = history, IsMastered = HasStableSpeakingMastery(history),
                 Steps = DeserializeList(task.ResponseStepsJson), Requirements = DeserializeList(task.RequirementsJson), Checklist = DeserializeList(task.ChecklistJson) });
@@ -886,8 +865,7 @@ namespace NihongoAcademy.Controllers
             inputMode = inputMode.Equals("voice", StringComparison.OrdinalIgnoreCase) ? "voice" : "typed";
             var task = await _context.SpeakingTasks.Include(t => t.Lesson).ThenInclude(l => l!.Prerequisites).SingleOrDefaultAsync(t => t.Id == taskId);
             if (task == null) return BadRequest();
-            var prerequisiteIds = task.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            if (await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue) != prerequisiteIds.Count) return Forbid();
+            if (task.Lesson != null && await _access.HasUnmetPrerequisitesAsync(userId, task.Lesson.Id)) return Forbid();
 
             var evaluation = EvaluateSpeaking(task, transcript);
             var attempt = new SpeakingAttempt { UserId = userId, SpeakingTaskId = taskId, Transcript = transcript.Trim(), InputMode = inputMode,
@@ -929,7 +907,7 @@ namespace NihongoAcademy.Controllers
                 .OrderBy(t => t.DisplayOrder).ToListAsync();
             if (level != null) tasks = tasks.Where(t => t.Level == level).ToList();
             if (!string.IsNullOrWhiteSpace(type)) tasks = tasks.Where(t => t.TaskType == type).ToList();
-            var stableLessons = await _context.LessonProgress.Where(p => p.UserId == userId && p.FirstMasteryPassedDate.HasValue).Select(p => p.LessonId).ToListAsync();
+            var stableLessons = await _access.GetPassedLessonIdsAsync(userId);
             var taskIds = tasks.Select(t => t.Id).ToList();
             var attempts = await _context.ListeningAttempts.Where(a => a.UserId == userId && taskIds.Contains(a.ListeningTaskId)).ToListAsync();
             var model = tasks.Select(task =>
@@ -950,8 +928,7 @@ namespace NihongoAcademy.Controllers
             var task = await _context.ListeningTasks.Include(t => t.Lesson).ThenInclude(l => l!.Prerequisites).Include(t => t.Questions)
                 .SingleOrDefaultAsync(t => t.Id == id);
             if (task == null) return NotFound();
-            var prerequisiteIds = task.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            if (await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue) != prerequisiteIds.Count)
+            if (task.Lesson != null && await _access.HasUnmetPrerequisitesAsync(userId, task.Lesson.Id))
                 return RedirectToAction(nameof(ListeningLibrary));
             var history = await _context.ListeningAttempts.Where(a => a.UserId == userId && a.ListeningTaskId == id).OrderByDescending(a => a.AttemptedAt).ToListAsync();
             var accuracy = history.Count == 0 ? 0 : (int)Math.Round(history.Count(a => a.IsCorrect) * 100d / history.Count);
@@ -967,8 +944,8 @@ namespace NihongoAcademy.Controllers
             var question = await _context.ListeningQuestions.Include(q => q.ListeningTask).ThenInclude(t => t!.Lesson).ThenInclude(l => l!.Prerequisites)
                 .SingleOrDefaultAsync(q => q.Id == questionId && q.ListeningTaskId == taskId);
             if (question?.ListeningTask == null) return BadRequest();
-            var prerequisiteIds = question.ListeningTask.Lesson?.Prerequisites.Select(p => p.PrerequisiteLessonId).ToList() ?? new();
-            if (await _context.LessonProgress.CountAsync(p => p.UserId == userId && prerequisiteIds.Contains(p.LessonId) && p.FirstMasteryPassedDate.HasValue) != prerequisiteIds.Count) return Forbid();
+            if (question.ListeningTask.Lesson != null &&
+                await _access.HasUnmetPrerequisitesAsync(userId, question.ListeningTask.Lesson.Id)) return Forbid();
             var accepted = question.CorrectAnswer.Split('|', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
             var isCorrect = AnswerEvaluationPolicy.MatchesAny(answer, accepted);
             playbackMode = playbackMode.Equals("slow", StringComparison.OrdinalIgnoreCase) ? "slow" : "natural";
