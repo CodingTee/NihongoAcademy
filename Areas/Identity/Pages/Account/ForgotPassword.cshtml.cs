@@ -33,6 +33,9 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
         /// <summary>The account's security question, shown on step 2.</summary>
         public string SecurityQuestion { get; set; } = string.Empty;
 
+        /// <summary>True when the account has a security question to answer in step 2.</summary>
+        public bool HasSecurityQuestion { get; set; }
+
         /// <summary>Shown after the reset attempt completes.</summary>
         public bool Done { get; set; }
 
@@ -90,31 +93,23 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
                 {
                     var question = (await _userManager.GetClaimsAsync(user))
                         .FirstOrDefault(c => c.Type == "SecurityQuestion")?.Value;
+                    SecurityQuestion = question ?? string.Empty;
+                    HasSecurityQuestion = !string.IsNullOrEmpty(question);
 
-                    if (!string.IsNullOrEmpty(question))
-                    {
-                        // Account has a security question -> ask it before resetting.
-                        SecurityQuestion = question;
-                        Step = 2;
-                        return Page();
-                    }
-
-                    // Legacy account without a security question: reset directly.
-                    await ResetPasswordAsync(user, email);
+                    // Always collect the new password on step 2. Resetting here would use an
+                    // empty password (step 1 has no password field) and fail silently.
+                    Step = 2;
+                    // Clear the posted Step=1 so asp-for renders value="2"; otherwise the
+                    // hidden field keeps posting 1 and step 2 never runs.
+                    ModelState.Remove(nameof(Step));
+                    return Page();
                 }
 
                 Done = true;
                 return Page();
             }
 
-            // Step 2: verify the security answer, then reset the password.
-            var answer = Input.SecurityAnswer?.Trim() ?? string.Empty;
-            if (string.IsNullOrEmpty(answer))
-            {
-                ModelState.AddModelError(string.Empty, "Please answer your security question.");
-                await LoadQuestionForDisplayAsync(Input.Email);
-                return Page();
-            }
+            // Step 2: verify the security answer when the account has one, then reset.
             if (string.IsNullOrWhiteSpace(Input.NewPassword) || Input.NewPassword.Length < 8)
             {
                 ModelState.AddModelError(string.Empty, "Please choose a new password (at least 8 characters).");
@@ -128,23 +123,40 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
                 return Page();
             }
 
-            var user2 = await _userManager.FindByEmailAsync(Input.Email?.Trim() ?? string.Empty);
-            if (user2 != null)
+            var email2 = Input.Email?.Trim() ?? string.Empty;
+            var user2 = await _userManager.FindByEmailAsync(email2);
+            if (user2 == null)
             {
-                var storedHash = (await _userManager.GetClaimsAsync(user2))
-                    .FirstOrDefault(c => c.Type == "SecurityAnswerHash")?.Value;
+                Done = true;
+                return Page();
+            }
 
-                // Accounts created before this feature have no stored answer; reset directly.
-                if (string.IsNullOrEmpty(storedHash) || SecurityAnswerHasher.Verify(answer, storedHash))
+            var claims = await _userManager.GetClaimsAsync(user2);
+            var question2 = claims.FirstOrDefault(c => c.Type == "SecurityQuestion")?.Value;
+            var storedHash = claims.FirstOrDefault(c => c.Type == "SecurityAnswerHash")?.Value;
+            HasSecurityQuestion = !string.IsNullOrEmpty(question2);
+            SecurityQuestion = question2 ?? string.Empty;
+
+            // Only accounts with a question need the answer check. Legacy accounts without
+            // one reach step 2 to supply the new password and are reset directly.
+            if (HasSecurityQuestion)
+            {
+                var answer = Input.SecurityAnswer?.Trim() ?? string.Empty;
+                if (string.IsNullOrEmpty(answer))
                 {
-                    await ResetPasswordAsync(user2, Input.Email?.Trim() ?? string.Empty);
-                }
-                else
-                {
-                    ModelState.AddModelError(string.Empty, "The answer to your security question is incorrect.");
-                    await LoadQuestionForDisplayAsync(Input.Email);
+                    ModelState.AddModelError(string.Empty, "Please answer your security question.");
                     return Page();
                 }
+                if (string.IsNullOrEmpty(storedHash) || !SecurityAnswerHasher.Verify(answer, storedHash))
+                {
+                    ModelState.AddModelError(string.Empty, "The answer to your security question is incorrect.");
+                    return Page();
+                }
+            }
+
+            if (!await ResetPasswordAsync(user2, email2, Input.NewPassword))
+            {
+                return Page();
             }
 
             Done = true;
@@ -162,20 +174,29 @@ namespace NihongoAcademy.Areas.Identity.Pages.Account
             {
                 return;
             }
-            SecurityQuestion = (await _userManager.GetClaimsAsync(user))
+            var question = (await _userManager.GetClaimsAsync(user))
                 .FirstOrDefault(c => c.Type == "SecurityQuestion")?.Value ?? string.Empty;
+            SecurityQuestion = question;
+            HasSecurityQuestion = !string.IsNullOrEmpty(question);
         }
 
-        private async Task ResetPasswordAsync(IdentityUser user, string email)
+        private async Task<bool> ResetPasswordAsync(IdentityUser user, string email, string newPassword)
         {
             var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-            var result = await _userManager.ResetPasswordAsync(user, token, Input.NewPassword);
+            var result = await _userManager.ResetPasswordAsync(user, token, newPassword);
             if (result.Succeeded)
             {
                 // Invalidate any existing sessions for this account.
                 await _userManager.UpdateSecurityStampAsync(user);
                 _logger.LogInformation("Password reset completed for {Email}", email);
+                return true;
             }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+            return false;
         }
     }
 }

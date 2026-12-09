@@ -43,7 +43,10 @@ namespace NihongoAcademy.Data
             await SeedListeningCurriculumAsync(context);
             await SeedLessonPrerequisitesAsync(context);
             if (environment.IsDevelopment())
+            {
                 await SeedDemoProgressAsync(userManager, context);
+                await SeedDemoShowcaseDataAsync(userManager, context);
+            }
             await SeedQuizzesAsync(context);
             await SeedA1FinalAssessmentAsync(context);
             await SeedKanjiFinalAssessmentAsync(context);
