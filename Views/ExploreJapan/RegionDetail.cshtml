@@ -1,7 +1,7 @@
 @using NihongoAcademy.Models.ExploreJapan
 @model Region
 @{
-    ViewData["Title"] = $"{Model.Name} — Regions";
+    ViewData["Title"] = $"{Model.Name}: Regions";
 
     // Background map of all 9 regions (acts as the "where am I" map with the 9 dots).
     var mapImage = "/images/Japan%20Region/Japan.png";
@@ -192,7 +192,7 @@
     {
         <p class="na-showcase-hint">
             <i class="bi bi-cursor-fill"></i>
-            Interactive — drag, click a photo, or press <kbd>←</kbd><kbd>→</kbd>
+            Interactive: drag, click a photo, or press <kbd>←</kbd><kbd>→</kbd>
             <kbd>Space</kbd> to let it wander on its own, <kbd>Enter</kbd> to enlarge,
             <kbd>S</kbd> to hear the name, <kbd>1</kbd>–<kbd>9</kbd> to jump
         </p>
@@ -229,7 +229,7 @@
                                 data-sh-title="@entry.Title"
                                 data-sh-titleja="@entry.TitleJa"
                                 data-sh-note="@(!string.IsNullOrWhiteSpace(entry.Note) ? entry.Note : "")">
-                            <img src="@shots[s].Src" alt="@($"{entry.Title} — {entry.TitleJa}")" loading="@(s == 0 ? "eager" : "lazy")" decoding="async" />
+                            <img src="@shots[s].Src" alt="@($"{entry.Title} · {entry.TitleJa}")" loading="@(s == 0 ? "eager" : "lazy")" decoding="async" />
                         </figure>
                     }
                 </div>
@@ -238,7 +238,7 @@
                 {
                     <button type="button" class="na-sh-extra" data-sh-card
                             data-sh-src="@f.Src"
-                            data-sh-alt="@($"{f.Entry.Title} — {f.Entry.TitleJa} (second frame)")"
+                            data-sh-alt="@($"{f.Entry.Title} · {f.Entry.TitleJa} (second frame)")"
                             data-sh-kind="Must-see highlight"
                             data-sh-title="@f.Entry.Title"
                             data-sh-titleja="@f.Entry.TitleJa"
@@ -321,7 +321,7 @@ else
     <link rel="stylesheet" href="~/css/region-cards.css" asp-append-version="true" />
 
     <span class="na-sh-hint">
-        <i class="bi bi-egg-fried"></i> @dishes.Count dishes — a waterfall of cards with the
+        <i class="bi bi-egg-fried"></i> @dishes.Count dishes: a waterfall of cards with the
         full text; tap any photo to see it full size. Jump here with <kbd>F</kbd>
     </span>
 
@@ -336,7 +336,7 @@ else
                 <article class="na-flow-card na-cul-card @(hasImg ? "" : "is-pending")"
                          data-sh-card="@(hasImg ? "card" : null)"
                          data-sh-src="@d.Src"
-                         data-sh-alt="@($"{d.Entry.Title} — {d.Entry.TitleJa}")"
+                         data-sh-alt="@($"{d.Entry.Title} · {d.Entry.TitleJa}")"
                          data-sh-kind="Regional cuisine"
                          data-sh-title="@d.Entry.Title"
                          data-sh-titleja="@d.Entry.TitleJa"
@@ -372,8 +372,8 @@ else
         <h2>Festivals &amp; events <span class="na-subtitle-jp">祭り</span></h2>
     </div>
     <span class="na-sh-hint">
-        <i class="bi bi-calendar-event"></i> @matsuri.Count festivals, and two seasons to plan around —
-        jump here with <kbd>M</kbd>, on to the game with <kbd>G</kbd>
+        <i class="bi bi-calendar-event"></i> @matsuri.Count festivals, and two seasons to plan around.
+        Jump here with <kbd>M</kbd>, on to the game with <kbd>G</kbd>
     </span>
 
     <div class="na-flow">
@@ -386,12 +386,12 @@ else
                         <span class="na-flow-shot">
                             <button type="button" class="na-flow-shot-btn" data-sh-card
                                     data-sh-src="@m.Src"
-                                    data-sh-alt="@($"{m.Entry.Title} — {m.Entry.TitleJa}")"
+                                    data-sh-alt="@($"{m.Entry.Title} · {m.Entry.TitleJa}")"
                                     data-sh-kind="Festival &amp; events"
                                     data-sh-title="@m.Entry.Title"
                                     data-sh-titleja="@m.Entry.TitleJa"
                                     data-sh-note="@m.Entry.Note"
-                                    aria-label="Enlarge photo: @($"{m.Entry.Title} — {m.Entry.TitleJa}")">
+                                    aria-label="Enlarge photo: @($"{m.Entry.Title} · {m.Entry.TitleJa}")">
                                 <img src="@m.Src" alt="@m.Entry.Title" loading="lazy" decoding="async" />
                                 <span class="na-flow-zoom"><i class="bi bi-expand"></i></span>
                             </button>
@@ -472,7 +472,7 @@ else
     </div>
     <p class="na-showcase-hint">
         <i class="bi bi-lightning-charge-fill"></i>
-        @quiz.Length rounds — @Model.Name food, places and festivals, every round with a photo.
+        @quiz.Length rounds: @Model.Name food, places and festivals, every round with a photo.
         Press <b>Start</b>, then answer in English. Listen with the speaker button any time.
     </p>
 

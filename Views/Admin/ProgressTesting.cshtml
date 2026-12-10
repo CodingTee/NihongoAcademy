@@ -43,7 +43,7 @@
                     <option value="">Select a course stage...</option>
                     @foreach (var stage in Model.Stages)
                     {
-                        <option value="@stage.LessonId">@stage.SequenceNumber. @stage.CategoryName — @stage.StageLabel</option>
+                        <option value="@stage.LessonId">@stage.SequenceNumber. @stage.CategoryName · @stage.StageLabel</option>
                     }
                 </select>
                 <button class="btn btn-na-primary" type="submit"><i class="bi bi-unlock"></i> Apply simulated mastery</button>
