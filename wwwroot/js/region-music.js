@@ -99,7 +99,10 @@
         audio.muted = false;
         var p = audio.play();
         if (p && typeof p.catch === 'function') {
-            p.then(function () { pendingSound = false; });
+            // A refused play() rejects this promise. A bare then() would hand the rejection
+            // down to a promise nobody holds, which surfaces as an uncaught error in the
+            // console on every page load, so the rejection handler stays attached.
+            p.then(function () { pendingSound = false; }, function () { });
             p.catch(function () {
                 /* refused — hum along muted until the next real gesture */
                 mutedFallback = true;

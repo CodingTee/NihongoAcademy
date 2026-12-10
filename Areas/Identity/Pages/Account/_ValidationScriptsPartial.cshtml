@@ -1,0 +1,5 @@
+@* Overrides the partial shipped inside the Identity UI package. That version pulls in
+   jquery.validate and jquery.validate.unobtrusive, but this project no longer ships
+   jQuery, so every Identity page logged "jQuery is not defined" and client-side
+   validation never ran. Server-side validation (DataAnnotations + ModelState) still
+   runs on every POST, which is what the pages rely on. *@
