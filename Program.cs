@@ -151,11 +151,10 @@ using (var scope = app.Services.CreateScope())
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         await DataSeeder.SeedRolesAsync(roleManager);
         var context = services.GetRequiredService<ApplicationDbContext>();
-        if (app.Environment.IsDevelopment())
-        {
-            var userManagerForSeed = services.GetRequiredService<UserManager<IdentityUser>>();
-            await DataSeeder.SeedAdminUserAsync(userManagerForSeed, context, app.Configuration);
-        }
+        // Runs in every environment: a fresh production database needs one administrator,
+        // and demo accounts stay development-only inside the seeder.
+        var userManagerForSeed = services.GetRequiredService<UserManager<IdentityUser>>();
+        await DataSeeder.SeedAdminUserAsync(userManagerForSeed, context, app.Configuration, app.Environment);
 
         var seedOnStartup = app.Configuration.GetValue("DatabaseStartup:SeedOnStartup", false);
         var validateCurriculumOnStartup = app.Configuration.GetValue("DatabaseStartup:ValidateCurriculumOnStartup", false);

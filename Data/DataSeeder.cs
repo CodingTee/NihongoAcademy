@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using NihongoAcademy.Models;
 using NihongoAcademy.Services;
 using System.Security.Cryptography;
@@ -20,8 +21,8 @@ namespace NihongoAcademy.Data
             // Note: db.Database.Migrate() is already called in Program.cs, no need here
 
             await SeedRolesAsync(roleManager);
-            if (environment.IsDevelopment())
-                await SeedAdminUserAsync(userManager, context, configuration);
+            // Seed accounts are created by Program.cs on every startup, so the curriculum
+            // seed does not repeat that work (and does not log a second warning).
             await SeedCategoriesAsync(context);
             await SeedLessonsAsync(context);
             await SeedVocabularyAsync(context);
@@ -134,17 +135,25 @@ namespace NihongoAcademy.Data
             }
         }
 
-        public static async Task SeedAdminUserAsync(UserManager<IdentityUser> userManager, ApplicationDbContext context, IConfiguration configuration)
+        public static async Task SeedAdminUserAsync(
+            UserManager<IdentityUser> userManager,
+            ApplicationDbContext context,
+            IConfiguration configuration,
+            IHostEnvironment environment)
         {
-            // Seed-account passwords resolve from configuration (user-secrets / env / appsettings)
-            // under "AdminSeed:*". No backdoor password travels with the source code. If a value is
-            // not configured, a strong random password is generated and printed to the console once,
-            // so a fresh developer still gets working accounts without a shared, guessable password.
-            string ResolvePassword(string configKey, string accountLabel)
+            // The first administrator has to exist in every environment, otherwise a fresh
+            // production database has no account that can reach /Admin. Demo accounts stay
+            // development-only, and a production admin is created only when a password is
+            // configured, so no generated password leaks into a deployment log.
+            var isDevelopment = environment.IsDevelopment();
+
+            string? ResolvePassword(string configKey, string accountLabel)
             {
                 var configured = configuration[configKey];
                 if (!string.IsNullOrWhiteSpace(configured))
                     return configured;
+
+                if (!isDevelopment) return null;
 
                 var generated = GenerateStrongPassword();
                 Console.WriteLine(
@@ -153,11 +162,15 @@ namespace NihongoAcademy.Data
                 return generated;
             }
 
-            // Seed accounts follow the configured password. An account created before the
-            // value was configured (or with the generated fallback) keeps a stale hash, and
-            // the documented credentials quietly stop working. Only runs when a value exists.
+            // The database owns the password. Configuration is only the initial value used
+            // when an account is created, so a password changed in the app survives restarts.
+            // Opt in with AdminSeed:SyncPasswordsOnStartup to repair accounts whose hash went
+            // stale before the value was configured, then switch it back off.
+            var syncPasswordsOnStartup = configuration.GetValue("AdminSeed:SyncPasswordsOnStartup", false);
+
             async Task SyncConfiguredPasswordAsync(IdentityUser user, string configKey, string accountLabel)
             {
+                if (!syncPasswordsOnStartup) return;
                 var configured = configuration[configKey];
                 if (string.IsNullOrWhiteSpace(configured)) return;
                 if (await userManager.CheckPasswordAsync(user, configured)) return;
@@ -181,60 +194,90 @@ namespace NihongoAcademy.Data
 
             if (admin == null)
             {
-                admin = new IdentityUser
+                var adminPassword = ResolvePassword("AdminSeed:AdminPassword", "admin");
+                if (adminPassword == null)
                 {
-                    UserName = adminEmail,
-                    Email = adminEmail,
-                    EmailConfirmed = true,
-                    PhoneNumber = "+60123456789",
-                    PhoneNumberConfirmed = true
-                };
-                await userManager.CreateAsync(admin, ResolvePassword("AdminSeed:AdminPassword", "admin"));
+                    Console.WriteLine(
+                        "[DataSeeder] No administrator account was created because 'AdminSeed:AdminPassword' " +
+                        "is not configured. Set it to the initial password, restart once, then change the " +
+                        "password inside the app.");
+                }
+                else
+                {
+                    admin = new IdentityUser
+                    {
+                        UserName = adminEmail,
+                        Email = adminEmail,
+                        EmailConfirmed = true,
+                        PhoneNumber = "+60123456789",
+                        PhoneNumberConfirmed = true
+                    };
+                    await userManager.CreateAsync(admin, adminPassword);
+                }
             }
 
             // 始终确保管理员账号拥有 SuperAdmin 角色（可管理角色账号的最高权限），
             // 避免历史数据中账号存在但角色缺失，导致登录后看不到管理面板
             // （/Admin 受 [Authorize(Roles="Admin,SuperAdmin")] 保护）。
-            if (!await userManager.IsInRoleAsync(admin, "SuperAdmin"))
+            if (admin != null && !await userManager.IsInRoleAsync(admin, "SuperAdmin"))
             {
                 await userManager.AddToRoleAsync(admin, "SuperAdmin");
             }
 
-            var studentEmail = "student@nihongoacademy.com";
-            var student = await userManager.FindByEmailAsync(studentEmail);
-            if (student == null)
+            if (admin != null)
+                await SyncConfiguredPasswordAsync(admin, "AdminSeed:AdminPassword", "admin");
+
+            if (isDevelopment)
             {
-                student = new IdentityUser
+                var studentEmail = "student@nihongoacademy.com";
+                var student = await userManager.FindByEmailAsync(studentEmail);
+                if (student == null)
                 {
-                    UserName = studentEmail,
-                    Email = studentEmail,
-                    EmailConfirmed = true
-                };
-                await userManager.CreateAsync(student, ResolvePassword("AdminSeed:StudentPassword", "student"));
-            }
-            if (!await userManager.IsInRoleAsync(student, "Student"))
-            {
-                await userManager.AddToRoleAsync(student, "Student");
+                    student = new IdentityUser
+                    {
+                        UserName = studentEmail,
+                        Email = studentEmail,
+                        EmailConfirmed = true
+                    };
+                    await userManager.CreateAsync(student, ResolvePassword("AdminSeed:StudentPassword", "student")!);
+                }
+                if (!await userManager.IsInRoleAsync(student, "Student"))
+                {
+                    await userManager.AddToRoleAsync(student, "Student");
+                }
+
+                await SyncConfiguredPasswordAsync(student, "AdminSeed:StudentPassword", "student");
             }
 
+            // Demo account: always present in development (a random password is generated when
+            // none is configured). On a host it is created only when AdminSeed:DemoPassword is
+            // set, so a publicly usable showcase login is always an explicit decision.
             const string demoEmail = "demo@nihongoacademy.com";
             var demo = await userManager.FindByEmailAsync(demoEmail);
             if (demo == null)
             {
-                demo = new IdentityUser { UserName = demoEmail, Email = demoEmail, EmailConfirmed = true };
-                await userManager.CreateAsync(demo, ResolvePassword("AdminSeed:DemoPassword", "demo"));
+                var demoPassword = ResolvePassword("AdminSeed:DemoPassword", "demo");
+                if (demoPassword != null)
+                {
+                    demo = new IdentityUser { UserName = demoEmail, Email = demoEmail, EmailConfirmed = true };
+                    await userManager.CreateAsync(demo, demoPassword);
+                }
             }
-            if (!await userManager.IsInRoleAsync(demo, "Student"))
-                await userManager.AddToRoleAsync(demo, "Student");
 
-            await SyncConfiguredPasswordAsync(admin, "AdminSeed:AdminPassword", "admin");
-            await SyncConfiguredPasswordAsync(student, "AdminSeed:StudentPassword", "student");
-            await SyncConfiguredPasswordAsync(demo, "AdminSeed:DemoPassword", "demo");
+            if (demo != null)
+            {
+                if (!await userManager.IsInRoleAsync(demo, "Student"))
+                    await userManager.AddToRoleAsync(demo, "Student");
+
+                await SyncConfiguredPasswordAsync(demo, "AdminSeed:DemoPassword", "demo");
+            }
 
             // Rows written before the level list was fixed ("A1", "JLPT N4") cannot be
             // shown by the settings dropdown and quietly reset every recommendation.
             // Curriculum seeding only runs on an empty database, so repair them here.
-            var demoProfile = await context.UserProfiles.FirstOrDefaultAsync(profile => profile.UserId == demo.Id);
+            var demoProfile = demo == null
+                ? null
+                : await context.UserProfiles.FirstOrDefaultAsync(profile => profile.UserId == demo.Id);
             if (demoProfile != null && !string.IsNullOrWhiteSpace(demoProfile.CurrentLevel)
                 && !LevelStartPlan.IsKnownLevel(demoProfile.CurrentLevel))
             {
