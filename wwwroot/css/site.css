@@ -1,4 +1,4 @@
-/* ===== NihongoAcademy — Japanese aesthetic theme ===== */
+/* ===== NihongoAcademy: Japanese aesthetic theme ===== */
 
 :root {
     --na-primary: #ee96a4;
@@ -20,13 +20,13 @@
     --na-radius: 12px;
     --na-radius-sm: 8px;
     --na-transition: 0.3s ease;
-    /* Cohesive sakura button — a soft pink monochrome gradient (no purple),
+    /* Cohesive sakura button: a soft pink monochrome gradient (no purple),
        so it reads calm and on-brand instead of a clashing rainbow. The 220%
        size lets the hover slide gently between a deeper rose and a lighter
        pink for a subtle shimmer. */
     --na-btn-grad: linear-gradient(110deg, #d96d80 0%, #ee96a4 30%, #f6bcc8 55%, #ee96a4 78%, #d96d80 100%);
     --na-btn-grad-size: 220% 100%;
-    /* Clean white text on the pink fill — high contrast, no more muddy clash. */
+    /* Clean white text on the pink fill: high contrast, no more muddy clash. */
     --na-btn-text: #ffffff;
 }
 
@@ -237,7 +237,7 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* Hide the inline streak badge on mobile — the collapsed capsule has no room */
+/* Hide the inline streak badge on mobile: the collapsed capsule has no room */
 @media (max-width: 991px) {
     .na-nav-streak {
         display: none;
@@ -591,7 +591,7 @@ a:hover {
     background: var(--na-sakura-light);
 }
 
-/* Explicit overrides — keep button colors when used as <a> inside .na-app
+/* Explicit overrides: keep button colors when used as <a> inside .na-app
    (the generic .na-app a rule above has higher specificity and would
    otherwise turn red text on red background, making buttons invisible). */
 .na-app .btn-na-primary,
@@ -613,7 +613,7 @@ a:hover {
     background: var(--na-sakura-light);
 }
 
-/* Disabled state — same as Bootstrap for clarity */
+/* Disabled state: same as Bootstrap for clarity */
 .na-app .btn-na-primary[disabled],
 .na-app .btn-na-primary.disabled {
     background: var(--na-primary-light);
@@ -639,7 +639,7 @@ a:hover {
     transform: translateY(-2px);
 }
 
-/* Flashcard grid — all tiles in a row have the SAME height regardless of
+/* Flashcard grid: all tiles in a row have the SAME height regardless of
    how many lines the Japanese / English text wraps to. */
 .na-card-grid {
     display: flex;
@@ -1460,19 +1460,19 @@ a:hover {
 .bg-na-sakura { background-color: var(--na-sakura-light) !important; }
 .border-na { border-color: var(--na-border) !important; }
 
-/* ===== Mastery accent (purple) — replaces Bootstrap green for mastery state ===== */
+/* ===== Mastery accent (purple): replaces Bootstrap green for mastery state ===== */
 .text-na-accent { color: var(--na-secondary-dark) !important; }
 .bg-na-accent { background-color: var(--na-secondary-dark) !important; }
 .border-na-accent { border-color: var(--na-secondary) !important; }
 
-/* Page title icon — consistent inline icon for h2/h3 headings */
+/* Page title icon: consistent inline icon for h2/h3 headings */
 .na-page-icon {
     color: var(--na-primary);
     margin-right: 0.4rem;
     font-size: 0.9em;
 }
 
-/* Japanese subtitle — unified style across all page headings */
+/* Japanese subtitle: unified style across all page headings */
 .na-subtitle-jp {
     font-size: 0.85rem;
     color: var(--na-text-muted);
@@ -1833,7 +1833,7 @@ a:hover {
 }
 
 /* Theme-integrated login */
-/* ===== Login — premium centered card ===== */
+/* ===== Login: premium centered card ===== */
 
 .na-login-page {
     position: relative;
@@ -2323,7 +2323,7 @@ a:hover {
     .na-login-remember { font-size: .8rem; }
 }
 
-/* ===== Register — same centered card + cherry tree as login ===== */
+/* ===== Register: same centered card + cherry tree as login ===== */
 
 .na-register-page {
     position: relative;
@@ -2851,7 +2851,7 @@ a:hover {
     border-color: var(--na-primary);
 }
 
-/* Onboarding page (outside .na-app) — map Bootstrap's blue outline-primary
+/* Onboarding page (outside .na-app): map Bootstrap's blue outline-primary
    buttons (avatar mode switcher) to the brand lavender. NOTE: Bootstrap here
    is 5.1, which compiles literal colors for hover/active instead of using
    --bs-btn-* vars, so we must override the properties explicitly. */
@@ -2936,7 +2936,7 @@ a:hover {
     border-color: var(--na-primary);
 }
 
-/* ===== Manage area — unified label & button sizing ===== */
+/* ===== Manage area: unified label & button sizing ===== */
 /* Make default Identity .form-label look like .na-form-label inside manage cards */
 .na-manage-card .form-label:not(.na-form-label) {
     font-size: 0.85rem;
@@ -3072,7 +3072,7 @@ a:hover {
     flex-wrap: wrap;
 }
 
-/* ===== Homepage: Continue Learning — Horizontal Large Card ===== */
+/* ===== Homepage: Continue Learning: Horizontal Large Card ===== */
 .na-continue-card-h {
     background: var(--na-surface);
     border: 1px solid var(--na-border);
@@ -3131,7 +3131,7 @@ a:hover {
     }
 }
 
-/* ===== Homepage: Quick Progress — Compact Row ===== */
+/* ===== Homepage: Quick Progress: Compact Row ===== */
 .na-quick-stats-row {
     display: flex;
     align-items: center;
@@ -4600,7 +4600,7 @@ a.na-tab--active:hover i {
     }
 }
 
-/* Solo tile — when Regions is the only CTA (other categories moved into Regions) */
+/* Solo tile: when Regions is the only CTA (other categories moved into Regions) */
 .na-explore-preview-tile--solo {
     min-height: 130px;
     padding: 1.5rem 1rem;
@@ -4717,7 +4717,7 @@ a.na-explore-preview-tile:focus {
     margin-top: 6px;
 }
 
-/* Header with inline CTA — text on the left (centered), CTA on the right */
+/* Header with inline CTA: text on the left (centered), CTA on the right */
 .na-video-embed-header--with-cta {
     display: flex;
     align-items: center;
@@ -4783,7 +4783,7 @@ a.na-explore-preview-tile:focus {
     }
 }
 
-/* Left-aligned header variant — overrides the default centered alignment */
+/* Left-aligned header variant: overrides the default centered alignment */
 .na-video-embed-header--left {
     text-align: left;
 }
@@ -4963,7 +4963,7 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   PRACTICE SYSTEM — Redesigned
+   PRACTICE SYSTEM: Redesigned
    ========================================== */
 
 /* -- Today's Practice Stats -- */
@@ -5219,7 +5219,7 @@ a.na-explore-preview-tile:focus {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
-/* These cards are <a> tags, so they must be told to be BLOCK — left as the
+/* These cards are <a> tags, so they must be told to be BLOCK: left as the
    default `inline` the border fragments around the text lines and the card
    turns into those half-open "ghost" boxes. */
 .na-mode-card {
@@ -5834,7 +5834,7 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   EXPLORE JAPAN — INDEX TILES (6 categories)
+   EXPLORE JAPAN: INDEX TILES (6 categories)
    ========================================== */
 
 .na-explore-tiles {
@@ -5922,7 +5922,7 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   EXPLORE JAPAN — DETAIL PAGES (6 category views)
+   EXPLORE JAPAN: DETAIL PAGES (6 category views)
    ========================================== */
 
 .na-explore-backbar {
@@ -6053,7 +6053,7 @@ a.na-explore-preview-tile:focus {
     text-decoration: underline;
 }
 
-/* Accent helpers — used by the card icon circle color */
+/* Accent helpers: used by the card icon circle color */
 .na-accent-na-primary {
     background: var(--na-primary, #ee96a4);
     color: #FFFFFF;
@@ -6082,7 +6082,7 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   REGIONS PAGE — HERO + 9-TILE GRID
+   REGIONS PAGE: HERO + 9-TILE GRID
    ========================================== */
 
 .na-region-hero {
@@ -6096,7 +6096,7 @@ a.na-explore-preview-tile:focus {
     /* Soft sakura-pink gradient. This used to be a cold white→grey wash
        (#FFFFFF → #F4F7FA → #E1E4E7) which read as a blank white card and
        clashed with the pink accent used everywhere else on the page. The two
-       map cards inside stay white on purpose — their PNGs have white
+       map cards inside stay white on purpose: their PNGs have white
        backgrounds, so a pink card would show a white rectangle. */
     background:
         radial-gradient(ellipse at 0% 0%, rgba(255, 243, 248, 0.95) 0%, rgba(255, 255, 255, 0) 58%),
@@ -6107,7 +6107,7 @@ a.na-explore-preview-tile:focus {
 /* The card is a 2-row flex column: row 1 = the silhouette layer, row 2 = the
    地名 pill. Because the pill is a real layout row *after* the artwork, the
    artwork only gets the height that's left over and can never slide under the
-   text — the old bug was a background image painted behind the pill, which
+   text: the old bug was a background image painted behind the pill, which
    left the pill sitting on top of the silhouette.
    Sizing each silhouette with `contain` also stops the tall ones (Tōhoku)
    and the wide ones (Chūgoku) from being cropped by `overflow:hidden`. */
@@ -6132,7 +6132,7 @@ a.na-explore-preview-tile:focus {
     padding: 0.9rem 1.15rem 0.75rem;
     transition: transform 0.25s ease;
 }
-/* Row 1 — takes every pixel the pill doesn't need; contain keeps all 9
+/* Row 1: takes every pixel the pill doesn't need; contain keeps all 9
    silhouettes fully visible and centred. */
 .na-region-hero-seal-art {
     flex: 1 1 auto;
@@ -6167,7 +6167,7 @@ a.na-explore-preview-tile:focus {
     text-overflow: ellipsis;
 }
 
-/* Old full-bleed bg / overlay are unused on the detail page now — keep
+/* Old full-bleed bg / overlay are unused on the detail page now: keep
    them in the stylesheet so legacy markup (if any) doesn't break, but the
    detail page no longer emits these elements. */
 .na-region-hero-bg { display: none; }
@@ -6206,7 +6206,7 @@ a.na-explore-preview-tile:focus {
 .na-region-listing-hero-overlay {
     position: absolute;
     inset: 0;
-    /* Transparent overlay — let the peachy hero background show through.
+    /* Transparent overlay: let the peachy hero background show through.
        A pure white overlay would wash out the red tint the user wants. */
     background:
         linear-gradient(95deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
@@ -6691,7 +6691,7 @@ a.na-explore-preview-tile:focus {
     align-items: baseline;
     flex-wrap: wrap;
     gap: 0.3rem 0.4rem;
-    margin: -0.4rem 0 0;         /* rides up into the head's margin — the visitor
+    margin: -0.4rem 0 0;         /* rides up into the head's margin: the visitor
                                     reads the hint as part of the heading, so the
                                     gap between them stays tight */
     padding-left: 2rem;          /* lines up under the heading text, not the star */
@@ -6732,7 +6732,7 @@ a.na-explore-preview-tile:focus {
     font-weight: 600;
 }
 
-/* Photo gallery placeholder slots — swap each box for a real <img> when photos are ready */
+/* Photo gallery placeholder slots: swap each box for a real <img> when photos are ready */
 .na-region-photo-slot {
     display: flex;
     flex-direction: column;
@@ -6919,7 +6919,7 @@ a.na-explore-preview-tile:focus {
     gap: 0.65rem;
     padding: 0.85rem 1.75rem;
     background: var(--na-primary, #ee96a4);
-    /* Force white text on the red button — the global `a { color: var(--na-primary) }`
+    /* Force white text on the red button: the global `a { color: var(--na-primary) }`
        rule (line 68) was bleeding through, leaving the text red-on-red and unreadable. */
     color: #FFFFFF !important;
     border-radius: 999px;
@@ -7075,9 +7075,9 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   REGION TILE — silhouette thumbnail
+   REGION TILE: silhouette thumbnail
    ========================================== */
-/* Same silhouette artwork as the detail-page seal, just smaller — keep the
+/* Same silhouette artwork as the detail-page seal, just smaller: keep the
    card tall enough that `contain`-style sizing never clips a tall PNG. */
 .na-region-tile-img {
     height: 152px;
@@ -7115,7 +7115,7 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   REGION DETAIL — silhouette image section
+   REGION DETAIL: silhouette image section
    ========================================== */
 .na-region-image-section {
     margin: 0 0 1.75rem;
@@ -7405,7 +7405,7 @@ a.na-explore-preview-tile:focus {
     100% { transform: translateY(560px) rotate(540deg); opacity: 0; }
 }
 
-/* Mascot frame — soft circle behind the bird */
+/* Mascot frame: soft circle behind the bird */
 .na-hero-slide-mascot-frame {
     position: relative;
     width: 280px;
@@ -8334,7 +8334,7 @@ a.na-explore-preview-tile:focus {
 }
 
 /* ==========================================
-   HOMEPAGE V2 — Averis-style layout
+   HOMEPAGE V2: Averis-style layout
    Preserves NihongoAcademy colour palette
    and Japanese decorative elements
    ========================================== */
@@ -11205,7 +11205,7 @@ body.na-admin-resizing .na-admin-resizer::after {
 body.na-admin-resizing { cursor: col-resize; user-select: none; }
 body.na-admin-resizing .na-admin-pane { pointer-events: none; }
 
-/* content pane (blue box) — every admin page renders here */
+/* content pane (blue box): every admin page renders here */
 .na-admin-pane { flex: 1 1 auto; min-width: 0; }
 .na-admin-pane-inner {
     max-width: 1040px;
@@ -11599,7 +11599,7 @@ body:has(.na-admin-shell) .na-music-btn { display: none !important; }
     box-shadow: 0 0 0 3px rgba(238, 150, 164, .14);
 }
 .na-rich-area:empty::before {
-    content: "Write the lesson content here — use the toolbar above to add headings, bold, lists...";
+    content: "Write the lesson content here: use the toolbar above to add headings, bold, lists...";
     color: #b9adb3;
     pointer-events: none;
 }

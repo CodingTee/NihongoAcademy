@@ -34,7 +34,7 @@ namespace NihongoAcademy.Models.ExploreJapan
         /// <summary>Best time to visit (e.g. "July–August for festivals").</summary>
         public string BestSeason { get; set; } = "";
 
-        /// <summary>Winter (冬/Fuyu) card on the festivals page — month range, e.g. "12月–2月".</summary>
+        /// <summary>Winter (冬/Fuyu) card on the festivals page: month range, e.g. "12月–2月".</summary>
         public string WinterMonths { get; set; } = "";
 
         /// <summary>Winter card English subtitle, e.g. "December to February".</summary>
@@ -43,7 +43,7 @@ namespace NihongoAcademy.Models.ExploreJapan
         /// <summary>Winter card 2-sentence description (what winter actually feels like here).</summary>
         public string WinterNote { get; set; } = "";
 
-        /// <summary>Summer (夏/Natsu) card on the festivals page — month range, e.g. "7月–8月".</summary>
+        /// <summary>Summer (夏/Natsu) card on the festivals page: month range, e.g. "7月–8月".</summary>
         public string SummerMonths { get; set; } = "";
 
         /// <summary>Summer card English subtitle, e.g. "July and August".</summary>
@@ -93,7 +93,7 @@ namespace NihongoAcademy.Models.ExploreJapan
         public string Accent { get; set; } = "na-primary";
 
         /// <summary>Approx. lat/lng used to place the hotspot dot on the hero map.</summary>
-        /// Stored as a (lat, lng) tuple — kept simple for the static demo.
+        /// Stored as a (lat, lng) tuple: kept simple for the static demo.
         public (double Lat, double Lng) Center { get; set; }
 
         /// <summary>Wikipedia link for the region.</summary>
@@ -106,7 +106,7 @@ namespace NihongoAcademy.Models.ExploreJapan
         /// <summary>
         /// Hand-tuned X position (0-100, percent) for placing the region marker dot on
         /// the full Japan map. Calibrated to match the visual location of the region
-        /// on Japan.png — not derived from lat/lng because the source graphic is stylized.
+        /// on Japan.png: not derived from lat/lng because the source graphic is stylized.
         /// </summary>
         public double MapX { get; set; }
 
@@ -133,7 +133,7 @@ namespace NihongoAcademy.Models.ExploreJapan
 
         /// <summary>
         /// Filename of the main photo for this sight / festival, stored in
-        /// wwwroot/Japance Image. Leave empty when a region has no photos yet —
+        /// wwwroot/Japance Image. Leave empty when a region has no photos yet:
         /// the detail page then falls back to an illustrated tile.
         /// </summary>
         public string? Image { get; set; }

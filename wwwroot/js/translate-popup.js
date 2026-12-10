@@ -1,4 +1,4 @@
-/* ===== NihongoAcademy Highlight Translation Helper — Multi-stage ===== */
+/* ===== NihongoAcademy Highlight Translation Helper: Multi-stage ===== */
 (function () {
     var popup = null;
     var hideTimer = null;
@@ -517,7 +517,7 @@
     // ========== IS SINGLE WORD? ==========
     function isSingleWord(text, lang) {
         if (lang === 'ja') {
-            // Japanese doesn't use spaces — consider short selections as single words
+            // Japanese doesn't use spaces, so consider short selections as single words
             return text.length <= 8;
         }
         return text.indexOf(' ') === -1;
@@ -933,7 +933,7 @@
             }
         }
 
-        // All offline stages failed — show popup with unavailable message
+        // All offline stages failed: show popup with unavailable message
         showUnavailablePopup(rawText, rect);
     }
 

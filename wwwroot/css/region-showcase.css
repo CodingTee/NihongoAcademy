@@ -1,8 +1,8 @@
 /* ==========================================================================
-   region-showcase.css — "Must-see highlights" interactive photo viewer
+   region-showcase.css: "Must-see highlights" interactive photo viewer
 
-   Layout of the frame — every region uses this exact shape:
-     [ the photo ]  [ WHAT YOU'LL SEE  — the numbered contents list ]
+   Layout of the frame: every region uses this exact shape:
+     [ the photo ]  [ WHAT YOU'LL SEE : the numbered contents list ]
                     [ the caption card of the photo on stage        ]
    The photo owns the left column and spans both rows, the right column
    stacks the list on top of the caption. Under 1000px everything stacks.
@@ -49,7 +49,7 @@
 .na-sh-viewport {
     position: relative;
     width: 636px;
-    /* every highlight photo is 480x360, so the frame is locked to 4:3 —
+    /* every highlight photo is 480x360, so the frame is locked to 4:3:
        the picture then drops in WHOLE instead of being sliced by
        object-fit: cover, which used to throw away ~37% of its height */
     aspect-ratio: 4 / 3;
@@ -126,7 +126,7 @@
     letter-spacing: .04em;
 }
 
-/* bare chevrons — no circle around them, just the < or > glyph
+/* bare chevrons: no circle around them, just the < or > glyph
    floating over the photo edges. */
 .na-sh-nav {
     position: absolute;
@@ -155,7 +155,7 @@
 .na-sh-nav:active { transform: scale(.94); }
 
 /* ---------- the caption card of whichever photo is on stage ----------
-   It lives in the BOTTOM of the right column, under the contents list —
+   It lives in the BOTTOM of the right column, under the contents list:
    the list reads as the table of contents, the caption as the entry for
    whichever photo is on the stage right now. */
 .na-sh-now {
@@ -213,7 +213,7 @@
     color: #8A6A5C;
 }
 
-/* the whole description, never truncated — paging only swaps text */
+/* the whole description, never truncated: paging only swaps text */
 .na-sh-now-note {
     margin: .35rem 0 0;
     font-size: .73rem;
@@ -256,7 +256,7 @@
     padding: 0;
     display: grid;
     gap: .26rem;
-    /* a region can carry a dozen photos — let the list scroll instead of
+    /* a region can carry a dozen photos: let the list scroll instead of
        dragging the whole frame taller than the photo itself */
     max-height: 420px;
     overflow-y: auto;
@@ -406,7 +406,7 @@
    The photo sits inset on the panel with rounded corners and a soft drop
    shadow, instead of the old white "print mat" hugging every edge.
    The white stroke around the outside is what turns the pink mat into a
-   photo frame — rounded on all four corners.                                */
+   photo frame: rounded on all four corners.                                */
 .na-sh-lb-figure {
     position: relative;
     z-index: 2;
@@ -445,7 +445,7 @@
     color: rgba(255, 255, 255, .92);
 }
 
-/* the category pill — a rounded, highlighted badge so it reads as a tag
+/* the category pill: a rounded, highlighted badge so it reads as a tag
    rather than another line of white caption text */
 .na-sh-lb-caption .na-sh-lb-kind {
     display: inline-block;
@@ -541,7 +541,7 @@
 }
 
 @media (max-width: 640px) {
-    /* no height override here on purpose — the 4:3 aspect ratio keeps the
+    /* no height override here on purpose: the 4:3 aspect ratio keeps the
        picture whole, and a max-height would break the ratio again */
     .na-sh-nav { width: 26px; height: 30px; font-size: 1.3rem; }
     .na-sh-bar { gap: .55rem; padding: .45rem .7rem .5rem; }

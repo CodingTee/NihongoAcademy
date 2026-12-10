@@ -388,7 +388,7 @@ function showCard(index) {
         var example = back.querySelector(".flashcard-example");
         if (example) {
             example.textContent = data.exampleJapanese
-                ? data.exampleJapanese + (data.exampleReading && data.exampleReading !== data.exampleJapanese ? "（" + data.exampleReading + "）" : "") + " — " + (data.exampleEnglish || "")
+                ? data.exampleJapanese + (data.exampleReading && data.exampleReading !== data.exampleJapanese ? "（" + data.exampleReading + "）" : "") + " · " + (data.exampleEnglish || "")
                 : "";
         }
     }
@@ -400,7 +400,7 @@ function showCard(index) {
 
     // Reset SRS interval display
     var intervalEl = document.getElementById("srs-interval");
-    if (intervalEl) intervalEl.textContent = "—";
+    if (intervalEl) intervalEl.textContent = "–";
 
     var prevBtn = document.getElementById("prev-card");
     var nextBtn = document.getElementById("next-card");
@@ -470,7 +470,7 @@ function markSRS(quality) {
             }
         }
     })
-    .catch(function() { /* silently fail — SRS is enhancement, not critical */ });
+    .catch(function() { /* silently fail, SRS is enhancement, not critical */ });
 
     // Notify other tabs that progress changed
     try {
@@ -491,7 +491,7 @@ function markSRS(quality) {
     }
 }
 
-// Legacy support — maps to SRS quality levels
+// Legacy support: maps to SRS quality levels
 function markKnown() { markSRS(3); }
 function markUnknown() { markSRS(1); }
 
@@ -769,7 +769,7 @@ function markLessonComplete(lessonId) {
 if (typeof window !== "undefined") {
     window.addEventListener("storage", function (e) {
         if (e.key === "na-progress-updated") {
-            // Another tab updated progress — trigger a poll if on Home page
+            // Another tab updated progress: trigger a poll if on Home page
             if (typeof pollProgress === "function") {
                 pollProgress();
             }

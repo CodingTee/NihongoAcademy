@@ -1,9 +1,9 @@
 /* ==========================================================================
-   region-quiz.css — "Let's play / 北海道で遊ぼう"
+   region-quiz.css: "Let's play / 北海道で遊ぼう"
 
    The little game that replaces Fun & curious on the region detail page:
-   eight rounds of Hokkaido Japanese — local food, the island's own dialect
-   (Hokkaido-ben) and nature words — with a score, a streak and a final
+   eight rounds of Hokkaido Japanese: local food, the island's own dialect
+   (Hokkaido-ben) and nature words: with a score, a streak and a final
    stamp. Palette matches region-cards.css.
    ========================================================================== */
 
@@ -20,7 +20,7 @@
 /* a few falling petals, so the game feels like the rest of the page.
    The layer must cover the WHOLE panel: it used to be `inset: 0 -40% -20% 60%`,
    which started the box at 60% of the width while the gradient was still ~7%
-   opaque there — the box's own left edge then showed up as a hard vertical seam
+   opaque there: the box's own left edge then showed up as a hard vertical seam
    straight down the middle of the card. Position the blobs with `farthest-side`
    so they fade out inside the box instead of being cut by it. */
 .na-quiz-wrap::before {

@@ -36,7 +36,7 @@
         </section>
     </div>
     <aside class="col-lg-4">
-        <div class="na-card-flat mb-3" id="reading-glossary" style="display:none"><h5>Vocabulary &amp; Kana Readings</h5><ul class="mb-0">@foreach (var entry in Model.Glossary) { var parts = entry.Split('|', 2); <li><strong lang="ja">@parts[0]</strong>@(parts.Length > 1 ? $" — {parts[1]}" : "")</li> }</ul></div>
+        <div class="na-card-flat mb-3" id="reading-glossary" style="display:none"><h5>Vocabulary &amp; Kana Readings</h5><ul class="mb-0">@foreach (var entry in Model.Glossary) { var parts = entry.Split('|', 2); <li><strong lang="ja">@parts[0]</strong>@(parts.Length > 1 ? $" · {parts[1]}" : "")</li> }</ul></div>
         <div class="na-card-flat mb-3" id="reading-notes" style="display:none"><h5>Sentence Help</h5>@foreach (var entry in Model.Notes) { var parts = entry.Split('|', 2); <div class="mb-3"><strong lang="ja">@parts[0]</strong>@if (parts.Length > 1) { <div class="small text-muted">@parts[1]</div> }</div> }</div>
         @if (Model.Passage.GrammarPoint != null) { <div class="na-card-flat"><h5>Grammar Link</h5><strong class="text-na-primary">@Model.Passage.GrammarPoint.Pattern</strong><p class="small mb-0 mt-1">@Model.Passage.GrammarPoint.Meaning</p></div> }
     </aside>

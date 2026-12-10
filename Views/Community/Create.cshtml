@@ -58,7 +58,7 @@
                         </div>
                     </div>
 
-                    @* Feedback Wanted (optional — for diary-style Study posts in Japanese) *@
+                    @* Feedback Wanted (optional, for diary-style Study posts in Japanese) *@
                     <div class="mb-4 na-feedback-check" id="feedback-section">
                         <div class="form-check">
                             <input asp-for="FeedbackWanted" class="form-check-input" id="feedback-check" />
@@ -67,7 +67,7 @@
                             </label>
                         </div>
                         <small class="text-muted ms-4">
-                            Tick this for diary-style posts written in Japanese — others can help correct your writing.
+                            Tick this for diary-style posts written in Japanese. Others can help correct your writing.
                         </small>
                     </div>
 
@@ -115,7 +115,7 @@
 
         // Category hints
         var hints = {
-            '@((int)CommunityCategory.General)': 'Daily chat, study progress check-ins, looking for study buddies, song recs — anything goes.',
+            '@((int)CommunityCategory.General)': 'Daily chat, study progress check-ins, looking for study buddies, song recs: anything goes.',
             '@((int)CommunityCategory.Study)': 'Share learning methods, JLPT prep, grammar/vocab tips, or write a short Japanese diary.',
             '@((int)CommunityCategory.Questions)': 'Stuck on a grammar point, a sentence, or how to pronounce something? Ask away.',
             '@((int)CommunityCategory.Japan)': 'Talk about Japanese food, culture, travel destinations, regional life, and more.'

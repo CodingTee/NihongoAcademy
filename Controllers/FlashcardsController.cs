@@ -135,7 +135,7 @@ namespace NihongoAcademy.Controllers
             // SM-2 algorithm
             if (quality < 2)
             {
-                // Again — reset
+                // Again: reset
                 progress.Repetitions = 0;
                 progress.IntervalDays = 0;
                 progress.State = 1; // Learning
@@ -153,7 +153,7 @@ namespace NihongoAcademy.Controllers
             }
             else if (quality == 3)
             {
-                // Good — standard SM-2
+                // Good: standard SM-2
                 if (progress.Repetitions == 0)
                     progress.IntervalDays = 1;
                 else if (progress.Repetitions == 1)

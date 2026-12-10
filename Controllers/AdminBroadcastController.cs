@@ -10,7 +10,7 @@ namespace NihongoAcademy.Controllers
 {
     /// <summary>
     /// Site-wide announcement broadcaster. Reuses the existing UserNotification system
-    /// (already used for moderation notices) — just fans a message out to many recipients.
+    /// (already used for moderation notices): just fans a message out to many recipients.
     /// </summary>
     [Authorize(Roles = "Admin,SuperAdmin")]
     public class AdminBroadcastController : Controller

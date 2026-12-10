@@ -26,7 +26,7 @@ namespace NihongoAcademy.Services
                 SummerNote = "Lavender, corn and melons, with daylight that lasts until nine at night. "
                             + "The interior stays a few degrees cooler than Tokyo even at the height of summer.",
                 Tagline = "Where Japan turns wild: caldera lakes, brown bears, and snow deep enough to swallow a city.",
-                Description = "Japan's northernmost main island feels like a different country — vast, sparsely "
+                Description = "Japan's northernmost main island feels like a different country: vast, sparsely "
                             + "populated, and shaped by volcanoes and snow rather than temples and shrines. "
                             + "Sapporo, the capital, blends grid-planned streets with a beer-garden and ramen "
                             + "culture, while just beyond the city limits lie caldera lakes, drift ice, and some "
@@ -38,7 +38,7 @@ namespace NihongoAcademy.Services
                     "grid-planned streets", "beer-garden and ramen culture", "caldera lakes", "drift ice",
                     "best skiing in the world", "19th century", "Ainu people's history and culture", "place names and identity"
                 },
-                // Photos live in wwwroot/Japance Image — filenames are mirrored here
+                // Photos live in wwwroot/Japance Image: filenames are mirrored here
                 // verbatim (spaces, "&" and macrons included) and encoded at render time.
                 Highlights = new() {
                     new() { Title = "Sapporo Snow Festival", TitleJa = "さっぽろ雪まつり", Note = "Even outside festival season, a long green corridor through the city center worth a walk.", Image = "Hokkaido-Must See Highlights-Sapporo Snow Festival.png" },
@@ -61,7 +61,7 @@ namespace NihongoAcademy.Services
                     new() { Title = "Otaru Snow Light Path", TitleJa = "小樽雪あかりの路", When = "Mid-February", Note = "Canal-side candles and snow lanterns in the historic port town of Otaru", Image = "Hokkaido-Festivals & events-Otaru Snow Light Path.png" },
                     new() { Title = "Sapporo Autumn Fest", TitleJa = "さっぽろオータムフェスト", When = "September", Note = "Month-long food festival showcasing Hokkaido produce, seafood, and dairy in Odori Park", Image = "Hokkaido-Festivals & events-Sapporo Autumn Fest.png" },
                 },
-                // Text-only trivia — the one part of the page that is not a photo.
+                // Text-only trivia: the one part of the page that is not a photo.
                 // The two "Words" cards double as a little Hokkaido-ben lesson.
                 FunFacts = new() {
                     new() {
@@ -82,34 +82,34 @@ namespace NihongoAcademy.Services
                         Icon = "bi-translate", Tag = "Words",
                         Label = "ばり", Reading = "bari",
                         Title = "Hokkaido-ben's very own \"very\"",
-                        Note = "Hokkaido speaks its own flavour of Japanese. ばり means very — ばりおいしい is \"really delicious\". In Sapporo you will also hear なまら, and out in the countryside an old うんまい for おいしい.",
+                        Note = "Hokkaido speaks its own flavour of Japanese. ばり means very · ばりおいしい is \"really delicious\". In Sapporo you will also hear なまら, and out in the countryside an old うんまい for おいしい.",
                         Say = "ばりおいしい"
                     },
                     new() {
                         Icon = "bi-tree", Tag = "Animals", Stat = "1,000 kg+",
                         Label = "ヒグマ", Reading = "Higuma (brown bear)",
                         Title = "Bears large enough to be an attraction",
-                        Note = "Hokkaido's brown bears are the biggest in Japan — over a metre at the shoulder. Bear parks outside Sapporo and Noboribetsu let you watch them bathe and rear up on two legs; in the wild they roam freely around Shiretoko.",
+                        Note = "Hokkaido's brown bears are the biggest in Japan: over a metre at the shoulder. Bear parks outside Sapporo and Noboribetsu let you watch them bathe and rear up on two legs; in the wild they roam freely around Shiretoko.",
                         Say = "ヒグマ"
                     },
                     new() {
                         Icon = "bi-cup-straw", Tag = "Food", Stat = "1st in Japan",
                         Label = "ソフトクリーム", Reading = "Sofuto kurīmu",
                         Title = "The milk road is everywhere",
-                        Note = "Hokkaido leads Japan in milk, butter and cheese, so roadside creameries sell a cone for almost nothing. The flavour changes with the season — melon in summer, pumpkin in autumn, cocoa in winter.",
+                        Note = "Hokkaido leads Japan in milk, butter and cheese, so roadside creameries sell a cone for almost nothing. The flavour changes with the season: melon in summer, pumpkin in autumn, cocoa in winter.",
                         Say = "ソフトクリーム"
                     },
                     new() {
                         Icon = "bi-droplet", Tag = "Seasons", Stat = "May",
                         Label = "雪解け", Reading = "Yukidoke (the thaw)",
                         Title = "The snow takes its time leaving",
-                        Note = "Inland towns can hold four metres of snow until well into May. The meltwater feeds the rivers and lakes that fill Hokkaido's calderas — the same snow that starts as a blizzard ends up as the island's clear spring water.",
+                        Note = "Inland towns can hold four metres of snow until well into May. The meltwater feeds the rivers and lakes that fill Hokkaido's calderas: the same snow that starts as a blizzard ends up as the island's clear spring water.",
                         Say = "雪解け"
                     },
                 },
                 Access = "New Chitose Airport (CTS), about 45 minutes south of Sapporo, is Hokkaido's main gateway, "
                        + "with direct flights from Tokyo, Osaka, and several international hubs. From Tokyo, flying is "
-                       + "faster and often cheaper than the train — the Hokkaido Shinkansen currently only reaches "
+                       + "faster and often cheaper than the train: the Hokkaido Shinkansen currently only reaches "
                        + "Hakodate (at the island's southern tip, ~4 hours from Tokyo); an extension to Sapporo "
                        + "is under construction but not "
                        + "expected before the early 2030s. Once in Hokkaido, distances are large and public transit "
@@ -136,20 +136,20 @@ namespace NihongoAcademy.Services
                 Climate = "Cool winters with heavy snow · mild summers · cherry blossoms late April",
                 BestSeason = "Apr–May (cherry blossoms) · Aug (Nebuta festival)",
                 WinterMonths = "12月–3月", WinterSub = "December to March",
-                WinterNote = "Some of the heaviest snowfall on earth buries the mountains here — Zao's juhyō "
+                WinterNote = "Some of the heaviest snowfall on earth buries the mountains here: Zao's juhyō "
                             + "\"snow monsters\" and steaming onsen towns are worth the cold. Pack for it.",
                 SummerMonths = "7月–8月", SummerSub = "July and August",
                 SummerNote = "Festival season: Nebuta, Tanabata and Kantō light up the short northern summer. "
                             + "Nights cool off fast in the mountains, so bring a layer for the evening events.",
-                Tagline = "Japan's rugged north — samurai strongholds, blazing summer festivals, and a coastline still rebuilding after tragedy.",
-                Description = "Tōhoku is Japan's less-traveled north — six prefectures of rice paddies, apple "
+                Tagline = "Japan's rugged north: samurai strongholds, blazing summer festivals, and a coastline still rebuilding after tragedy.",
+                Description = "Tōhoku is Japan's less-traveled north: six prefectures of rice paddies, apple "
                             + "orchards, and mountain ranges that isolated the region for centuries and gave it a "
                             + "strong, independent identity. Sendai, the largest city, is known as the \"City of "
                             + "Trees\" for its tree-lined boulevards. Summers bring some of Japan's most "
                             + "spectacular festivals, from Aomori's Nebuta floats to Akita's Kantō festival, while "
                             + "winters blanket the region in snow that feeds its many onsen towns. The 2011 "
                             + "earthquake and tsunami devastated much of the Pacific coast, and the region's "
-                            + "ongoing recovery is part of its story today — coastal towns like Ishinomaki and "
+                            + "ongoing recovery is part of its story today: coastal towns like Ishinomaki and "
                             + "Rikuzentakata welcome visitors interested in both memorial sites and renewal.",
                 OverviewHighlights = new() {
                     "six prefectures", "Sendai", "\"City of Trees\"", "Aomori's Nebuta floats",
@@ -182,16 +182,16 @@ namespace NihongoAcademy.Services
                             Image = "Tōhoku-Regional cuisine-Zunda Mochi.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Nebuta Matsuri", TitleJa = "ねぶた祭", Note = "Early August — Aomori's iconic festival: giant illuminated warrior floats paraded through the streets",
+                    new() { Title = "Nebuta Matsuri", TitleJa = "ねぶた祭", Note = "Early August: Aomori's iconic festival: giant illuminated warrior floats paraded through the streets",
                             Image = "Tōhoku-Festivals & events-Nebuta Matsuri.png" },
-                    new() { Title = "Akita Kantō Matsuri", TitleJa = "秋田竿燈まつり", Note = "Early August — performers balance long poles hung with dozens of lit lanterns on their palms, shoulders, and foreheads",
+                    new() { Title = "Akita Kantō Matsuri", TitleJa = "秋田竿燈まつり", Note = "Early August: performers balance long poles hung with dozens of lit lanterns on their palms, shoulders, and foreheads",
                             Image = "Tōhoku-Festivals & events-Akita Kantō Matsuri.png" },
-                    new() { Title = "Sendai Tanabata", TitleJa = "仙台七夕まつり", Note = "Early August — star festival famous for enormous, elaborate paper streamers hung throughout the city",
+                    new() { Title = "Sendai Tanabata", TitleJa = "仙台七夕まつり", Note = "Early August: star festival famous for enormous, elaborate paper streamers hung throughout the city",
                             Image = "Tōhoku-Festivals & events-Sendai Tanabata.png" },
-                    new() { Title = "Hanagasa Matsuri", TitleJa = "山形花笠まつり", Note = "Early August — Yamagata dancers in flower-decorated straw hats parade through the streets",
+                    new() { Title = "Hanagasa Matsuri", TitleJa = "山形花笠まつり", Note = "Early August: Yamagata dancers in flower-decorated straw hats parade through the streets",
                             Image = "Tōhoku-Festivals & events-Hanagasa Matsuri.png" },
                 },
-                Access = "Sendai is Tōhoku's main hub, roughly 90 minutes from Tokyo on the Tōhoku Shinkansen — "
+                Access = "Sendai is Tōhoku's main hub, roughly 90 minutes from Tokyo on the Tōhoku Shinkansen, "
                        + "making it an easy day trip or gateway before heading further north. The Shinkansen "
                        + "continues on to Morioka, Akita, and Aomori, so most of the region is reachable without "
                        + "a car. That said, coastal areas and smaller onsen towns often have limited train "
@@ -218,17 +218,17 @@ namespace NihongoAcademy.Services
                 Climate = "Mild Pacific climate · hot humid summers · cool dry winters",
                 BestSeason = "Mar–Apr (sakura) · Oct–Nov (autumn colours)",
                 WinterMonths = "12月–2月", WinterSub = "December to February",
-                WinterNote = "Crisp, dry and mostly sunny — Tokyo rarely drops below freezing. "
+                WinterNote = "Crisp, dry and mostly sunny: Tokyo rarely drops below freezing. "
                             + "Cold clear air means the sharpest Mt. Fuji views of the year and citywide illuminations.",
                 SummerMonths = "7月–8月", SummerSub = "July and August",
-                SummerNote = "Hot and seriously humid — 35°C days are normal, so plan museums and cafés around the afternoon. "
+                SummerNote = "Hot and seriously humid: 35°C days are normal, so plan museums and cafés around the afternoon. "
                             + "Fireworks over the Sumida and cooler hills in Nikkō and Chichibu are the payoff.",
                 Tagline = "Japan's beating heart: 40 million people, one shogun's old capital, and Mt. Fuji watching over it all.",
-                Description = "Kantō is Japan's most populous region — home to Tokyo, Yokohama, and the old "
+                Description = "Kantō is Japan's most populous region: home to Tokyo, Yokohama, and the old "
                             + "capital of Edo, now the beating heart of modern Japan. It's a mix of dense "
                             + "metropolis and quiet contrast: Kamakura's temples, Hakone's hot springs, and views "
                             + "of Mt. Fuji are all within day-trip distance of the world's largest urban area. "
-                            + "Kantō is where centuries of history collide with neon skylines — the Tokugawa "
+                            + "Kantō is where centuries of history collide with neon skylines: the Tokugawa "
                             + "shogunate ruled from Edo Castle for over 250 years, and traces of that era survive "
                             + "in Nikkō's shrines and old castle towns even as the region drives Japan's economy, "
                             + "fashion, and pop culture today.",
@@ -264,19 +264,19 @@ namespace NihongoAcademy.Services
                             Image = "Kantō-Regional cuisine-Ningyō-yaki.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Sanja Matsuri", TitleJa = "三社祭", Note = "Mid-May — one of Tokyo's largest and wildest festivals, centered on Asakusa's Sensō-ji, with over 100 mikoshi (portable shrines)",
+                    new() { Title = "Sanja Matsuri", TitleJa = "三社祭", Note = "Mid-May: one of Tokyo's largest and wildest festivals, centered on Asakusa's Sensō-ji, with over 100 mikoshi (portable shrines)",
                             Image = "Kantō-Festivals & events-Sanja Matsuri.png" },
-                    new() { Title = "Kanda Matsuri", TitleJa = "神田祭", Note = "Mid-May (odd years) — one of Tokyo's three great Shinto festivals, with a massive procession through central Tokyo",
+                    new() { Title = "Kanda Matsuri", TitleJa = "神田祭", Note = "Mid-May (odd years): one of Tokyo's three great Shinto festivals, with a massive procession through central Tokyo",
                             Image = "Kantō-Festivals & events-Kanda Matsuri.png" },
-                    new() { Title = "Sumidagawa Fireworks", TitleJa = "隅田川花火大会", Note = "Late July — one of Japan's oldest fireworks festivals, launched over the Sumida River since the Edo period",
+                    new() { Title = "Sumidagawa Fireworks", TitleJa = "隅田川花火大会", Note = "Late July: one of Japan's oldest fireworks festivals, launched over the Sumida River since the Edo period",
                             Image = "Kantō-Festivals & events-Sumidagawa Fireworks.png" },
-                    new() { Title = "Kamakura Fireworks Festival", TitleJa = "鎌倉花火大会", Note = "Late July / August — fireworks launched from boats off the coast, framed by Kamakura's beaches and temples",
+                    new() { Title = "Kamakura Fireworks Festival", TitleJa = "鎌倉花火大会", Note = "Late July / August: fireworks launched from boats off the coast, framed by Kamakura's beaches and temples",
                             Image = "Kantō-Festivals & events-Kamakura Fireworks Festival.png" },
                 },
                 Access = "Tokyo is Japan's main international gateway, served by Narita (NRT) and Haneda (HND) "
                        + "airports, with Haneda being closer to the city center at about 30 minutes from central "
                        + "Tokyo by train. The Shinkansen network radiates outward from Tokyo Station, making day "
-                       + "trips to Hakone, Nikkō, Kamakura, and beyond extremely easy — most of Kantō is "
+                       + "trips to Hakone, Nikkō, Kamakura, and beyond extremely easy: most of Kantō is "
                        + "reachable by train without ever needing a car. Tokyo's own transit system, including "
                        + "the JR Yamanote Line and an extensive subway network, is dense enough that a car is "
                        + "more of a hindrance than a help within the city itself.",
@@ -297,20 +297,20 @@ namespace NihongoAcademy.Services
                 Subtitle = "日本の屋根",
                 Capital = "Nagoya", CapitalJa = "名古屋",
                 Area = "72,572 km²",
-                Climate = "Highly varied — alpine snow country in the north, mild Pacific climate in the south",
+                Climate = "Highly varied: alpine snow country in the north, mild Pacific climate in the south",
                 BestSeason = "Mar–May · Jul–Aug for climbing Mt. Fuji · Oct–Nov (foliage)",
                 WinterMonths = "12月–3月", WinterSub = "December to March",
-                WinterNote = "The Sea of Japan side turns into real snow country — Shirakawa-gō under snow and the "
+                WinterNote = "The Sea of Japan side turns into real snow country: Shirakawa-gō under snow and the "
                             + "snow monkeys of Nagano are winter-only sights. The Pacific side around Nagoya stays mild.",
                 SummerMonths = "7月–8月", SummerSub = "July and August",
                 SummerNote = "Mt. Fuji's climbing season opens, and Kamikōchi's alpine valleys are at their greenest. "
-                            + "Nagoya itself is muggy — head for the mountains, where 2,000 m of altitude does the cooling.",
+                            + "Nagoya itself is muggy: head for the mountains, where 2,000 m of altitude does the cooling.",
                 Tagline = "From snow monkeys to samurai castles: the mountains, coastlines, and forgotten valleys of central Japan.",
                 Description = "Chūbu is Japan's largest and most geographically diverse region, stretching from "
                             + "the Sea of Japan coast to the Pacific, and anchored by Mt. Fuji and the Japanese "
                             + "Alps. It's nicknamed \"the roof of Japan\" for its mountainous spine, home to some "
                             + "of the country's best hiking, skiing, and hot springs. Nagoya, the region's largest "
-                            + "city, is a manufacturing powerhouse — Toyota is headquartered nearby — while "
+                            + "city, is a manufacturing powerhouse (Toyota is headquartered nearby) while "
                             + "historic towns like Takayama and Kanazawa preserve Edo-period streets and "
                             + "samurai-era craft traditions largely untouched by wartime bombing. Chūbu is often "
                             + "overlooked by first-time visitors racing between Tokyo and Kyoto, but it holds some "
@@ -346,20 +346,20 @@ namespace NihongoAcademy.Services
                             Image = "Chūbu-Regional cuisine-Gohei-mochi.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Takayama Matsuri", TitleJa = "高山祭", Note = "Mid-April & mid-October — one of Japan's most beautiful float festivals, with elaborately carved and gilded yatai floats",
+                    new() { Title = "Takayama Matsuri", TitleJa = "高山祭", Note = "Mid-April & mid-October: one of Japan's most beautiful float festivals, with elaborately carved and gilded yatai floats",
                             Image = "Chūbu-Festivals & events-Takayama Matsuri.png" },
-                    new() { Title = "Nagoya Festival", TitleJa = "名古屋まつり", Note = "Mid-October — a parade celebrating three of Japan's great unifiers: Oda Nobunaga, Toyotomi Hideyoshi, and Tokugawa Ieyasu",
+                    new() { Title = "Nagoya Festival", TitleJa = "名古屋まつり", Note = "Mid-October: a parade celebrating three of Japan's great unifiers: Oda Nobunaga, Toyotomi Hideyoshi, and Tokugawa Ieyasu",
                             Image = "Chūbu-Festivals & events-Nagoya Festival.png" },
-                    new() { Title = "Owara Kaze no Bon", TitleJa = "おわら風の盆", Note = "Early September — a haunting, lantern-lit dance festival in Toyama praying for protection from typhoon winds",
+                    new() { Title = "Owara Kaze no Bon", TitleJa = "おわら風の盆", Note = "Early September: a haunting, lantern-lit dance festival in Toyama praying for protection from typhoon winds",
                             Image = "Chūbu-Festivals & events-Owara Kaze no Bon.png" },
-                    new() { Title = "Shirakawa-go Light-Up", TitleJa = "白川郷ライトアップ", Note = "Late January–February (select nights) — snow-covered thatched-roof village illuminated at night, requires advance reservation",
+                    new() { Title = "Shirakawa-go Light-Up", TitleJa = "白川郷ライトアップ", Note = "Late January–February (select nights): snow-covered thatched-roof village illuminated at night, requires advance reservation",
                             Image = "Chūbu-Festivals & events-Shirakawa-go Light-Up.png" },
                 },
                 Access = "Nagoya is Chūbu's main hub, about 100 minutes from Tokyo and 35 minutes from Osaka on "
                        + "the Tōkaidō Shinkansen, making it a convenient midpoint stop between the two. Chubu "
                        + "Centrair International Airport (NGO) offers direct international flights. Reaching "
                        + "mountain towns like Takayama and Shirakawa-go usually requires a limited express train "
-                       + "plus a bus, and having a car opens much more of the region's rural scenery — though "
+                       + "plus a bus, and having a car opens much more of the region's rural scenery, though "
                        + "winter driving in the Alps can be demanding. Matsumoto and Nagano are also "
                        + "well-connected by rail for those heading toward the Japanese Alps.",
                 AccessHighlights = new() {
@@ -383,21 +383,21 @@ namespace NihongoAcademy.Services
                 Climate = "Mild Pacific climate · humid summers · mild winters",
                 BestSeason = "Mar–Apr (sakura) · Nov (autumn temples)",
                 WinterMonths = "12月–2月", WinterSub = "December to February",
-                WinterNote = "Short, dry and cold but rarely harsh — and the quietest season at Kyoto's temples. "
+                WinterNote = "Short, dry and cold but rarely harsh, and the quietest season at Kyoto's temples. "
                             + "A rare dusting of snow on Kinkaku-ji draws queues before the gates even open.",
                 SummerMonths = "6月–8月", SummerSub = "June to August",
                 SummerNote = "Steamy, but this is festival heartland: Gion Matsuri fills Kyoto through July, and five "
                             + "bonfires stamp out the Gozan no Okuribi on August 16. Shaded river kawadoko dining is the local escape.",
-                Tagline = "A thousand years as Japan's capital — temples, geisha alleys, and the country's best street food.",
+                Tagline = "A thousand years as Japan's capital: temples, geisha alleys, and the country's best street food.",
                 Description = "Kansai (also called Kinki) was the political and cultural center of Japan for over "
                             + "a millennium, and it still feels like the country's spiritual heart. Kyoto, the "
                             + "imperial capital for over 1,000 years until 1868, holds thousands of temples and "
                             + "shrines and one of the world's best-preserved geisha districts, Gion. Osaka, by "
                             + "contrast, is brash, food-obsessed, and famously the birthplace of takoyaki and "
-                            + "okonomiyaki — its unofficial motto, kuidaore (\"eat until you drop\"), says it all. "
+                            + "okonomiyaki: its unofficial motto, kuidaore (\"eat until you drop\"), says it all. "
                             + "Nara, Japan's capital before Kyoto, is home to free-roaming sacred deer and some of "
-                            + "the country's oldest wooden buildings. Together the region packs classical Japan — "
-                            + "temples, castles, and centuries of court culture — into a compact, easy-to-travel area.",
+                            + "the country's oldest wooden buildings. Together the region packs classical Japan ("
+                            + "temples, castles, and centuries of court culture) into a compact, easy-to-travel area.",
                 OverviewHighlights = new() {
                     "Kansai", "Kinki", "Kyoto", "over 1,000 years",
                     "Gion", "Osaka", "Nara"
@@ -429,13 +429,13 @@ namespace NihongoAcademy.Services
                             Image = "Kansai-Regional cuisine-Kushikatsu.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Gion Matsuri", TitleJa = "祇園祭", Note = "Throughout July — one of Japan's most famous festivals, centered on Kyoto's Yasaka Shrine, with massive wooden float processions",
+                    new() { Title = "Gion Matsuri", TitleJa = "祇園祭", Note = "Throughout July: one of Japan's most famous festivals, centered on Kyoto's Yasaka Shrine, with massive wooden float processions",
                             Image = "Kansai-Festivals & events-Gion Matsuri.png" },
-                    new() { Title = "Tenjin Matsuri", TitleJa = "天神祭", Note = "Late July — one of Japan's three great festivals, held in Osaka with a river procession and huge fireworks display",
+                    new() { Title = "Tenjin Matsuri", TitleJa = "天神祭", Note = "Late July: one of Japan's three great festivals, held in Osaka with a river procession and huge fireworks display",
                             Image = "Kansai-Festivals & events-Tenjin Matsuri.png" },
-                    new() { Title = "Jidai Matsuri", TitleJa = "時代祭", Note = "October 22 — Kyoto's \"Festival of Ages,\" a costumed procession spanning 1,000+ years of Japanese history",
+                    new() { Title = "Jidai Matsuri", TitleJa = "時代祭", Note = "October 22: Kyoto's \"Festival of Ages,\" a costumed procession spanning 1,000+ years of Japanese history",
                             Image = "Kansai-Festivals & events-Jidai Matsuri.png" },
-                    new() { Title = "Nara Lantern Festival", TitleJa = "なら燈花会", Note = "Early–mid August — roughly 20,000 candles lit throughout Nara Park and its temples in the evening",
+                    new() { Title = "Nara Lantern Festival", TitleJa = "なら燈花会", Note = "Early–mid August: roughly 20,000 candles lit throughout Nara Park and its temples in the evening",
                             Image = "Kansai-Festivals & events-Nara Lantern Festival.png" },
                 },
                 Access = "Osaka and Kyoto are Kansai's main hubs, connected to Tokyo by the Tōkaidō Shinkansen in "
@@ -443,7 +443,7 @@ namespace NihongoAcademy.Services
                        + "(KIX) is the region's main international gateway, located on an artificial island in "
                        + "Osaka Bay. Kyoto, Osaka, and Nara are close enough together (all within roughly an hour "
                        + "of each other by train) that most visitors base themselves in one city and day-trip to "
-                       + "the others without needing a car — Kansai has one of the most convenient rail networks "
+                       + "the others without needing a car: Kansai has one of the most convenient rail networks "
                        + "in Japan for this kind of regional hopping.",
                 AccessHighlights = new() {
                     "Osaka", "Kyoto", "Tōkaidō Shinkansen", "2.5 hours",
@@ -472,13 +472,13 @@ namespace NihongoAcademy.Services
                             + "Days are hot and sticky, but a sea breeze off the Seto softens the coast.",
                 Tagline = "Peace memorials, sacred torii gates, and a mythological coastline where Japan's gods first walked.",
                 Description = "Chūgoku occupies Japan's western tip, split between a rugged San'in coast facing "
-                            + "the Sea of Japan and a milder San'yō coast facing the Inland Sea — the region's "
+                            + "the Sea of Japan and a milder San'yō coast facing the Inland Sea: the region's "
                             + "alternate name, \"Sanin-Sanyo,\" reflects this divide. Hiroshima, the region's "
                             + "largest city, was devastated by the atomic bomb in 1945 and rebuilt as a global "
                             + "center for peace education, anchored by the Peace Memorial Park. Just offshore, "
                             + "Miyajima Island holds the \"floating\" torii gate of Itsukushima Shrine, one of "
                             + "Japan's most photographed sights. Inland and along the San'in coast, Chūgoku is "
-                            + "steeped in mythology — Izumo Taisha, one of Japan's oldest and most important "
+                            + "steeped in mythology: Izumo Taisha, one of Japan's oldest and most important "
                             + "shrines, is said to be where Japan's gods gather each autumn.",
                 OverviewHighlights = new() {
                     "Chūgoku", "San'in coast", "San'yō coast", "Hiroshima",
@@ -511,13 +511,13 @@ namespace NihongoAcademy.Services
                             Image = "Chūgoku-Regional cuisine-Okayama's Kibi Dango.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Peace Memorial Ceremony", TitleJa = "平和記念式典", Note = "August 6 — Hiroshima's annual ceremony commemorating the atomic bombing, with lanterns floated down the river at dusk",
+                    new() { Title = "Peace Memorial Ceremony", TitleJa = "平和記念式典", Note = "August 6: Hiroshima's annual ceremony commemorating the atomic bombing, with lanterns floated down the river at dusk",
                             Image = "Chūgoku-Festivals & events-Peace Memorial Ceremony.png" },
-                    new() { Title = "Kurayoshi Utsubuki Matsuri", TitleJa = "打吹まつり", Note = "Early August — a lively summer dance festival in the Tottori castle town of Kurayoshi",
+                    new() { Title = "Kurayoshi Utsubuki Matsuri", TitleJa = "打吹まつり", Note = "Early August: a lively summer dance festival in the Tottori castle town of Kurayoshi",
                             Image = "Chūgoku-Festivals & events-Kurayoshi Utsubuki Matsuri.png" },
-                    new() { Title = "Izumo Taisha Kamiari Festival", TitleJa = "神在祭", Note = "November (lunar calendar) — marks the month when Shinto gods are believed to gather at Izumo Taisha from across Japan",
+                    new() { Title = "Izumo Taisha Kamiari Festival", TitleJa = "神在祭", Note = "November (lunar calendar): marks the month when Shinto gods are believed to gather at Izumo Taisha from across Japan",
                             Image = "Chūgoku-Festivals & events-Izumo Taisha Kamiari Festival.png" },
-                    new() { Title = "Miyajima Water Fireworks", TitleJa = "みやじま水中花火大会", Note = "Late August — fireworks launched over the sea near the floating torii gate",
+                    new() { Title = "Miyajima Water Fireworks", TitleJa = "みやじま水中花火大会", Note = "Late August: fireworks launched over the sea near the floating torii gate",
                             Image = "Chūgoku-Festivals & events-Miyajima Water Fireworks.png" },
                 },
                 Access = "Hiroshima is Chūgoku's main hub, about 4 hours from Tokyo and under 1.5 hours from "
@@ -546,19 +546,19 @@ namespace NihongoAcademy.Services
                 Climate = "Warm Pacific & Seto-Inland climate · mild winters · typhoon-prone autumns",
                 BestSeason = "Apr · Oct–Nov · Aug (Awa Odori)",
                 WinterMonths = "12月–2月", WinterSub = "December to February",
-                WinterNote = "The mildest winters of the four main islands — bright citrus groves and an empty 88-temple "
+                WinterNote = "The mildest winters of the four main islands: bright citrus groves and an empty 88-temple "
                             + "pilgrimage trail. Winter sun makes the Shimanto gorges glass-clear.",
                 SummerMonths = "7月–8月", SummerSub = "July and August",
                 SummerNote = "Awa Odori takes over Tokushima in mid-August, and the Shimanto and Yoshino rivers are whitewater season. "
                             + "Keep an eye on typhoon forecasts before booking island ferries.",
-                Tagline = "Japan's smallest main island, and its quietest — sacred trails, citrus groves, and turquoise valleys.",
+                Tagline = "Japan's smallest main island, and its quietest: sacred trails, citrus groves, and turquoise valleys.",
                 Description = "Shikoku is the smallest of Japan's four main islands and one of its least-visited, "
                             + "best known for the 88 Temple Pilgrimage (Ohenro), a roughly 1,200-kilometer loop "
                             + "of sacred sites tracing the footsteps of the Buddhist monk Kūkai. The island is "
-                            + "defined by dramatic natural scenery — the swirling tidal whirlpools of the Naruto "
+                            + "defined by dramatic natural scenery: the swirling tidal whirlpools of the Naruto "
                             + "Strait, the impossibly clear turquoise waters of the Iya Valley, and vine bridges "
-                            + "built by fleeing samurai centuries ago. Shikoku's four prefectures — Tokushima, "
-                            + "Kagawa, Ehime, and Kōchi — each have a distinct identity, from Kagawa's udon "
+                            + "built by fleeing samurai centuries ago. Shikoku's four prefectures (Tokushima, "
+                            + "Kagawa, Ehime, and Kōchi) each have a distinct identity, from Kagawa's udon "
                             + "obsession to Kōchi's rowdy, sake-heavy festival culture. With no Shinkansen access, "
                             + "Shikoku remains one of the more untouched corners of Japan.",
                 OverviewHighlights = new() {
@@ -592,20 +592,20 @@ namespace NihongoAcademy.Services
                             Image = "Shikoku-Regional cuisine-Goshiki Sōmen.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Awa Odori", TitleJa = "阿波踊り", Note = "Mid-August — Japan's most famous dance festival, held in Tokushima during Obon, with hundreds of dance troupes parading through the streets",
+                    new() { Title = "Awa Odori", TitleJa = "阿波踊り", Note = "Mid-August: Japan's most famous dance festival, held in Tokushima during Obon, with hundreds of dance troupes parading through the streets",
                             Image = "Shikoku-Festivals & events-Awa Odori.png" },
-                    new() { Title = "Kōchi Yosakoi Festival", TitleJa = "よさこい祭り", Note = "Early August — a high-energy dance festival born in Kōchi, now replicated across Japan (including Hokkaido's Yosakoi Sōran)",
+                    new() { Title = "Kōchi Yosakoi Festival", TitleJa = "よさこい祭り", Note = "Early August: a high-energy dance festival born in Kōchi, now replicated across Japan (including Hokkaido's Yosakoi Sōran)",
                             Image = "Shikoku-Festivals & events-Kōchi Yosakoi Festival.png" },
-                    new() { Title = "Niihama Taiko Matsuri", TitleJa = "新居浜太鼓祭り", Note = "Mid-October — Ehime's festival of massive, elaborately decorated taiko drum floats carried through the streets",
+                    new() { Title = "Niihama Taiko Matsuri", TitleJa = "新居浜太鼓祭り", Note = "Mid-October: Ehime's festival of massive, elaborately decorated taiko drum floats carried through the streets",
                             Image = "Shikoku-Festivals & events-Niihama Taiko Matsuri.png" },
-                    new() { Title = "Marugame Uchiwa Festival", TitleJa = "丸亀うちわ祭", Note = "Summer — celebrates Marugame's centuries-old tradition as Japan's top producer of uchiwa fans",
+                    new() { Title = "Marugame Uchiwa Festival", TitleJa = "丸亀うちわ祭", Note = "Summer: celebrates Marugame's centuries-old tradition as Japan's top producer of uchiwa fans",
                             Image = "Shikoku-Festivals & events-Marugame Uchiwa Festival.png" },
                 },
                 Access = "Shikoku has no Shinkansen line, so most visitors arrive via Okayama on the mainland, "
                        + "crossing the Seto Great Bridge by limited express train into Takamatsu, Shikoku's main "
                        + "gateway (about 1 hour from Okayama). Matsuyama and Kōchi also have small airports with "
-                       + "domestic flights from Tokyo and Osaka. Once on the island, a car is highly recommended "
-                       + "— rural areas like the Iya Valley have very limited public transit, and much of "
+                       + "domestic flights from Tokyo and Osaka. Once on the island, a car is highly recommended: "
+                       + "rural areas like the Iya Valley have very limited public transit, and much of "
                        + "Shikoku's appeal lies in its slower-paced countryside.",
                 AccessHighlights = new() {
                     "Okayama", "Seto Great Bridge", "Takamatsu", "1 hour",
@@ -627,15 +627,15 @@ namespace NihongoAcademy.Services
                 Climate = "Warm Pacific & East China Sea climate · hot humid summers · mild winters",
                 BestSeason = "Mar–May · Oct–Nov · winter for hot springs",
                 WinterMonths = "12月–2月", WinterSub = "December to February",
-                WinterNote = "Mild along the coast, snow-capped on Aso — and this is the region's trump card: steaming "
+                WinterNote = "Mild along the coast, snow-capped on Aso, and this is the region's trump card: steaming "
                             + "hotspring towns like Beppu and Yufuin are at their best when the air is cold.",
                 SummerMonths = "7月–8月", SummerSub = "July and August",
                 SummerNote = "Blazing sun and the Hakata Gion Yamakasa races in July. Beaches in Miyazaki fill up, "
-                            + "and late summer means typhoon watch — check forecasts before crossing to the islands.",
-                Tagline = "Volcanoes, tonkotsu ramen, and hot springs — the island where Japan first made contact with the world.",
+                            + "and late summer means typhoon watch: check forecasts before crossing to the islands.",
+                Tagline = "Volcanoes, tonkotsu ramen, and hot springs: the island where Japan first made contact with the world.",
                 Description = "Kyūshū is Japan's third-largest island and its southern gateway, historically the "
-                            + "first point of contact with Chinese, Korean, and later Portuguese and Dutch traders "
-                            + "— Nagasaki in particular was one of Japan's only windows to the outside world "
+                            + "first point of contact with Chinese, Korean, and later Portuguese and Dutch traders: "
+                            + "Nagasaki in particular was one of Japan's only windows to the outside world "
                             + "during the country's 200+ years of isolation (sakoku). The island remains "
                             + "geologically restless: Mount Aso, one of the world's largest volcanic calderas, "
                             + "still smokes actively, and Beppu and Yufuin channel that volcanic energy into some "
@@ -651,7 +651,7 @@ namespace NihongoAcademy.Services
                 Highlights = new() {
                     new() { Title = "Mount Aso", TitleJa = "阿蘇山", Note = "One of the world's largest active volcanic calderas, with vast grasslands and a smoking crater visitors can approach.",
                             Image = "Kyūshū-Must-see highlights-Mount Aso.png" },
-                    new() { Title = "Beppu Hot Springs", TitleJa = "別府温泉", Note = "Japan's top hot spring producer, famous for its \"hells\" (jigoku) — vividly colored boiling ponds not meant for bathing.",
+                    new() { Title = "Beppu Hot Springs", TitleJa = "別府温泉", Note = "Japan's top hot spring producer, famous for its \"hells\" (jigoku): vividly colored boiling ponds not meant for bathing.",
                             Image = "Kyūshū-Must-see highlights-Beppu Hot Springs.png" },
                     new() { Title = "Nagasaki Peace Park & Glover Garden", TitleJa = "長崎平和公園・グラバー園", Note = "A peace memorial to the 1945 atomic bombing, alongside a hillside of preserved 19th-century foreign trader residences.",
                             Image = "Kyūshū-Must-see highlights-Nagasaki Peace Park & Glover Garden.png" },
@@ -675,13 +675,13 @@ namespace NihongoAcademy.Services
                             Image = "Kyūshū-Regional cuisine-Shōchū.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Hakata Gion Yamakasa", TitleJa = "博多祇園山笠", Note = "Early July — Fukuoka's centuries-old festival where teams race through the streets carrying massive decorated floats",
+                    new() { Title = "Hakata Gion Yamakasa", TitleJa = "博多祇園山笠", Note = "Early July: Fukuoka's centuries-old festival where teams race through the streets carrying massive decorated floats",
                             Image = "Kyūshū-Festivals & events-Hakata Gion Yamakasa.png" },
-                    new() { Title = "Nagasaki Kunchi", TitleJa = "長崎くんち", Note = "Early October — a festival blending Japanese, Chinese, and Dutch influences, featuring a dragon dance reflecting Nagasaki's trading history",
+                    new() { Title = "Nagasaki Kunchi", TitleJa = "長崎くんち", Note = "Early October: a festival blending Japanese, Chinese, and Dutch influences, featuring a dragon dance reflecting Nagasaki's trading history",
                             Image = "Kyūshū-Festivals & events-Nagasaki Kunchi.png" },
-                    new() { Title = "Karatsu Kunchi", TitleJa = "唐津くんち", Note = "Early November — Saga's festival of enormous lacquered floats shaped like lions, dragons, and helmets, paraded through the streets",
+                    new() { Title = "Karatsu Kunchi", TitleJa = "唐津くんち", Note = "Early November: Saga's festival of enormous lacquered floats shaped like lions, dragons, and helmets, paraded through the streets",
                             Image = "Kyūshū-Festivals & events-Karatsu Kunchi.png" },
-                    new() { Title = "Ohara Matsuri", TitleJa = "おはら祭", Note = "Mid-November — Kagoshima's largest festival, with thousands dancing through the streets to the folk song \"Ohara Bushi\"",
+                    new() { Title = "Ohara Matsuri", TitleJa = "おはら祭", Note = "Mid-November: Kagoshima's largest festival, with thousands dancing through the streets to the folk song \"Ohara Bushi\"",
                             Image = "Kyūshū-Festivals & events-Ohara Matsuri.png" },
                 },
                 Access = "Fukuoka is Kyūshū's main hub, reachable from Osaka in about 2.5 hours and Tokyo in "
@@ -708,20 +708,20 @@ namespace NihongoAcademy.Services
                 Subtitle = "琉球の島々",
                 Capital = "Naha", CapitalJa = "那覇",
                 Area = "2,281 km²",
-                Climate = "Subtropical — warm year-round, mild typhoon season Jul–Sep",
+                Climate = "Subtropical: warm year-round, mild typhoon season Jul–Sep",
                 BestSeason = "Apr–Jun · Oct–Nov",
                 WinterMonths = "12月–2月", WinterSub = "December to February",
-                WinterNote = "No snow here — 15–20°C days, humpback whales off Kerama from January, and Okinawa's own "
+                WinterNote = "No snow here: 15–20°C days, humpback whales off Kerama from January, and Okinawa's own "
                             + "pink kanhizakura cherry blossoms bloom as early as January. Too cool for swimming, perfect for exploring.",
                 SummerMonths = "5月–9月", SummerSub = "May to September",
                 SummerNote = "The long season the rest of Japan never gets: beaches open in April and Eisa drumming fills "
                             + "the streets in late August. The trade-off is typhoon season peaking July–September.",
-                Tagline = "Where Japan meets the Pacific — coral seas, castle ruins, and the islands that were once their own kingdom.",
+                Tagline = "Where Japan meets the Pacific: coral seas, castle ruins, and the islands that were once their own kingdom.",
                 Description = "Okinawa is Japan's southernmost prefecture, a chain of subtropical islands closer "
                             + "to Taipei than to Tokyo, and culturally distinct from the rest of Japan in ways "
                             + "that go beyond geography. For roughly 450 years, the islands were an independent "
                             + "Ryukyu Kingdom, trading with China, Korea, and Southeast Asia, before being "
-                            + "formally annexed by Japan in 1879. That history shows up everywhere — in the "
+                            + "formally annexed by Japan in 1879. That history shows up everywhere: in the "
                             + "red-tiled roofs and shisa lion-dog statues of Okinawan architecture, in a distinct "
                             + "culinary tradition built around pork and bitter melon, and in Uchinaaguchi, the "
                             + "indigenous Ryukyuan language still spoken by some older residents (and classified "
@@ -760,18 +760,18 @@ namespace NihongoAcademy.Services
                             Image = "Okinawa-Regional cuisine-Sata Andagi.png" },
                 },
                 Festivals = new() {
-                    new() { Title = "Naha Great Tug-of-War", TitleJa = "那覇大綱挽", Note = "Early October — one of the world's largest tug-of-war events, using a rope over 200 meters long and weighing tons",
+                    new() { Title = "Naha Great Tug-of-War", TitleJa = "那覇大綱挽", Note = "Early October: one of the world's largest tug-of-war events, using a rope over 200 meters long and weighing tons",
                             Image = "Okinawa-Festivals & events-Naha Great Tug-of-War.png" },
-                    new() { Title = "Eisā Festival", TitleJa = "エイサー祭り", Note = "Mid-August (Obon) — traditional Okinawan drum dance performed by youth groups throughout the islands",
+                    new() { Title = "Eisā Festival", TitleJa = "エイサー祭り", Note = "Mid-August (Obon): traditional Okinawan drum dance performed by youth groups throughout the islands",
                             Image = "Okinawa-Festivals & events-Eisā Festival.png" },
-                    new() { Title = "Naha Hārī", TitleJa = "那覇ハーリー", Note = "Early May — dragon boat races in Naha harbor, tracing back to Ryukyu Kingdom maritime traditions",
+                    new() { Title = "Naha Hārī", TitleJa = "那覇ハーリー", Note = "Early May: dragon boat races in Naha harbor, tracing back to Ryukyu Kingdom maritime traditions",
                             Image = "Okinawa-Festivals & events-Naha Hārī.png" },
-                    new() { Title = "Peace Memorial Day", TitleJa = "慰霊の日", Note = "June 23 — a solemn day of remembrance marking the end of the Battle of Okinawa",
+                    new() { Title = "Peace Memorial Day", TitleJa = "慰霊の日", Note = "June 23: a solemn day of remembrance marking the end of the Battle of Okinawa",
                             Image = "Okinawa-Festivals & events-Peace Memorial Day.png" },
                 },
                 Access = "Naha Airport, on the main island, is Okinawa's primary gateway, with direct flights "
                        + "from Tokyo (about 2.5 hours), Osaka, and several other Japanese cities, as well as some "
-                       + "international routes. There is no rail or road connection to mainland Japan — Okinawa "
+                       + "international routes. There is no rail or road connection to mainland Japan: Okinawa "
                        + "is reachable only by air or ferry. Getting around the main island is easiest by rental "
                        + "car, as public transit is limited outside Naha (the monorail, Yui Rail, covers only the "
                        + "city center). Reaching the outer islands like Ishigaki or Miyako requires a separate "
@@ -806,7 +806,7 @@ namespace NihongoAcademy.Services
         /// HTML-encodes <paramref name="text"/> and wraps every occurrence of the given
         /// <paramref name="terms"/> in a &lt;mark&gt; element so the key facts of a region
         /// (bolded in the source Region Guide document) stand out on the detail page.
-        /// The returned string is already escaped — render it with @Html.Raw().
+        /// The returned string is already escaped: render it with @Html.Raw().
         /// </summary>
         public static string Highlight(string? text, IEnumerable<string>? terms)
         {

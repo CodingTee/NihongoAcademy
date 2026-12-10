@@ -9,7 +9,7 @@ using NihongoAcademy.Services;
 namespace NihongoAcademy.Controllers
 {
     /// <summary>
-    /// Account &amp; role management. SUPER ADMIN ONLY — ordinary admins may not touch
+    /// Account &amp; role management. SUPER ADMIN ONLY: ordinary admins may not touch
     /// role accounts (see requirement: ordinary admins manage content only and must not touch role accounts).
     /// Every role / lockout / password change calls UpdateSecurityStampAsync so the
     /// affected account's existing sessions expire immediately (combined with the
@@ -147,7 +147,7 @@ namespace NihongoAcademy.Controllers
             }
 
             // Replace the password directly (admin-privileged change, no email token needed).
-            // Accounts created via external login may have no local password — just add one.
+            // Accounts created via external login may have no local password, just add one.
             if (await _userManager.HasPasswordAsync(user))
             {
                 var removeResult = await _userManager.RemovePasswordAsync(user);
@@ -167,7 +167,7 @@ namespace NihongoAcademy.Controllers
             }
 
             // Force the user to sign in again with the new password. A lock is an explicit,
-            // separate control — changing the password does not silently lift it.
+            // separate control: changing the password does not silently lift it.
             await _userManager.UpdateSecurityStampAsync(user);
 
             await _audit.RecordOperationAsync("ChangePassword", "IdentityUser", user.Id,
@@ -199,7 +199,7 @@ namespace NihongoAcademy.Controllers
                 .CountAsync();
             ViewBag.TargetUser = user;
 
-            // Streak is derived from activity (not a stored column) — show it read-only.
+            // Streak is derived from activity (not a stored column): show it read-only.
             try
             {
                 var summary = await _progress.BuildAsync(userId);

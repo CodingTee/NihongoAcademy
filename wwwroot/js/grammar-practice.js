@@ -20,8 +20,8 @@
             if (!response.ok) throw new Error("Unable to save grammar attempt");
             const result = await response.json();
             feedback.className = `grammar-feedback small mt-2 ${result.isCorrect ? "text-success" : "text-danger"}`;
-            feedback.textContent = result.isCorrect ? `Correct — ${result.accuracy}% accuracy.` :
-                `Not quite. Correct answer: ${result.correctAnswer}${result.explanation ? ` — ${result.explanation}` : ""}`;
+            feedback.textContent = result.isCorrect ? `Correct: ${result.accuracy}% accuracy.` :
+                `Not quite. Correct answer: ${result.correctAnswer}${result.explanation ? `, ${result.explanation}` : ""}`;
             const status = card.querySelector(".grammar-status");
             status.textContent = result.mastered ? "Mastered" : `${result.accuracy}%`;
             status.classList.toggle("bg-success", result.mastered);

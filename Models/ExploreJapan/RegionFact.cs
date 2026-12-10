@@ -3,7 +3,7 @@ namespace NihongoAcademy.Models.ExploreJapan
     /// <summary>
     /// One trivia card in a region's "Fun &amp; curious" block.
     ///
-    /// Deliberately text-only — no photo — so this section reads differently
+    /// Deliberately text-only (no photo), so this section reads differently
     /// from the photo-heavy sections above it (sights, cuisine, festivals).
     /// Each card can carry a big display number, a Japanese headword with its
     /// romaji reading, and (for the language cards) the Japanese phrase that a
@@ -32,7 +32,7 @@ namespace NihongoAcademy.Models.ExploreJapan
         /// <summary>One-line English headline.</summary>
         public string Title { get; set; } = "";
 
-        /// <summary>Body copy — two or three short lines.</summary>
+        /// <summary>Body copy: two or three short lines.</summary>
         public string Note { get; set; } = "";
 
         /// <summary>

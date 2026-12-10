@@ -7,8 +7,8 @@ namespace NihongoAcademy.Services;
 
 /// <summary>
 /// No-op IEmailSender. This app no longer sends email (the SMTP / verification-code
-/// system was removed), but the scaffolded Identity UI pages that inject IEmailSender
-/// — ResendEmailConfirmation and Manage/Email — still need a registered implementation,
+/// system was removed), but the scaffolded Identity UI pages that inject IEmailSender (
+/// ResendEmailConfirmation and Manage/Email) still need a registered implementation,
 /// so this stub is provided: it logs the intent instead of contacting any mail server.
 /// </summary>
 public sealed class NullEmailSender : IEmailSender

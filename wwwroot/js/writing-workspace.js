@@ -20,7 +20,7 @@
             const result = await response.json(); feedback.className = `mt-3 alert ${result.passing ? "alert-success" : "alert-warning"}`;
             const heading = document.createElement("strong"); heading.textContent = `Saved · ${result.score}% structure score`;
             const list = document.createElement("ul"); list.className = "mb-0 mt-2"; result.feedback.forEach(note => { const item = document.createElement("li"); item.textContent = note; list.appendChild(item); });
-            feedback.replaceChildren(heading, list); const mastery = document.getElementById("writing-mastery"); mastery.textContent = result.mastered ? "Stable mastery" : "Saved — revisit on a later date"; mastery.className = result.mastered ? "text-success" : "text-na-primary";
+            feedback.replaceChildren(heading, list); const mastery = document.getElementById("writing-mastery"); mastery.textContent = result.mastered ? "Stable mastery" : "Saved: revisit on a later date"; mastery.className = result.mastered ? "text-success" : "text-na-primary";
         } catch {
             feedback.className = "mt-3 alert alert-danger"; feedback.textContent = "This version could not be saved. Check your connection and try again.";
         } finally { button.disabled = false; }

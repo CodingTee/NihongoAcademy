@@ -145,7 +145,7 @@
                     <i class="bi bi-x-circle-fill"></i> Not quite.<br/>
                     <strong>You wrote:</strong> ${escapeHtml(userAnswer) || '(empty)'}<br/>
                     <strong>Correct:</strong> ${escapeHtml(correct)}<br/>
-                    <small>${currentDictationVocab.Romaji} — ${currentDictationVocab.English}</small>
+                    <small>${currentDictationVocab.Romaji} · ${currentDictationVocab.English}</small>
                 </div>`;
             }
             dictationFeedback.innerHTML += `<div class="mt-2 text-center"><button class="btn-na-primary btn-sm" id="dictation-next">Next</button></div>`;
@@ -165,7 +165,7 @@
     if (readingText && vocabData.length) {
         // MVP: show a few vocab as a "passage", then ask comprehension
         const passage = shuffle(vocabData).slice(0, 4);
-        readingText.textContent = passage.map(v => `${v.Japanese}（${v.Romaji}）— ${v.English}`).join('。');
+        readingText.textContent = passage.map(v => `${v.Japanese}（${v.Romaji}）· ${v.English}`).join('。');
 
         if (readingQuestion && modeOptions) {
             const target = passage[0];

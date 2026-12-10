@@ -9,7 +9,7 @@
     var recentLogins = (List<LoginLog>)ViewBag.RecentLogins;
     var successfulLogins = (int)ViewBag.SuccessfulLogins;
     var isDisabled = target.LockoutEnd.HasValue && target.LockoutEnd > DateTimeOffset.UtcNow;
-    string fmt(DateTime? d) => d.HasValue ? d.Value.ToString("yyyy-MM-dd HH:mm") + " UTC" : "—";
+    string fmt(DateTime? d) => d.HasValue ? d.Value.ToString("yyyy-MM-dd HH:mm") + " UTC" : "–";
 }
 
 @await Html.PartialAsync("_AdminPageHeader", new NihongoAcademy.Models.AdminPageHeaderModel
@@ -70,7 +70,7 @@
                 </dd>
 
                 <dt class="col-5">Locked until</dt>
-                <dd class="col-7">@(target.LockoutEnd.HasValue && target.LockoutEnd > DateTimeOffset.UtcNow ? target.LockoutEnd.Value.ToString("yyyy-MM-dd HH:mm") + " UTC" : "—")</dd>
+                <dd class="col-7">@(target.LockoutEnd.HasValue && target.LockoutEnd > DateTimeOffset.UtcNow ? target.LockoutEnd.Value.ToString("yyyy-MM-dd HH:mm") + " UTC" : "–")</dd>
 
                 <dt class="col-5">Failed sign-ins</dt>
                 <dd class="col-7">@target.AccessFailedCount</dd>
@@ -206,7 +206,7 @@
                 </div>
             </form>
             <p class="text-muted small mt-3 mb-0">
-                Current totals — XP: <strong>@(profile?.TotalXp ?? 0)</strong> · Sparks: <strong>@(profile?.Sparks ?? 0)</strong>.
+                Current totals: XP: <strong>@(profile?.TotalXp ?? 0)</strong> · Sparks: <strong>@(profile?.Sparks ?? 0)</strong>.
                 Streak is computed from activity and cannot be edited directly.
             </p>
         </div>
@@ -246,8 +246,8 @@
                                     <span class="na-badge bg-danger text-white" title="@log.FailureReason">Failed</span>
                                 }
                             </td>
-                            <td class="text-nowrap">@(log.IpAddress ?? "—")</td>
-                            <td class="small text-muted text-truncate" style="max-width:340px;">@(log.UserAgent ?? "—")</td>
+                            <td class="text-nowrap">@(log.IpAddress ?? "–")</td>
+                            <td class="small text-muted text-truncate" style="max-width:340px;">@(log.UserAgent ?? "–")</td>
                         </tr>
                     }
                 </tbody>

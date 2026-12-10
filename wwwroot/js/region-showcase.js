@@ -1,5 +1,5 @@
 /* ==========================================================================
-   region-showcase.js — "Must-see highlights" interactive photo viewer
+   region-showcase.js: "Must-see highlights" interactive photo viewer
 
    Drives the three-column stage: the photo in the middle, the caption
    panel on the left (which follows whichever photo is on stage) and the
@@ -14,7 +14,7 @@
     /* a 1×1 transparent GIF, so an empty src never falls back to the page URL */
     var PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-    /* true while the full-screen viewer owns the screen — the keyboard engine
+    /* true while the full-screen viewer owns the screen: the keyboard engine
        uses it to keep the arrow keys with the viewer instead of the stage */
     var lbOpen = false;
     var stageKeysWired = false;
@@ -22,7 +22,7 @@
     function pad(n) { return n < 10 ? '0' + n : String(n); }
 
     /* Chrome needs a user gesture before it will speak, and a keypress counts
-       as one — so "read this aloud" goes through the same door as the clicks. */
+       as one, so "read this aloud" goes through the same door as the clicks. */
     function speak(text) {
         if (!text || !window.speechSynthesis) return;
         try {
@@ -32,7 +32,7 @@
             u.lang = 'ja-JP';
             u.rate = 0.85;
             synth.speak(u);
-        } catch (err) { /* no Japanese voice pack — stay quiet */ }
+        } catch (err) { /* no Japanese voice pack, stay quiet */ }
     }
 
     function $(el, sel) { return el ? el.querySelector(sel) : null; }
@@ -40,7 +40,7 @@
     function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
     function txt(el, v) { if (el) el.textContent = v || ''; }
 
-    /* shared by the stage viewer and the gallery tiles — keep it on the
+    /* shared by the stage viewer and the gallery tiles, so keep it on the
        outer scope so every entry point below can reach it. */
     function span(cls, text) {
         var s = document.createElement('span');
@@ -62,7 +62,7 @@
     function showLightbox(lb, src, alt, meta) {
         if (!lb) return;
         var img = lb.querySelector('img');
-        // never assign "" — an empty src falls back to the page URL
+        // never assign "": an empty src falls back to the page URL
         if (img) { img.src = src || PLACEHOLDER; img.alt = alt || ''; }
         fillCaption(lb.querySelector('[data-sh-lb-caption]'), meta || {});
         lb.classList.add('is-open');
@@ -72,7 +72,7 @@
     }
 
     /* The viewer can be opened from three places (the stage, the dish cards,
-       the festival cards). Whichever it is, the engine has to hear about it —
+       the festival cards). Whichever it is, the engine has to hear about it:
        otherwise Esc would have nothing to close and the arrow keys would keep
        paging the photo stage behind the overlay. */
     var viewerModalPushed = false;
@@ -106,7 +106,7 @@
     });
 
     /* ------------------------------------------------------------------
-       "Fun & curious" — read a Japanese headword aloud.
+       "Fun & curious": read a Japanese headword aloud.
        Chrome needs a user gesture, which a click is; if the machine has
        no Japanese voice pack the button simply stays quiet.
        ------------------------------------------------------------------ */
@@ -126,7 +126,7 @@
                     btn.classList.add('is-speaking');
                     synth.speak(u);
                     u.onend = function () { btn.classList.remove('is-speaking'); };
-                } catch (err) { /* no speech output available — ignore */ }
+                } catch (err) { /* no speech output available, ignore */ }
             });
         });
     }
@@ -147,7 +147,7 @@
         var nextBtn = $(wrap, '[data-sh-next]');
         var autoBtn = $(wrap, '[data-sh-autoplay]');
 
-        /* NOTE: the caption uses its own data-sh-now-* hooks — the slides above
+        /* NOTE: the caption uses its own data-sh-now-* hooks: the slides above
            carry plain data-sh-kind / data-sh-title etc., so a plain lookup
            would grab the slide instead of the caption text. */
         var now = {
@@ -266,7 +266,7 @@
         /* ------------------------------------------------ keyboard
            The stage no longer listens for keys itself: it teaches naKeys a
            handful of them, and naKeys prints the "?" cheat sheet from the
-           same list — so the sheet can never promise a key the stage does
+           same list, so the sheet can never promise a key the stage does
            not answer to. */
         if (!stageKeysWired) {
             stageKeysWired = true;
@@ -279,21 +279,21 @@
 
                 NA.register({
                     keys: ['arrowleft'],
-                    group: 'Photos — 写真',
+                    group: 'Photos · 写真',
                     label: 'Previous photo / 前の写真',
                     when: live,
                     run: function () { stopAuto(); step(-1); NA.toast(NAtooltip(), '←'); }
                 });
                 NA.register({
                     keys: ['arrowright'],
-                    group: 'Photos — 写真',
+                    group: 'Photos · 写真',
                     label: 'Next photo / 次の写真',
                     when: live,
                     run: function () { stopAuto(); step(1); NA.toast(NAtooltip(), '→'); }
                 });
                 NA.register({
                     keys: [' '],
-                    group: 'Photos — 写真',
+                    group: 'Photos · 写真',
                     label: 'Auto-play on / off',
                     when: live,
                     run: function () {
@@ -303,7 +303,7 @@
                 });
                 NA.register({
                     keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
-                    group: 'Photos — 写真',
+                    group: 'Photos · 写真',
                     label: 'Jump to photo 1–9',
                     when: live,
                     run: function (e) {
@@ -315,7 +315,7 @@
                 });
                 NA.register({
                     keys: ['s'],
-                    group: 'Photos — 写真',
+                    group: 'Photos · 写真',
                     label: 'Read this photo aloud / 読む',
                     when: live,
                     run: function () {
@@ -326,11 +326,11 @@
                         NA.toast(t, 'S');
                     }
                 });
-                /* Enter opens the viewer — but once the game is on screen Enter
+                /* Enter opens the viewer, but once the game is on screen Enter
                    belongs to the game, so this steps aside */
                 NA.register({
                     keys: ['enter'],
-                    group: 'Photos — 写真',
+                    group: 'Photos · 写真',
                     label: 'Enlarge the photo / 拡大',
                     when: function () { return onScreen && !window.naRegionQuizOnScreen; },
                     run: function () {
@@ -350,7 +350,7 @@
                         startAuto();
                     }
                     /* the arrow keys stay on this stage only while it is in
-                       view — otherwise they wouldfire somewhere off-screen */
+                       view; otherwise they would fire somewhere off-screen */
                     onScreen = en.isIntersecting;
                 });
             }, { threshold: .25 });
@@ -420,7 +420,7 @@
         if (NA) {
             NA.register({
                 keys: ['arrowleft'],
-                group: 'Photos — 写真',
+                group: 'Photos · 写真',
                 label: 'Previous photo / 前の写真',
                 always: true,
                 when: function () { return lbOpen; },
@@ -428,7 +428,7 @@
             });
             NA.register({
                 keys: ['arrowright'],
-                group: 'Photos — 写真',
+                group: 'Photos · 写真',
                 label: 'Next photo / 次の写真',
                 always: true,
                 when: function () { return lbOpen; },
@@ -436,7 +436,7 @@
             });
             NA.register({
                 keys: ['escape', ' '],
-                group: 'Photos — 写真',
+                group: 'Photos · 写真',
                 label: 'Close the viewer / 閉じる',
                 always: true,
                 when: function () { return lbOpen; },
@@ -497,7 +497,7 @@
                     note: t.getAttribute('data-sh-note')
                 });
             });
-            /* the stage holds the same photos as the gallery and the cards —
+            /* the stage holds the same photos as the gallery and the cards:
                de-duplicate so paging never revisits a photo twice */
             return list;
         }

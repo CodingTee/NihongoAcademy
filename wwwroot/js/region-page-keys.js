@@ -1,5 +1,5 @@
 /* ==========================================================================
-   region-page-keys.js — the keys that only make sense on a region page
+   region-page-keys.js: the keys that only make sense on a region page
 
    j / k   walk down and up the page section by section
    f       regional cuisine · m festivals · y the let's-play game
@@ -54,7 +54,7 @@
     function page(dir) {
         /* the tolerance has to sit OUTSIDE the current position, otherwise the
            section we are already standing on passes as "the next one up" and the
-           page scrolls to the very spot it is on — looking like nothing happened */
+           page scrolls to the very spot it is on, looking like nothing happened */
         var y = window.pageYOffset;
         var list = dir > 0 ? all : all.slice().reverse();
         for (var i = 0; i < list.length; i++) {
@@ -83,7 +83,7 @@
     jump.forEach(function (j) {
         NA.register({
             keys: j.keys,
-            group: 'Moving around — 移動',
+            group: 'Moving around · 移動',
             label: j.label,
             run: function () {
                 if (j.top) {
@@ -100,21 +100,21 @@
 
     NA.register({
         keys: ['j'],
-        group: 'Moving around — 移動',
+        group: 'Moving around · 移動',
         label: 'Next section / 次の項目',
         run: function () { return page(1); }
     });
 
     NA.register({
         keys: ['k'],
-        group: 'Moving around — 移動',
+        group: 'Moving around · 移動',
         label: 'Previous section / 前の項目',
         run: function () { return page(-1); }
     });
 
     NA.register({
         keys: ['['],
-        group: 'Moving around — 移動',
+        group: 'Moving around · 移動',
         label: 'Previous region / 前の地方',
         run: function () {
             var a = bySelector('.na-region-prevnext-prev');
@@ -127,7 +127,7 @@
 
     NA.register({
         keys: [']'],
-        group: 'Moving around — 移動',
+        group: 'Moving around · 移動',
         label: 'Next region / 次の地方',
         run: function () {
             var a = bySelector('.na-region-prevnext-next');
@@ -140,7 +140,7 @@
 
     NA.register({
         keys: ['t'],
-        group: 'Moving around — 移動',
+        group: 'Moving around · 移動',
         label: 'Read the region name aloud / 地名を読む',
         run: function () {
             if (!regionName || !window.speechSynthesis) return false;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   keyboard-shortcuts.css — the chrome around na-shortcuts.js
+   keyboard-shortcuts.css: the chrome around na-shortcuts.js
 
    · kbd            the little key chips used inside the page hints
    · .na-keys-pill  the floating "Shortcuts" capsule, bottom LEFT
@@ -87,7 +87,7 @@ kbd {
 
 .na-keys-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* the chord hint can list several destinations — let it grow and wrap */
+/* the chord hint can list several destinations: let it grow and wrap */
 .na-keys-toast.is-chord {
     max-width: min(680px, 92vw);
     border-radius: 18px;

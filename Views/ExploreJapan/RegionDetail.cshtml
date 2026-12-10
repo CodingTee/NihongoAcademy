@@ -38,7 +38,7 @@
         <p class="na-region-hero-tagline">@Model.Tagline</p>
     </div>
 
-    <!-- Centerpiece "region seal" card — middle grid column.
+    <!-- Centerpiece "region seal" card: middle grid column.
          The silhouette lives in its own layer (.na-region-hero-seal-art) and the
          地名 pill sits in a separate row BELOW it, so the label can never be
          painted on top of the map. -->
@@ -130,23 +130,23 @@
         : Model.Foods.Any(x => ReferenceEquals(x, e)) ? "Regional cuisine"
         : "Festival & events";
 
-    // 1) MUST-SEE HIGHLIGHTS — one interactive slide per sight.
+    // 1) MUST-SEE HIGHLIGHTS: one interactive slide per sight.
     var shots = new List<(RegionPoint Entry, string Src, string Kind)>();
     foreach (var h in Model.Highlights)
     {
         if (!string.IsNullOrWhiteSpace(h.Image)) shots.Add((h, Img(h.Image), KindOf(h)));
     }
 
-    // 2) REGIONAL CUISINE — one waterfall card per dish (a dish without a
+    // 2) REGIONAL CUISINE: one waterfall card per dish (a dish without a
     //    photo still gets a card, rendered as a "photo pending" tile).
     var dishes = new List<(RegionPoint Entry, string Src)>();
     foreach (var f in Model.Foods) dishes.Add((f, Img(f.Image)));
 
-    // 3) FESTIVALS & EVENTS — one block card per event, plus any second frame.
+    // 3) FESTIVALS & EVENTS: one block card per event, plus any second frame.
     var matsuri = new List<(RegionPoint Entry, string Src, string Extra)>();
     foreach (var fe in Model.Festivals) matsuri.Add((fe, Img(fe.Image), Img(fe.ExtraImage)));
 
-    // 4) LET'S PLAY — every region ships its own eight rounds (food, sights and
+    // 4) LET'S PLAY: every region ships its own eight rounds (food, sights and
     //    festivals of THIS region), plus the stamp and the end-of-run card copy.
     //    Round prompts are authored in Services/RegionQuizzes.cs; only the photo
     //    URLs are resolved here, by the Img() helper above.
@@ -186,7 +186,7 @@
         <i class="bi bi-stars"></i>
         <h2>Must-see highlights <span class="na-subtitle-jp">見どころ</span></h2>
     </div>
-    @* the hint sits on its own line under the heading, never inline after it —
+    @* the hint sits on its own line under the heading, never inline after it:
        that is what used to leave "to jump" dangling on an orphan line *@
     @if (shots.Count > 0)
     {
@@ -205,7 +205,7 @@
     <div class="na-sh-wrap" data-na-showcase>
         <div class="na-sh-stage">
 
-            <!-- LEFT — the caption card of whichever photo is on stage -->
+            <!-- LEFT: the caption card of whichever photo is on stage -->
             <div class="na-sh-now" data-sh-now>
                 <span class="na-sh-now-kind" data-sh-now-kind></span>
                 <h3 class="na-sh-now-title" data-sh-now-title></h3>
@@ -213,7 +213,7 @@
                 <p class="na-sh-now-note" data-sh-now-note></p>
             </div>
 
-            <!-- CENTRE — the photo itself, with bare chevrons floating on top -->
+            <!-- CENTRE: the photo itself, with bare chevrons floating on top -->
             <div class="na-sh-media">
                 <button class="na-sh-nav na-sh-nav--prev" type="button" data-sh-prev aria-label="Previous photo">
                     <i class="bi bi-chevron-left"></i>
@@ -254,7 +254,7 @@
                 </button>
             </div>
 
-            <!-- RIGHT — contents; clicking a row jumps straight to that photo -->
+            <!-- RIGHT: contents; clicking a row jumps straight to that photo -->
             <aside class="na-sh-side na-sh-side--list">
                 <div class="na-sh-side-head">
                     <span class="na-sh-side-head-en">WHAT YOU'LL SEE</span>
@@ -277,7 +277,7 @@
             </aside>
         </div>
 
-        <!-- BOTTOM — counter, progress track, autoplay toggle -->
+        <!-- BOTTOM: counter, progress track, autoplay toggle -->
         <div class="na-sh-bar">
             <button class="na-sh-bar-btn" type="button" data-sh-autoplay aria-pressed="true">
                 <i class="bi bi-play-circle"></i> Auto
@@ -431,7 +431,7 @@ else
             </div>
         }
 
-        <!-- the two season cards carry the same box, but no photo at all —
+        <!-- the two season cards carry the same box, but no photo at all:
              just the months when the festivals belong. Data comes from the
              region model (Winter*/Summer*), so every region gets its own text. -->
         <div class="na-flow-item">
@@ -464,7 +464,7 @@ else
     </div>
 </section>
 
-<!-- ===== LET'S PLAY — a small Japanese game for THIS region ===== -->
+<!-- ===== LET'S PLAY: a small Japanese game for THIS region ===== -->
 <section class="na-region-section na-quiz-section">
     <div class="na-region-section-head">
         <i class="bi bi-controller"></i>
@@ -544,7 +544,7 @@ else
 
 @if (hasAnyPhoto)
 {
-    <!-- full-screen viewer — shared by the stage, the dish cards and the festival cards -->
+    <!-- full-screen viewer: shared by the stage, the dish cards and the festival cards -->
     <div class="na-sh-lb" data-sh-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer">
         <button class="na-sh-lb-btn na-sh-lb-btn--close" type="button" data-sh-lb-close aria-label="Close the photo viewer"><i class="bi bi-x-lg"></i></button>
         <button class="na-sh-lb-btn na-sh-lb-btn--prev" type="button" data-sh-lb-prev aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>

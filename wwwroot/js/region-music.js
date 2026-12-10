@@ -1,5 +1,5 @@
 /* ==========================================================================
-   region-music.js — the background music of the Regions part
+   region-music.js: the background music of the Regions part
 
    Rules we have to live with:
    · Sound autoplay is blocked until the visitor has touched the page, so the
@@ -12,10 +12,10 @@
    · Walking from one region to the next keeps the SAME performance going:
      the playhead is parked in sessionStorage on the way out and picked up
      again on the next region page, so `]` doesn't restart the song from 0.
-     (A full page load is unavoidable — Regions are server-rendered pages,
-     not one long document — so the position is what has to travel.)
+     (A full page load is unavoidable. Regions are server-rendered pages,
+     not one long document, so the position is what has to travel.)
    · The track pauses with the tab and resumes with it, and it never plays
-     under a modal (lightbox / cheat sheet) — nobody wants music over a photo.
+     under a modal (lightbox / cheat sheet): nobody wants music over a photo.
    · `B` flips it, just like every other key on the region page.
    ========================================================================== */
 
@@ -64,7 +64,7 @@
     }
     window.addEventListener('pagehide', savePos);
     window.addEventListener('beforeunload', savePos);
-    /* a slow page might never fire pagehide — so park it as we go too */
+    /* a slow page might never fire pagehide, so park it as we go too */
     var lastPark = 0;
     audio.addEventListener('timeupdate', function () {
         var now = Date.now();
@@ -85,9 +85,9 @@
     }
 
     /* ---------- playback ---------- */
-    /* Sound may only START inside a real user gesture. A programmatic call —
+    /* Sound may only START inside a real user gesture. A programmatic call (
        page load, or Ask Sensei answering "open music" from a setTimeout long
-       after the click that sent it — is refused by every modern browser and
+       after the click that sent it) is refused by every modern browser and
        falls back to muted. pendingSound remembers that debt: the next genuine
        gesture (click, key, touch) retries WITH sound and the pill flips to
        "Music on". Without this, "open music" from Sensei would hum silently
@@ -104,7 +104,7 @@
             // console on every page load, so the rejection handler stays attached.
             p.then(function () { pendingSound = false; }, function () { });
             p.catch(function () {
-                /* refused — hum along muted until the next real gesture */
+                /* refused: hum along muted until the next real gesture */
                 mutedFallback = true;
                 pendingSound = true;
                 audio.muted = true;
@@ -141,7 +141,7 @@
     });
 
     /* The gesture that unlocks sound after a refused play(). Unlike the old
-       fire-once listener this stays armed for the whole page life — it costs
+       fire-once listener this stays armed for the whole page life. It costs
        nothing unless pendingSound is set, and it covers every way sound can
        end up owed: page load, Sensei's "open music", a return to a hidden tab. */
     function onGesture() {
@@ -174,7 +174,7 @@
             run: function () {
                 toggle();
                 if (window.naKeys && window.naKeys.toast) {
-                    // Toast what is AUDIBLE, not what was asked for — a refused
+                    // Toast what is AUDIBLE, not what was asked for: a refused
                     // play() leaves the pill (and this) at "Music off" until a
                     // gesture lands, and claiming otherwise is a lie.
                     var audible = want === '1' && !audio.muted && !audio.paused;
@@ -188,12 +188,12 @@
 
     /* ---------- Sensei hook ----------
        The AI tutor ("Ask Sensei") needs to control the music when the learner
-       asks — "close the music". This is the same seam the keyboard uses, so
+       asks: "close the music". This is the same seam the keyboard uses, so
        the pill, localStorage and the playhead all stay consistent. */
     window.naRegionMusic = {
         isOn: function () { return want === '1' && !audio.muted && !audio.paused; },
         // True when the learner asked for music but the browser is holding the
-        // sound until the next real gesture — Ask Sensei checks this so it can
+        // sound until the next real gesture: Ask Sensei checks this so it can
         // say "one click and it starts" instead of "it's on!".
         needsGesture: function () { return pendingSound; },
         set: function (on) {
@@ -201,7 +201,7 @@
             if (want !== target) {
                 toggle();
             } else if (on && (audio.paused || mutedFallback)) {
-                /* Already marked "on" but nothing is audible — the browser
+                /* Already marked "on" but nothing is audible: the browser
                    refused the earlier autoplay, or the tab was hidden. A
                    request from Ask Sensei is a real user gesture now, so
                    retry the playback instead of silently doing nothing. */
@@ -212,6 +212,6 @@
         toggle: function () { toggle(); }
     };
 
-    /* start — sound first, muted if the browser says no */
+    /* start: sound first, muted if the browser says no */
     tryPlay();
 })();

@@ -4,16 +4,16 @@ using Microsoft.AspNetCore.Identity;
 namespace NihongoAcademy.Models
 {
     /// <summary>
-    /// Community post categories — simplified to 4 user-facing categories.
-    /// ForYou is a special filter value (not a real category — shows all posts).
+    /// Community post categories: simplified to 4 user-facing categories.
+    /// ForYou is a special filter value (not a real category, shows all posts).
     /// </summary>
     public enum CommunityCategory
     {
         ForYou = 0,
-        General = 1,    // Community  — daily chat, check-ins, study buddies, music recs, etc.
-        Study = 2,      // Study      — learning methods, JLPT prep, grammar/vocab/reading, Japanese diary
-        Questions = 3,  // Questions  — grammar/vocabulary/sentence/pronunciation help
-        Japan = 4       // Japan      — culture, food, travel, regions, lifestyle
+        General = 1,    // Community  : daily chat, check-ins, study buddies, music recs, etc.
+        Study = 2,      // Study      : learning methods, JLPT prep, grammar/vocab/reading, Japanese diary
+        Questions = 3,  // Questions  : grammar/vocabulary/sentence/pronunciation help
+        Japan = 4       // Japan      : culture, food, travel, regions, lifestyle
     }
 
     public class CommunityPost

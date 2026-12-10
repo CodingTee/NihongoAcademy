@@ -112,7 +112,7 @@
         <script src="~/js/admin-shell.js" asp-append-version="true"></script>
         <script src="~/js/na-rich-editor.js" asp-append-version="true"></script>
         @* Admin workbench: the cursor petal trail and 30s notification polling are
-           user-site features — disable them here to keep pane navigation smooth. *@
+           user-site features: disable them here to keep pane navigation smooth. *@
         <script>window.naDisableSakuraCursor = true; window.naDisableNotificationPolling = true;</script>
     }
     else
@@ -129,12 +129,12 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-6">
-                    <strong>NihongoAcademy</strong> &mdash; 日本語学院<br />
+                    <strong>NihongoAcademy</strong> · 日本語学院<br />
                     <small>Your journey to Japanese fluency starts here.</small>
                 </div>
                 <div class="col-md-6 text-md-end">
-                    &copy; 2026 NihongoAcademy &mdash;
-                    <a asp-area="" asp-controller="Home" asp-action="Info" asp-route-section="privacy">Privacy</a> &mdash;
+                    &copy; 2026 NihongoAcademy ·
+                    <a asp-area="" asp-controller="Home" asp-action="Info" asp-route-section="privacy">Privacy</a> ·
                     <a asp-area="" asp-controller="Home" asp-action="Info" asp-route-section="about">About</a>
                 </div>
             </div>
@@ -184,7 +184,7 @@
     <script src="~/js/notifications.js" asp-append-version="true"></script>
     <!-- the keyboard layer: one registry, every page can add its own keys -->
     <script src="~/js/na-shortcuts.js" asp-append-version="true"></script>
-    @* site-keys.js teaches every page the G-chords, /, S, I/E and J/K —
+    @* site-keys.js teaches every page the G-chords, /, S, I/E and J/K:
        page scripts register later and still win (engine priority). *@
     <script src="~/js/site-keys.js" asp-append-version="true"></script>
     @if (TempData["TriggerAppTour"] != null)
@@ -290,7 +290,7 @@
          the same thing, through window.naRegionMusic. *@
     @{
         // The track's file name is Korean and holds a comma, so it has to be
-        // percent-encoded before it can go in a URL — raw characters fail to
+        // percent-encoded before it can go in a URL: raw characters fail to
         // resolve on disk.
         var musicSrc = "/music/" + Uri.EscapeDataString("봄날, 벚꽃 그리고너.mp3");
     }

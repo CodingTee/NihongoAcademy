@@ -1,12 +1,12 @@
 /* ==========================================================================
-   region-music.css — the background music of the Regions part
+   region-music.css: the background music of the Regions part
 
    One small pill, parked directly above the "Shortcuts" capsule in the
    bottom-left corner. It is the only control the visitor has over the BGM,
    so it has to be visible and obvious: the note glyph breathes while the
    track is actually audible, and goes flat when it is not.
 
-   The <audio> element itself is invisible — it just hums along on the
+   The <audio> element itself is invisible: it just hums along on the
    region pages (all nine of them).
    ========================================================================== */
 
@@ -51,7 +51,7 @@
     box-shadow: 0 8px 22px rgba(214, 51, 108, .18);
 }
 
-/* the note only dances while the sound is really playing — a muted track is
+/* the note only dances while the sound is really playing: a muted track is
    "on" but silent, and the visitor deserves to see that difference */
 .na-music-btn.is-on i {
     color: #D6336C;

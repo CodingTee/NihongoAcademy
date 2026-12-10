@@ -102,7 +102,7 @@
                                         <input type="hidden" name="disable" value="@(!isDisabled)" />
                                         <button type="submit"
                                                 class="na-icon-btn @(isDisabled ? "na-icon-danger" : "")"
-                                                title="@(isDisabled ? "Locked — click to unlock" : "Active — click to lock")"
+                                                title="@(isDisabled ? "Locked: click to unlock" : "Active: click to lock")"
                                                 aria-label="@(isDisabled ? "Unlock account" : "Lock account")"
                                                 onclick="return confirm('@(isDisabled ? "Unlock" : "Lock") @user.Email?')">
                                             <i class="bi bi-@(isDisabled ? "unlock-fill" : "lock-fill")"></i>

@@ -1,6 +1,6 @@
-/* ===== NihongoAcademy — Subtle Sakura Cursor Trail (Global) ===== */
+/* ===== NihongoAcademy: Subtle Sakura Cursor Trail (Global) ===== */
 (function () {
-    // Disabled on the admin workbench (see _Layout admin branch) — the petal trail
+    // Disabled on the admin workbench (see _Layout admin branch): the petal trail
     // adds constant DOM churn while moving the mouse.
     if (window.naDisableSakuraCursor) return;
 
@@ -45,7 +45,7 @@
         createPetal(e.clientX, e.clientY);
     }
 
-    // Activate on every page — no dependency on AI Tutor FAB
+    // Activate on every page: no dependency on AI Tutor FAB
     function activate() {
         if (active) return;
         active = true;

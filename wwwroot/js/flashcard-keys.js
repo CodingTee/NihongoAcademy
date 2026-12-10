@@ -1,5 +1,5 @@
 /* ==========================================================================
-   flashcard-keys.js — the Flashcard Practice page answers to the keyboard
+   flashcard-keys.js: the Flashcard Practice page answers to the keyboard
 
        Space      flip the card
        1 2 3 4    rate it Again / Hard / Good / Easy  (the SM-2 buttons)
@@ -8,7 +8,7 @@
        X          hear the example sentence
 
    The SRS maths, the speak buttons and the card flip all stay exactly where
-   they were — these keys simply click the same controls, so the numbers on
+   they were. These keys simply click the same controls, so the numbers on
    the page and the numbers Sensei sees can never disagree.
    ========================================================================== */
 
@@ -17,7 +17,7 @@
 
     if (!window.naKeys) return;
     var NA = window.naKeys;
-    var GROUP = 'Flashcard review — 単語帳';
+    var GROUP = 'Flashcard review · 単語帳';
 
     function call(name, note, key) {
         return function () {
@@ -32,7 +32,7 @@
     NA.register({
         keys: [' '],
         group: GROUP,
-        label: 'Flip the card — カードをめくる',
+        label: 'Flip the card · カードをめくる',
         run: call('flipCard', 'Flip', 'Space')
     });
 

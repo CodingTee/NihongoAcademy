@@ -56,7 +56,7 @@ namespace NihongoAcademy.Controllers
 
         public IActionResult Culture()
             => CategoryPage("Culture", "bi-heart", "文化",
-                "Six living traditions — arts, crafts, and ceremonies passed down for centuries.");
+                "Six living traditions: arts, crafts, and ceremonies passed down for centuries.");
 
         // ---- Region detail page ----------------------------------------------
 
@@ -67,7 +67,7 @@ namespace NihongoAcademy.Controllers
             if (region is null) return NotFound();
 
             var (prev, next) = JapanRegions.Neighbors(slug);
-            ViewData["Title"] = $"{region.Name} — Regions";
+            ViewData["Title"] = $"{region.Name}: Regions";
             ViewData["SubtitleJa"] = region.NameJa;
             ViewData["Lead"] = region.Tagline;
             ViewData["PrevRegion"] = prev;

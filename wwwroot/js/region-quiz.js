@@ -1,5 +1,5 @@
 /* ==========================================================================
-   region-quiz.js — "Let's play / 〇〇で遊ぼう"
+   region-quiz.js: "Let's play / 〇〇で遊ぼう"
 
    Eight rounds of regional Japanese, one set per region: that region's own
    food, sights and festivals. Each round hides the meaning behind one
@@ -47,7 +47,7 @@
 
     var TOTAL = Q.length;
     var LIMIT = 15;                       // seconds per question
-    // One high score per region — the key comes from the view's meta blob.
+    // One high score per region: the key comes from the view's meta blob.
     var BEST_KEY = 'na-quiz-best-' + (META.key || 'region');
     var KEYS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -148,7 +148,7 @@
         el.feedback.className = 'na-quiz-feedback is-idle';
         el.feedback.textContent = running
             ? 'Which of these is 「' + q.ja + '」? The timer is running.'
-            : 'Press Start to play — the clock only runs once the game begins.';
+            : 'Press Start to play: the clock only runs once the game begins.';
 
         var pool = q.opts.map(function (t, i) { return { text: t, ok: i === q.answer }; });
         shuffle(pool);
@@ -210,12 +210,12 @@
             streak += 1;
             score += 100 + (streak > 1 ? 40 * Math.min(streak, 5) : 0);
             el.feedback.className = 'na-quiz-feedback is-right';
-            el.feedback.innerHTML = '✓ <b>' + esc(q.ja) + '</b> — ' + esc(truth) + '. ' + esc(q.note);
+            el.feedback.innerHTML = '✓ <b>' + esc(q.ja) + '</b>: ' + esc(truth) + '. ' + esc(q.note);
             markDot('is-right');
         } else {
             streak = 0;
             el.feedback.className = 'na-quiz-feedback is-wrong';
-            el.feedback.innerHTML = '✗ Not quite — <b>' + esc(q.ja) + '</b> ('
+            el.feedback.innerHTML = '✗ Not quite: <b>' + esc(q.ja) + '</b> ('
                 + esc(q.reading) + ') means <b>' + esc(truth) + '</b>. ' + esc(q.note);
             markDot('is-wrong');
         }
@@ -264,7 +264,7 @@
             'A perfect run. Press play again and see if you can beat it.',
             'Almost there. Read the note on the rounds you missed.',
             'Good start. The kanji stick after two rounds.',
-            'No matter — the words stick after two rounds. Press play again.'
+            'No matter. The words stick after two rounds. Press play again.'
         ];
 
         if (p >= 1) return { rank: ranks[0], tip: tips[0], stamp: stamps, bad: false };
@@ -309,7 +309,7 @@
     /* ------------------------------------------------------------- keyboard
        A–D answer the round, Enter starts it / moves on, R plays again. These
        are registered with the shared engine so that the "?" cheat sheet,
-       the stage keys and the viewer all agree on who owns which key — and so
+       the stage keys and the viewer all agree on who owns which key, and so
        the game falls back to its own listener if the engine is missing. */
     /* the photo stage asks this flag before it claims a key, so while the game
        owns the screen the arrows and Enter belong to the game alone */
@@ -331,7 +331,7 @@
         if (NA) {
             NA.register({
                 keys: ['a', 'b', 'c', 'd'],
-                group: "Let's play — 遊び",
+                group: "Let's play · 遊び",
                 label: 'Answer A–D / 答える',
                 when: live,
                 run: function (e) {
@@ -345,7 +345,7 @@
             });
             NA.register({
                 keys: ['enter'],
-                group: "Let's play — 遊び",
+                group: "Let's play · 遊び",
                 label: 'Start the run / go to the next round',
                 when: live,
                 run: function () {
@@ -356,7 +356,7 @@
             });
             NA.register({
                 keys: ['r'],
-                group: "Let's play — 遊び",
+                group: "Let's play · 遊び",
                 label: 'Play again / もう一遍',
                 when: function () { return onScreen && !el.over.hidden; },
                 run: function () { begin(); NA.toast('Play again', 'R'); return true; }

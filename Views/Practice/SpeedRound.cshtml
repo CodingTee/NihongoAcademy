@@ -13,7 +13,7 @@
 
 <div class="mb-4">
     <h2><span class="me-2">⚡</span> Speed Round</h2>
-    <p class="text-muted">60 seconds — answer as many as you can!</p>
+    <p class="text-muted">60 seconds: answer as many as you can!</p>
 </div>
 
 <div class="na-card-flat p-4 text-center" id="speed-area">
@@ -61,7 +61,7 @@
         async function loadVocab() {
             try {
                 const resp = await fetch('/Flashcards/Practice');
-                // Parse vocab from the practice page — simpler: use inline data
+                // Parse vocab from the practice page. Simpler: use inline data
                 // For MVP, we'll use a small embedded set
                 vocabData = [
                     {j:"あ",r:"a",e:"a"},{j:"い",r:"i",e:"i"},{j:"う",r:"u",e:"u"},{j:"え",r:"e",e:"e"},{j:"お",r:"o",e:"o"},

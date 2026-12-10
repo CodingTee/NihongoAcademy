@@ -1,5 +1,5 @@
 /* ==========================================================================
-   na-shortcuts.js — the site-wide keyboard layer
+   na-shortcuts.js: the site-wide keyboard layer
 
    One document listener, one registry. Any script can teach the page a new
    key by calling
@@ -18,7 +18,7 @@
      · nothing fires while you are typing in a field
      · nothing fires while an overlay owns the screen, unless the handler
        asks for it with always: true (the photo viewer needs its own arrows)
-     · "when" returning false simply means "not my key" — the engine keeps
+     · "when" returning false simply means "not my key". The engine keeps
        looking down the list, so several components can claim the same key in
        different states (← moves a photo on the stage but pages the viewer)
    ========================================================================== */
@@ -27,7 +27,7 @@
     'use strict';
 
     var handlers = [];
-    var modals = [];          // stack of { close: fn } — topmost owns the screen
+    var modals = [];          // stack of { close: fn }, topmost owns the screen
     var sheet = null;         // the cheat sheet element
     var body = null;          // where its rows are painted
     var pill = null;          // the floating "shortcuts" capsule
@@ -56,7 +56,7 @@
 
     function register(def) {
         if (!def || !def.keys || !def.keys.length) return null;
-        /* a chord reads its whole sequence out of `keys` — ['g','h'] means
+        /* a chord reads its whole sequence out of `keys`: ['g','h'] means
            "press g, then h" */
         if (Array.isArray(def.seq) && def.seq.length) def.keys = def.seq.slice();
         def.keys = def.keys.map(norm);
@@ -108,13 +108,13 @@
 
     /* ----------------------------------------------------- the cheat sheet */
 
-    var GROUP_ORDER = ['Everywhere', 'Go to — 移動'];
+    var GROUP_ORDER = ['Everywhere', 'Go to · 移動'];
 
     function groups() {
         var order = [];
         var map = {};
         handlers.forEach(function (h) {
-            // Only list what this page actually answers to right now — a key
+            // Only list what this page actually answers to right now: a key
             // whose condition is unmet (e.g. Sensei-panel keys while the panel
             // is closed) would be a lie on the sheet.
             try { if (!h.when({})) return; } catch (e) { /* show it anyway */ }
@@ -222,7 +222,7 @@
         pill.type = 'button';
         pill.className = 'na-keys-pill';
         pill.setAttribute('data-na-keys-pill', '');
-        pill.title = 'Keyboard shortcuts — press ?';
+        pill.title = 'Keyboard shortcuts: press ?';
         pill.innerHTML = '<i class="bi bi-keyboard"></i><span>Shortcuts</span>';
         pill.addEventListener('click', function () { isOpen ? close() : open(); });
         document.body.appendChild(pill);
@@ -258,7 +258,7 @@
         if (c) c.focus();
     }
 
-    /* while the sheet is up, a held-down key lights its row — the sheet turns
+    /* while the sheet is up, a held-down key lights its row: the sheet turns
        into a little instrument panel you can play with */
     function hit(key) {
         if (!sheet || !isOpen) return;
@@ -295,17 +295,17 @@
         pending = null;
     }
 
-    /* the hint toast has limited room — the first clause before any " — " */
+    /* the hint toast has limited room: the first clause before any " · " */
     function shortLabel(h) {
         var t = String(h.label || '');
-        var dash = t.indexOf(' — ');
+        var dash = t.indexOf(' · ');
         return (dash > 0 ? t.slice(0, dash) : t).replace(/\s*\/.*$/, '');
     }
 
     /* ------------------------------------------------------------- dispatch */
 
     function onKey(e) {
-        /* another script already answered this key — leave it alone */
+        /* another script already answered this key, leave it alone */
         if (e.defaultPrevented) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
@@ -335,7 +335,7 @@
                 e.preventDefault();
                 return;
             }
-            /* not a chord after all — fall through and treat this key alone */
+            /* not a chord after all, so fall through and treat this key alone */
         }
 
         /* ---- this key STARTS a chord (g …) ---- */

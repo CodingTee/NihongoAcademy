@@ -145,7 +145,7 @@ using (var scope = app.Services.CreateScope())
     try
     {
         // Roles (and the dev admin account) must always exist, independent of
-        // whether the curriculum is (re)seeded — otherwise a database that already
+        // whether the curriculum is (re)seeded; otherwise a database that already
         // has content would never get the SuperAdmin role created, leaving the
         // role-accounts admin surface unreachable.
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();

@@ -332,7 +332,7 @@
     });
 
     /* Inline onchange="this.form.submit()" calls the NATIVE method, which fires no
-       submit event — route it through a cancelable event so the pane can intercept. */
+       submit event. Route it through a cancelable event so the pane can intercept. */
     var nativeSubmit = HTMLFormElement.prototype.submit;
     HTMLFormElement.prototype.submit = function () {
         if (pane.contains(this) && !this.hasAttribute('data-na-fullnav')) {

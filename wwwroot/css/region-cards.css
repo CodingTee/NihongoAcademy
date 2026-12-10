@@ -1,15 +1,15 @@
 /* ==========================================================================
-   region-cards.css — the three blocks below the photo carousel of the region
+   region-cards.css: the three blocks below the photo carousel of the region
    detail page
 
      1. .na-flow          shared WATERFALL for both photo blocks.  CSS
                           columns, so every card keeps its own height and the
-                          columns stagger — the waterfall look — while the
+                          columns stagger (the waterfall look) while the
                           grid itself still reaches both edges.
-     2. .na-cul-card      "Regional cuisine" — one waterfall card per dish
-     3. .na-fes-card      "Festivals & events" — four festival cards plus two
+     2. .na-cul-card      "Regional cuisine": one waterfall card per dish
+     3. .na-fes-card      "Festivals & events": four festival cards plus two
                           season cards (same footprint, no photo)
-     4. .na-fun-grid      "Fun & curious" — text-only trivia cards
+     4. .na-fun-grid      "Fun & curious": text-only trivia cards
 
    Every card is TEXT FIRST with a small photo thumbnail tucked beside it, so
    the whole description stays readable on screen: nothing hides behind a
@@ -206,7 +206,7 @@
     color: #8A6A5C;
 }
 
-/* the description — on screen, never hidden behind a hover overlay */
+/* the description: on screen, never hidden behind a hover overlay */
 .na-flow-note {
     display: block;
     margin: .4rem 0 0;
@@ -237,7 +237,7 @@
 }
 
 /* ==========================================================================
-   2. REGIONAL CUISINE — one waterfall card per dish
+   2. REGIONAL CUISINE: one waterfall card per dish
    ========================================================================== */
 
 .na-cul-card {
@@ -265,7 +265,7 @@
 }
 
 /* ==========================================================================
-   3. FESTIVALS & EVENTS — four festival cards + two season cards
+   3. FESTIVALS & EVENTS: four festival cards + two season cards
    ========================================================================== */
 
 /* the two text-only season cards share the exact same box, minus the photo */
@@ -317,7 +317,7 @@
 }
 
 /* ==========================================================================
-   4. FUN & CURIOUS — text-only trivia cards
+   4. FUN & CURIOUS: text-only trivia cards
    ========================================================================== */
 
 .na-fun-section .na-fun-lede {
@@ -465,7 +465,7 @@
 }
 
 /* ==========================================================================
-   responsive — the waterfall simply drops a column
+   responsive: the waterfall simply drops a column
    ========================================================================== */
 @media (max-width: 1100px) {
     .na-flow { column-count: 2; }

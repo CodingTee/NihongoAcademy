@@ -1,4 +1,4 @@
-/* na-rich-editor.js — lightweight WYSIWYG editor for admin lesson Content.
+/* na-rich-editor.js: lightweight WYSIWYG editor for admin lesson Content.
    Auto-initialises every [data-rich-editor]; a MutationObserver keeps it
    working inside the admin shell pane (content swapped via fetch). */
 (function () {
@@ -113,7 +113,7 @@
         initAll();
     }
 
-    /* Admin shell swaps pane content without a page load — watch for new editors */
+    /* Admin shell swaps pane content without a page load, so watch for new editors */
     if (window.MutationObserver && document.body) {
         new MutationObserver(initAll).observe(document.body, { childList: true, subtree: true });
     }

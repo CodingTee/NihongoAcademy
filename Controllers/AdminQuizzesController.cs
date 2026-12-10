@@ -115,7 +115,7 @@ namespace NihongoAcademy.Controllers
             {
                 // Always append after the current last question. The old default of
                 // "count + 1" collided after deletions, and the learner view orders
-                // questions by DisplayOrder only — duplicates made the order ambiguous.
+                // questions by DisplayOrder only: duplicates made the order ambiguous.
                 var lastOrder = await _context.QuizQuestions
                     .Where(q => q.QuizId == question.QuizId)
                     .MaxAsync(q => (int?)q.DisplayOrder) ?? 0;
@@ -155,7 +155,7 @@ namespace NihongoAcademy.Controllers
 
             if (ModelState.IsValid)
             {
-                // QuizId is intentionally not bindable here — moving a question to another
+                // QuizId is intentionally not bindable here: moving a question to another
                 // quiz would silently detach it from the attempts already recorded.
                 existing.QuestionText = question.QuestionText;
                 existing.OptionA = question.OptionA;

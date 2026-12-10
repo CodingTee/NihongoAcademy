@@ -25,7 +25,7 @@ namespace NihongoAcademy.Services
             },
             new() {
                 Icon = "bi-building", Title = "Kantō", TitleJa = "関東",
-                Description = "Tokyo, Yokohama, ancient Edo — Japan's most populous, most modern region.",
+                Description = "Tokyo, Yokohama, ancient Edo: Japan's most populous, most modern region.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Kant%C5%8D_region"
             },
@@ -37,7 +37,7 @@ namespace NihongoAcademy.Services
             },
             new() {
                 Icon = "bi-torii", Title = "Kansai", TitleJa = "関西",
-                Description = "Kyoto, Osaka, Nara — classical Japan, samurai history, and street-food capital.",
+                Description = "Kyoto, Osaka, Nara: classical Japan, samurai history, and street-food capital.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Kansai_region"
             },
@@ -53,13 +53,13 @@ namespace NihongoAcademy.Services
         {
             new() {
                 Icon = "bi-circle-fill", Title = "Sushi", TitleJa = "寿司",
-                Description = "Vinegared rice with the freshest seafood — born in Edo, loved worldwide.",
+                Description = "Vinegared rice with the freshest seafood: born in Edo, loved worldwide.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Sushi"
             },
             new() {
                 Icon = "bi-droplet-fill", Title = "Ramen", TitleJa = "ラーメン",
-                Description = "Regional noodle soups — from Hokkaido miso to Hakata tonkotsu.",
+                Description = "Regional noodle soups: from Hokkaido miso to Hakata tonkotsu.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Ramen"
             },
@@ -71,19 +71,19 @@ namespace NihongoAcademy.Services
             },
             new() {
                 Icon = "bi-square-fill", Title = "Okonomiyaki", TitleJa = "お好み焼き",
-                Description = "Savory cabbage pancake — both Osaka-style and Hiroshima-style are wonderful.",
+                Description = "Savory cabbage pancake. Both Osaka-style and Hiroshima-style are wonderful.",
                 Accent = "na-gold",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Okonomiyaki"
             },
             new() {
                 Icon = "bi-award-fill", Title = "Wagyu", TitleJa = "和牛",
-                Description = "Heavily marbled Japanese beef — rich, buttery, melt-in-mouth.",
+                Description = "Heavily marbled Japanese beef: rich, buttery, melt-in-mouth.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Wagyu"
             },
             new() {
                 Icon = "bi-circle-fill", Title = "Takoyaki", TitleJa = "たこ焼き",
-                Description = "Octopus-filled batter balls, brushed with sauce — soul of Osaka street food.",
+                Description = "Octopus-filled batter balls, brushed with sauce, the soul of Osaka street food.",
                 Accent = "na-gold",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Takoyaki"
             }
@@ -93,7 +93,7 @@ namespace NihongoAcademy.Services
         {
             new() {
                 Icon = "bi-flower1", Title = "Hanami", TitleJa = "花見",
-                Description = "Cherry-blossom viewing parties — picnics under sakura each spring.",
+                Description = "Cherry-blossom viewing parties: picnics under sakura each spring.",
                 Accent = "na-sakura",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Hanami"
             },
@@ -133,13 +133,13 @@ namespace NihongoAcademy.Services
         {
             new() {
                 Icon = "bi-mic", Title = "Kansai-ben", TitleJa = "関西弁",
-                Description = "Osaka and Kyoto's melodic, theatrical speech — home of manzai comedy.",
+                Description = "Osaka and Kyoto's melodic, theatrical speech, home of manzai comedy.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Kansai_dialect"
             },
             new() {
                 Icon = "bi-soundwave", Title = "Tōhoku-ben", TitleJa = "東北弁",
-                Description = "Northern rural dialect with rising intonation — warm and direct.",
+                Description = "Northern rural dialect with rising intonation, warm and direct.",
                 Accent = "na-secondary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/T%C5%8Dhoku_dialects"
             },
@@ -163,7 +163,7 @@ namespace NihongoAcademy.Services
             },
             new() {
                 Icon = "bi-broadcast", Title = "Standard", TitleJa = "標準語",
-                Description = "NHK news-style Tokyo speech — the educational \"default\" Japanese.",
+                Description = "NHK news-style Tokyo speech, the educational \"default\" Japanese.",
                 Accent = "na-indigo",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Standard_Japanese"
             }
@@ -173,7 +173,7 @@ namespace NihongoAcademy.Services
         {
             new() {
                 Icon = "bi-triangle-fill", Title = "Mt. Fuji", TitleJa = "富士山",
-                Description = "Iconic 3,776m stratovolcano — UNESCO World Heritage and Japan's ultimate symbol.",
+                Description = "Iconic 3,776m stratovolcano, UNESCO World Heritage and Japan's ultimate symbol.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Mount_Fuji"
             },
@@ -191,7 +191,7 @@ namespace NihongoAcademy.Services
             },
             new() {
                 Icon = "bi-bank", Title = "Kiyomizu-dera", TitleJa = "清水寺",
-                Description = "Famous wooden stage overlooking Kyoto — a millennium-old Buddhist temple.",
+                Description = "Famous wooden stage overlooking Kyoto, a millennium-old Buddhist temple.",
                 Accent = "na-sakura",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Kiyomizu-dera"
             },
@@ -213,13 +213,13 @@ namespace NihongoAcademy.Services
         {
             new() {
                 Icon = "bi-cup-straw", Title = "Tea Ceremony", TitleJa = "茶道",
-                Description = "Mindful matcha ritual guided by 和敬清寂 — harmony, respect, purity, tranquility.",
+                Description = "Mindful matcha ritual guided by 和敬清寂: harmony, respect, purity, tranquility.",
                 Accent = "na-secondary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Japanese_tea_ceremony"
             },
             new() {
                 Icon = "bi-pencil", Title = "Calligraphy", TitleJa = "書道",
-                Description = "Brush-and-ink writing as art — kanji as living strokes on paper.",
+                Description = "Brush-and-ink writing as art: kanji as living strokes on paper.",
                 Accent = "na-indigo",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Calligraphy"
             },
@@ -231,19 +231,19 @@ namespace NihongoAcademy.Services
             },
             new() {
                 Icon = "bi-tree", Title = "Bonsai", TitleJa = "盆栽",
-                Description = "Miniaturized trees shaped patiently over decades — time as aesthetic.",
+                Description = "Miniaturized trees shaped patiently over decades: time as aesthetic.",
                 Accent = "na-secondary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Bonsai"
             },
             new() {
                 Icon = "bi-square", Title = "Origami", TitleJa = "折り紙",
-                Description = "Paper folding — pure geometry and art from a single sheet.",
+                Description = "Paper folding: pure geometry and art from a single sheet.",
                 Accent = "na-gold",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Origami"
             },
             new() {
                 Icon = "bi-shield-shaded", Title = "Sumo", TitleJa = "相撲",
-                Description = "Shinto-rooted wrestling ritual — Japan's national sport and spiritual tradition.",
+                Description = "Shinto-rooted wrestling ritual, Japan's national sport and spiritual tradition.",
                 Accent = "na-primary",
                 LearnMoreUrl = "https://en.wikipedia.org/wiki/Sumo"
             }

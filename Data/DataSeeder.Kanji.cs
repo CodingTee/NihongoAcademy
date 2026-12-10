@@ -81,7 +81,7 @@ namespace NihongoAcademy.Data
                     ActivityType = "dialogue", DisplayOrder = 0,
                     Prompt = "Listen to the example words, then compare character, reading and meaning.",
                     JapaneseText = string.Join("。", module.Items.Select(x => x.Example)) + "。",
-                    EnglishText = string.Join("\n", module.Items.Select(x => $"{x.Example}（{x.ExampleReading}）— {x.ExampleMeaning}")),
+                    EnglishText = string.Join("\n", module.Items.Select(x => $"{x.Example}（{x.ExampleReading}）· {x.ExampleMeaning}")),
                     Explanation = "Kanji readings are learned inside useful words, not as an isolated list."
                 }
             };
@@ -129,7 +129,7 @@ namespace NihongoAcademy.Data
         private static string BuildKanjiContent(KanjiModule module)
         {
             var rows = string.Join("", module.Items.Select(x =>
-                $"<tr><td class='fs-2'>{x.Character}</td><td>{GetStrokeCount(x.Character)}</td><td>{x.Reading}</td><td>{x.Meaning}</td><td><strong>{x.Example}</strong><br/><small>{x.ExampleReading} — {x.ExampleMeaning}</small></td><td>{x.Hint}{GetContrastNote(x.Character)}</td></tr>"));
+                $"<tr><td class='fs-2'>{x.Character}</td><td>{GetStrokeCount(x.Character)}</td><td>{x.Reading}</td><td>{x.Meaning}</td><td><strong>{x.Example}</strong><br/><small>{x.ExampleReading} · {x.ExampleMeaning}</small></td><td>{x.Hint}{GetContrastNote(x.Character)}</td></tr>"));
             return $"<h2>Can-do goal</h2><p>{module.Goal}</p>" +
                 "<h2>Learn kanji through words</h2><p>Notice the shape and core meaning, then learn the reading used in the example word. A kanji may have other readings later.</p>" +
                 $"<div class='table-responsive'><table class='table'><thead><tr><th>Kanji</th><th>Strokes</th><th>Target reading</th><th>Core meaning</th><th>Example word</th><th>Shape cue</th></tr></thead><tbody>{rows}</tbody></table></div>" +

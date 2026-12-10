@@ -1,9 +1,9 @@
 /* ==========================================================================
-   quiz-keys.js — the quiz runner answers to the keyboard
+   quiz-keys.js: the quiz runner answers to the keyboard
 
        1 2 3 4    pick an answer for the question on screen
        ← / →      previous / next question
-       Enter      submit — or step to the next question when the submit
+       Enter      submit, or step to the next question when the submit
                   button isn't showing yet
 
    selectAnswer / nextQuestion / prevQuestion / submitQuiz are the page's own
@@ -16,7 +16,7 @@
 
     if (!window.naKeys) return;
     var NA = window.naKeys;
-    var GROUP = 'Quiz — クイズ';
+    var GROUP = 'Quiz · クイズ';
 
     function current() {
         return typeof window.currentQuestion === 'number' ? window.currentQuestion : 0;

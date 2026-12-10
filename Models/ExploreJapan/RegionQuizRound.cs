@@ -1,7 +1,7 @@
 namespace NihongoAcademy.Models.ExploreJapan
 {
     /// <summary>
-    /// One round of a region's "Let's play" Japanese game — the little photo
+    /// One round of a region's "Let's play" Japanese game: the little photo
     /// quiz at the foot of the region detail page.
     ///
     /// Every region ships its own set, so the game asks about <i>that</i>
@@ -29,7 +29,7 @@ namespace NihongoAcademy.Models.ExploreJapan
 
         /// <summary>
         /// Filename of the photo shown with the round, stored in wwwroot/Japance Image.
-        /// Left empty when there is no matching picture — the card then falls back
+        /// Left empty when there is no matching picture: the card then falls back
         /// to an illustrated tile.
         /// </summary>
         public string Pic { get; set; } = "";

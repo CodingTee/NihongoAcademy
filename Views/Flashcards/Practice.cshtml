@@ -47,7 +47,7 @@
         </div>
         <div class="col-3">
             <div class="dashboard-metric">
-                <div class="metric-value text-na-primary" id="srs-interval">—</div>
+                <div class="metric-value text-na-primary" id="srs-interval">–</div>
                 <div class="metric-label">Next Review</div>
             </div>
         </div>
@@ -81,16 +81,16 @@
             <i class="bi bi-arrow-left"></i> Previous
         </button>
         <div class="d-flex gap-2">
-            <button class="btn-na-outline" style="border-color: #ee96a4; color: #ee96a4;" onclick="markSRS(1)" title="I didn't know this — review again in 10 min">
+            <button class="btn-na-outline" style="border-color: #ee96a4; color: #ee96a4;" onclick="markSRS(1)" title="I didn't know this: review again in 10 min">
                 <i class="bi bi-x-circle"></i> Again
             </button>
-            <button class="btn-na-outline" style="border-color: #ee96a4; color: #ee96a4;" onclick="markSRS(2)" title="Difficult — short interval">
+            <button class="btn-na-outline" style="border-color: #ee96a4; color: #ee96a4;" onclick="markSRS(2)" title="Difficult: short interval">
                 <i class="bi bi-emoji-frown"></i> Hard
             </button>
-            <button class="btn-na-outline" style="border-color: var(--na-secondary); color: var(--na-secondary);" onclick="markSRS(3)" title="Good — standard SM-2 interval">
+            <button class="btn-na-outline" style="border-color: var(--na-secondary); color: var(--na-secondary);" onclick="markSRS(3)" title="Good: standard SM-2 interval">
                 <i class="bi bi-check-circle"></i> Good
             </button>
-            <button class="btn-na-outline" style="border-color: var(--na-indigo); color: var(--na-indigo);" onclick="markSRS(4)" title="Easy — longer interval">
+            <button class="btn-na-outline" style="border-color: var(--na-indigo); color: var(--na-indigo);" onclick="markSRS(4)" title="Easy: longer interval">
                 <i class="bi bi-lightning-charge"></i> Easy
             </button>
         </div>
@@ -129,6 +129,6 @@
             initFlashcards(flashcardData);
         });
     </script>
-    @* Space / 1-4 / arrows / V / X — the flashcard keyboard layer *@
+    @* Space / 1-4 / arrows / V / X: the flashcard keyboard layer *@
     <script src="~/js/flashcard-keys.js" asp-append-version="true"></script>
 }
